@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "5.0-202611131710",
-  "updatedAt": "2026-11-13",
+  "version": "5.2.75-1796000453602-5d98596b",
+  "updatedAt": "2026-11-30",
   "fallbackMode": "text",
-  "brandCount": 100,
+  "brandCount": 101,
   "brands": {
     "switcheasy": {
       "displayName": "SwitchEasy",
@@ -887,7 +887,25 @@
         "tech21"
       ],
       "scale": 1
+    },
+    "變形金剛transformers": {
+      "displayName": "變形金剛TRANSFORMERS",
+      "file": "./brands/變形金剛transformers.png",
+      "aliases": [
+        "變形金剛TRANSFORMERS",
+        "變形金剛transformers"
+      ],
+      "scale": 1,
+      "rev": "5d98596bf3ec57b43c20",
+      "publishedAt": "2026-11-30T01:00:56.367Z"
     }
   },
-  "publishedVia": "V5.2.63 web direct publish"
+  "publishedVia": "V5.2.75 atomic git commit",
+  "lastPublishedLogo": {
+    "key": "變形金剛transformers",
+    "displayName": "變形金剛TRANSFORMERS",
+    "rev": "5d98596bf3ec57b43c20",
+    "path": "assets/accessory-logos/brands/變形金剛transformers.png",
+    "publishedAt": "2026-11-30T01:00:56.367Z"
+  }
 }
