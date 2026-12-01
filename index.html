@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.12｜Apple Watch Ultra 精確配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.13｜耳機品名與規格自適應優化版</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7271,7 +7271,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.12</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.13</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7382,7 +7382,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 
   <div class="hq31-hero">
     <div>
-      <div class="hq31-hero-title">V5.3.12｜Apple Watch Ultra 精確配對 Hotfix</div>
+      <div class="hq31-hero-title">V5.3.13｜耳機品名與規格自適應優化版</div>
       <div class="hq31-hero-sub">不串資料庫。HQ GitHub 以一般版為主資料，再疊加特殊規格／國際版／烙印版；門市實際牌價、IMEI／SN 與作業資料仍由公司 Excel 匯入。</div>
     </div>
     <span class="hq31-hero-badge">GITHUB DIRECT PUBLISH · NO DB</span>
@@ -7415,8 +7415,8 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
     <div class="hq31-status">
       <span class="dot"></span>
       <div class="eyebrow">工具版本</div>
-      <div class="value">V5.3.12</div>
-      <div class="meta">Apple Watch Ultra 精確配對 Hotfix</div>
+      <div class="value">V5.3.13</div>
+      <div class="meta">耳機品名與規格自適應優化版</div>
     </div>
     <div class="hq31-status" id="hqOverviewPriceCard">
       <span class="dot"></span>
@@ -7699,7 +7699,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.12',label:'Apple Watch Ultra 精確配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.13',label:'耳機品名與規格自適應優化版'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -11363,7 +11363,7 @@ v533SyncTableHeader();v533PublishModeChanged();setTimeout(()=>{for(const t of V5
   }
   function fitOne(el){
     // V5.2.92: Watch has its own name fitting system; never reset Watch to legacy 17.5px.
-    if(el.closest('.wear-card.v5286-apple-watch'))return;
+    if(el.closest('.wear-card.v5286-apple-watch,.wear-card.v5313-audio'))return;
     const band=el.closest('.wear-name-band');
     if(!band)return;
     cleanDisplayName(el);
@@ -15039,7 +15039,7 @@ window.__v5266SerializedPeripheralHotfix=true;
 
   function fitOne(el){
     const card=el.closest('.wear-card');
-    if(!card || !card.classList.contains('new-tone') || card.classList.contains('game-console-card') || card.classList.contains('v5286-apple-watch'))return;
+    if(!card || !card.classList.contains('new-tone') || card.classList.contains('game-console-card') || card.classList.contains('v5286-apple-watch') || card.classList.contains('v5313-audio'))return;
     const band=el.closest('.wear-name-band');
     if(!band)return;
     cleanName(el);
@@ -16398,7 +16398,14 @@ window.__v5266SerializedPeripheralHotfix=true;
  wearCardHtml=function(p,r,opt={}){
    const html=brandWearCardHtml.apply(this,arguments);
    if(html.includes('v5286-apple-watch'))return r?.manualSpec?syncWatchText(html,sharedFields(p,r)):html;
-   return addWatchLayout(html,sharedFields(p,r));
+   const fields=sharedFields(p,r);
+   if(fields)return addWatchLayout(html,fields);
+   // Audio only: preserve source names and matching; mark display cards, not catalog rows.
+   const cat=tidy([p?.category,r?.sourceSmall,r?.small].filter(Boolean).join(' '));
+   const name=tidy(p?.name||r?.sourceName||'');
+   const audio=/耳機|耳麥|headphones?|earphones?|earbuds?|headsets?/i.test(cat)||/\b(?:airpods|galaxy\s*buds|freebuds|redmi\s*buds|pixel\s*buds|earbuds)\b|耳機|耳麥/i.test(name);
+   if(audio&&!html.includes('game-console-card'))return html.replace('class="wear-card ','class="wear-card v5313-audio ');
+   return html;
  };
  window.__v5311WatchView={fields:sharedFields,layout:addWatchLayout};
 
@@ -16440,7 +16447,7 @@ window.__v5266SerializedPeripheralHotfix=true;
 <script id="v5293-watch-print-sync-hotfix">
 (function(){
   'use strict';
-  const query='.wear-card.v5286-apple-watch .wear-name-main';
+  const query='.wear-card.v5286-apple-watch .wear-name-main,.wear-card.v5313-audio .wear-name-main';
   // Design space: 330px card, 3px borders, 100+4px horizontal padding;
   // 60px name band, 5+5px vertical padding. Keep an 8px horizontal safety margin.
   const W=220,H=50,SAFE=8,cache=new Map(),limit=512;
@@ -16480,8 +16487,95 @@ window.__v5266SerializedPeripheralHotfix=true;
       return {size:10.5,wrap:true,ready:false};
     }finally{probe.remove();}
   }
+  // V5.3.13: audio names use fixed generic wearable design space (212 × 50px).
+  // Explicit semantic line breaks precede optional descriptors; other long names
+  // split on words or Han boundaries, never mutate product/catalog data.
+  function audioParts(text){
+    const match=text.match(/^(.+?)\s*((?:配備|搭配|附贈|附有|含有|含充電盒|含無線充電盒|主動降噪(?:款|版)|\(?with\s+).+)$/i);
+    if(match&&match[1].trim()&&match[2].trim())return {forced:[match[1].trim(),match[2].trim()],pairs:[]};
+    const pairs=[];
+    for(let i=1;i<text.length;i++){
+      const left=text.slice(0,i).trim(),right=text.slice(i).trim();
+      if(left&&right&&(/\s/.test(text[i-1]+text[i])||/\p{Script=Han}/u.test(text[i-1])&&/\p{Script=Han}/u.test(text[i])))pairs.push([left,right]);
+    }
+    return {forced:null,pairs};
+  }
+  function calculateAudio(text,family){
+    const width=204,height=48,parts=audioParts(text);
+    const probe=document.createElement('div');
+    probe.style.cssText='all:initial!important;position:fixed!important;left:-10000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;zoom:1!important;display:block!important;box-sizing:border-box!important;width:'+width+'px!important;padding:0!important;border:0!important;margin:0!important;font-family:'+family+'!important;font-weight:950!important;line-height:1.04!important;letter-spacing:-.3px!important;text-align:center!important;white-space:nowrap!important;';
+    document.body.appendChild(probe);
+    const fits=(lines,size,sub=size)=>{
+      probe.style.setProperty('font-size',size+'px','important');
+      const nodes=lines.map((line,i)=>{const span=document.createElement('span');span.style.cssText='display:block;font-size:'+(i?sub:size)+'px;line-height:1.04;font-weight:'+(i&&sub!==size?700:950);span.textContent=line;return span;});
+      probe.replaceChildren(...nodes);
+      const box=probe.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(probe);
+      return box.height<=height+.1&&probe.scrollWidth<=width&&[...range.getClientRects()].every(r=>r.left>=box.left-.25&&r.right<=box.right+.25);
+    };
+    try{
+      if(!parts.forced)for(let size=34;size>=24;size-=.5)if(fits([text],size))return {size,lines:[text],ready:true};
+      if(parts.forced){
+        for(let size=28.5;size>=15;size-=.5){
+          for(let sub=Math.min(19,Math.floor(size*.67*2)/2);sub>=10.5;sub-=.5){
+            if(fits(parts.forced,size,sub))return {size,sub,lines:parts.forced,ready:true};
+          }
+        }
+      }else{
+        const candidates=parts.pairs.sort((a,b)=>Math.abs(a[0].length-a[1].length)-Math.abs(b[0].length-b[1].length));
+        for(let size=23;size>=10.5;size-=.5){
+          for(const lines of candidates)if(fits(lines,size))return {size,sub:size,lines,ready:true};
+          if(fits([text],size))return {size,lines:[text],ready:true};
+        }
+      }
+      return {size:10.5,sub:10.5,lines:parts.forced||[text],ready:false};
+    }finally{probe.remove();}
+  }
+  function fitAudioBattery(card){
+    const el=card.querySelector('.battery-capacity-value');if(!el||el.isContentEditable)return;
+    const text=el.textContent.trim();if(!text||el.dataset.v5313Battery===text)return;
+    // Keep all source text and prefer a break at the duration separator.
+    const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return;
+    const family=getComputedStyle(el).fontFamily,available=108,height=30;
+    let size=18.5;
+    const parts=text.match(/^(.+?[,，、；;])\s*(.+)$/);
+    const lines=parts?[parts[1],parts[2]]:[text];
+    const fits=n=>{ctx.font='800 '+n+'px '+family;return lines.length*n*1.08<=height&&lines.every(v=>ctx.measureText(v).width<=available);};
+    for(;size>8;size-=.5)if(fits(size))break;
+    const fixed=fits(size);
+    for(const [k,v] of Object.entries({'font-size':size+'px','white-space':fixed?'nowrap':'normal','overflow-wrap':fixed?'normal':'anywhere','word-break':'normal','line-height':'1.08','min-width':'0','text-align':'center','padding':'1px 2px','flex-direction':'column'}))el.style.setProperty(k,v,'important');
+    if(parts&&fixed)el.replaceChildren(...lines.map(line=>{const span=document.createElement('span');span.textContent=line;span.style.cssText='display:block;white-space:nowrap!important;';return span;}));
+    el.dataset.v5313Battery=el.textContent.trim();
+  }
+  function fitAudio(el){
+    const card=el.closest('.wear-card');
+    const children=Array.from(el.children);
+    const generated=children.length&&children.every(n=>n.dataset.v5313Line!==undefined);
+    const original=generated&&el.dataset.v5313Source&&el.dataset.v5313Rendered===el.textContent?el.dataset.v5313Source:generated?children.map(n=>n.textContent).join(' '):el.textContent;
+    let text=original.replace(/_/g,' ').replace(/\s+/g,' ').trim();
+    const brand=(card?.querySelector('.wear-top-brand')?.textContent||'').trim();
+    if(brand&&text.toLowerCase().startsWith(brand.toLowerCase()+' '))text=text.slice(brand.length).trim();
+    // Strip only known color descriptors in parentheses, not model/charging/ANC variants.
+    text=text.replace(/\s*[（(](?:白色?|黑色?|銀色?|灰色?|藍色?|粉色?|綠色?|紅色?|紫色?|金色?|午夜色|星光色|white|black|silver|gray|grey|blue|pink|green|red|purple|gold)[）)]/gi,'').trim();
+    if(!text)return null;
+    const family=getComputedStyle(el).fontFamily,key=JSON.stringify(['audio',family,text]);
+    let result=cache.get(key);
+    if(!result){result=calculateAudio(text,family);if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,result);}
+    const signature=JSON.stringify(result);
+    if(el.dataset.v5313Lines!==signature||children.length!==result.lines.length||!children.every(n=>n.dataset.v5313Line!==undefined)){
+      el.replaceChildren(...result.lines.map((line,i)=>{const span=document.createElement('span');span.dataset.v5313Line=String(i);span.textContent=line;span.style.cssText='display:block;font-size:'+(i?(result.sub||result.size):result.size)+'px!important;line-height:1.04!important;font-weight:'+(i&&result.sub!==result.size?700:950)+'!important;white-space:nowrap!important;';return span;}));
+      el.dataset.v5313Lines=signature;
+    }
+    el.dataset.v5313Source=text;el.dataset.v5313Rendered=el.textContent;
+    apply(el,{...result,wrap:false});
+    el.style.setProperty('letter-spacing','-.3px','important');
+    if(!result.ready){el.style.setProperty('white-space','normal','important');el.style.setProperty('overflow-wrap','anywhere','important');for(const span of el.children){span.style.setProperty('white-space','normal','important');span.style.setProperty('overflow-wrap','anywhere','important');}}
+    fitAudioBattery(card);
+    return {...result,text};
+  }
   function fit(el){
-    if(!el?.closest('.wear-card.v5286-apple-watch')||!el.isConnected)return null;
+    if(!el?.isConnected)return null;
+    if(el.closest('.wear-card.v5313-audio'))return fitAudio(el);
+    if(!el.closest('.wear-card.v5286-apple-watch'))return null;
     ensureYearNode(el);const text=(el.textContent||'').trim();if(!text)return null;
     const family=getComputedStyle(el).fontFamily;
     const key=JSON.stringify([family,text,!!el.querySelector('.v5291-year')]);
@@ -16899,7 +16993,7 @@ refresh();window.__v530Ui={refresh,category,states};
  const h=document.querySelector('.hq31-hero');if(!h)return;
  const btn=document.createElement('button');btn.className='btn ghost';btn.type='button';btn.textContent='效能診斷';btn.style.marginLeft='8px';h.querySelector('.hq31-hero-badge')?.after(btn);
  const d=document.createElement('details');d.id='v534Performance';d.style.cssText='margin:12px 0;padding:14px;background:#fff;border:1px solid #dfe6ef;border-radius:12px';
- d.innerHTML='<summary style="cursor:pointer;font-weight:800;color:#18345e">V5.3.12 效能診斷（本次頁面）</summary><p style="font-size:12px;color:#68758a">實際瀏覽器量測；含等待的項目並非純 CPU 耗時。各階段可能重疊，不宜相加。未執行項目不顯示。報告不包含商品、序號、檔名、網址或授權資料。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;background:#f5f7fb;padding:12px;border-radius:8px" aria-live="polite"></pre><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn ghost" data-action="refresh">更新數據</button><button type="button" class="btn primary" data-action="copy">複製診斷報告</button><span role="status" style="font-size:12px"></span></div>';
+ d.innerHTML='<summary style="cursor:pointer;font-weight:800;color:#18345e">V5.3.13 效能診斷（本次頁面）</summary><p style="font-size:12px;color:#68758a">實際瀏覽器量測；含等待的項目並非純 CPU 耗時。各階段可能重疊，不宜相加。未執行項目不顯示。報告不包含商品、序號、檔名、網址或授權資料。</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.7;background:#f5f7fb;padding:12px;border-radius:8px" aria-live="polite"></pre><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="btn ghost" data-action="refresh">更新數據</button><button type="button" class="btn primary" data-action="copy">複製診斷報告</button><span role="status" style="font-size:12px"></span></div>';
  h.after(d);const pre=d.querySelector('pre'),status=d.querySelector('[role=status]');
  function report(){
   const n=performance.getEntriesByType('navigation')[0],resources=performance.getEntriesByType('resource'),ms=x=>Number.isFinite(x)?x.toFixed(1)+'ms':'未完成';
