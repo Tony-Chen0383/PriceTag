@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.14｜耳機欄位底色一致性 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.15｜改價標卡直連測試版</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7266,12 +7266,25 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
     margin-right:auto!important;
   }
 }
+
+/* ===== V5.3.15｜改價標卡直連測試版 ===== */
+.pc-drop{min-height:112px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.pc-drop.drag{border-color:#2f68b2!important;background:#f3f8ff!important}
+.pc-files{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:10px;align-items:center;margin:10px 0 14px}
+.pc-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}
+.pc-file.old{border-left:4px solid #7a879a}.pc-file.new{border-left:4px solid #2f68b2}
+.pc-file .label{font-size:12px;font-weight:850;color:#64748b;white-space:nowrap}.pc-file .name{font-size:13px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc-file .time{font-size:11px;color:#7b8798;white-space:nowrap}.pc-arrow{text-align:center;color:#8a96a8;font-size:20px;font-weight:900}
+.pc-notice{display:none;margin:0 0 12px;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:650}.pc-notice.show{display:block}.pc-notice.ok{background:#eef9f2;color:#24724c;border:1px solid #cfead9}.pc-notice.warn{background:#fff8e8;color:#8a6208;border:1px solid #f1dfa9}.pc-notice.err{background:#fff1f1;color:#a83232;border:1px solid #efcccc}
+.pc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}.pc-kpi{padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#fff}.pc-kpi small{display:block;color:#77869a;font-size:11px;font-weight:750}.pc-kpi strong{display:block;margin-top:4px;font-size:22px;color:#172033}.pc-kpi.up strong{color:#d94343}.pc-kpi.down strong{color:#15915c}.pc-kpi.changed strong{color:#2468d5}
+.pc-table-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:10px}.pc-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}.pc-table th{position:sticky;top:0;z-index:2;background:#f7f9fc;color:#526079;text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}.pc-table td{padding:9px 10px;border-bottom:1px solid #edf1f6;vertical-align:middle}.pc-table tr:last-child td{border-bottom:0}.pc-table .money{text-align:right;font-variant-numeric:tabular-nums}.pc-badge{display:inline-flex;padding:3px 7px;border-radius:999px;font-size:11px;font-weight:850}.pc-badge.up{background:#fff0f0;color:#c53232}.pc-badge.down{background:#eaf8f1;color:#137449}.pc-empty{padding:48px 20px;text-align:center;color:#8895a7}
+.pc-actions-note{font-size:11px;color:#748196;margin-top:8px}
+@media(max-width:1050px){.pc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-files{grid-template-columns:1fr}.pc-arrow{transform:rotate(90deg)}.pc-file{grid-template-columns:auto minmax(0,1fr)}.pc-file .time{grid-column:2}}
 </style>
 </head>
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.14</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.15</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7286,6 +7299,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
       <div class="nav-title">列印工具</div>
       <button class="navbtn active" data-page="accessory"><span class="nav-icon">🏷️</span><span>配件標籤</span></button>
       <button class="navbtn" data-page="used"><span class="nav-icon">📱</span><span>二手機標價卡</span></button>
+      <button class="navbtn" data-page="pricechange"><span class="nav-icon">🔄</span><span>改價標卡</span></button>
       <button class="navbtn" data-page="new"><span class="nav-icon">✨</span><span>新機標價卡</span></button>
       <div class="nav-title" style="margin-top:16px">系統</div>
       <button class="navbtn" data-page="templates"><span class="nav-icon">🎨</span><span>HQ 管理中心</span></button>
@@ -7329,6 +7343,43 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
               </div>
               <div class="paper-label">配件標卡尺寸｜65 × 40 mm｜匯入後直接產生標卡預覽</div>
             </div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICE CHANGE -->
+      <section class="page" id="page-pricechange">
+        <div class="page-head">
+          <div><h1>改價標卡</h1><p>一次匯入改價前／改價後兩份「二手機回收紀錄」，系統依 Excel 內匯出時間自動判斷新舊，只把「設定售價」有異動的商品送進既有二手機標價卡引擎。</p></div>
+          <div class="actions"><button class="btn danger" type="button" onclick="resetPriceChange()">清空本次作業</button><button class="btn primary" id="pcSendBtn" type="button" onclick="priceChangeSendToUsed()" disabled>產生改價標卡</button></div>
+        </div>
+        <div class="status-grid">
+          <div class="status-card source-drop-card pc-drop" id="pcDrop" role="button" tabindex="0" title="一次選擇或拖入兩份二手機回收紀錄 Excel" onclick="document.getElementById('pcFiles').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('pcFiles').click()}" ondragenter="priceChangeDrag(event)" ondragover="priceChangeDrag(event)" ondragleave="priceChangeDragLeave(event)" ondrop="priceChangeDrop(event)">
+            <div><div class="k">拖曳兩份 Excel 至此，或點擊選擇檔案</div><div class="v" id="pcImportStatus">等待匯入</div><div class="s">不看檔名｜依 B1 匯出時間自動判斷改價前／改價後</div></div>
+            <input id="pcFiles" type="file" accept=".xlsx,.xls" multiple hidden onchange="priceChangeFilesSelected(this.files);this.value=''">
+          </div>
+          <div class="status-card"><div class="k">比對 Key</div><div class="v">IMEI / SN</div><div class="s">同一識別碼比對前後價格</div></div>
+          <div class="status-card"><div class="k">改價判斷</div><div class="v">設定售價</div><div class="s">其他欄位異動不列入改價</div></div>
+          <div class="status-card"><div class="k">後續產卡</div><div class="v">沿用二手機核心</div><div class="s">中央配對／保固／狀態 Gate 全保留</div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div><div class="panel-title">改價比對結果</div><div class="panel-sub">資料只存在目前瀏覽器分頁；按「產生改價標卡」後直接進入二手機標價卡預覽。</div></div><span class="tag mem">SESSION ONLY</span></div>
+          <div class="panel-body">
+            <div class="pc-files">
+              <div class="pc-file old"><span class="label">改價前</span><span class="name" id="pcOldName">尚未載入</span><span class="time" id="pcOldTime">—</span></div>
+              <div class="pc-arrow">→</div>
+              <div class="pc-file new"><span class="label">改價後</span><span class="name" id="pcNewName">尚未載入</span><span class="time" id="pcNewTime">—</span></div>
+            </div>
+            <div id="pcNotice" class="pc-notice"></div>
+            <div class="pc-kpis">
+              <div class="pc-kpi"><small>新檔商品</small><strong id="pcTotal">0</strong></div>
+              <div class="pc-kpi changed"><small>改價商品</small><strong id="pcChanged">0</strong></div>
+              <div class="pc-kpi up"><small>漲價</small><strong id="pcUp">0</strong></div>
+              <div class="pc-kpi down"><small>降價</small><strong id="pcDown">0</strong></div>
+              <div class="pc-kpi"><small>資料提醒</small><strong id="pcIssues">0</strong></div>
+            </div>
+            <div id="pcTable" class="pc-table-wrap"><div class="pc-empty">請先匯入兩份 Excel</div></div>
+            <div class="pc-actions-note">產卡時僅送出「改價後」資料；PriceTag 原本的可銷售／在途中、IMEI 去重、售價 > 0、等級保固與中央規格配對規則均照舊。</div>
           </div>
         </div>
       </section>
@@ -7699,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.14',label:'耳機欄位底色一致性 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.15',label:'改價標卡直連測試版'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -7735,11 +7786,12 @@ function priceTagSyncVersionUI(){
   }
 }
 
-const pages=['accessory','used','new','templates'];
+const pages=['accessory','used','pricechange','new','templates'];
 function resetWorkspaceForPage(page,silent=true){
   if(page==='accessory')return clearAccessory(silent);
   if(page==='used')return resetUsedItems(silent);
   if(page==='new')return resetNewItems(silent);
+  if(page==='pricechange')return resetPriceChange(silent);
 }
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{
   const current=document.querySelector('.navbtn.active')?.dataset.page||'';
@@ -16820,7 +16872,7 @@ async function v532PrintSelectedScope(){
 (function(){
 'use strict';
 const $=id=>document.getElementById(id), q=s=>document.querySelector(s);
-const icons={accessory:'<path d="M20 13l-7 7-10-10V3h7l10 10z"/><circle cx="7.5" cy="7.5" r="1"/>',used:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',new:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',templates:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9l3 3-3 3"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 002 2h12a2 2 0 002-2v-5"/>',print:'<rect x="6" y="14" width="12" height="8" rx="1"/><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M17 11h1"/>'};
+const icons={accessory:'<path d="M20 13l-7 7-10-10V3h7l10 10z"/><circle cx="7.5" cy="7.5" r="1"/>',used:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',pricechange:'<path d="M20 7h-6a6 6 0 00-6 6v1"/><path d="M17 4l3 3-3 3"/><path d="M4 17h6a6 6 0 006-6v-1"/><path d="M7 20l-3-3 3-3"/>',new:'<path d="M12 3l9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"/>',templates:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',panel:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M13 9l3 3-3 3"/>',upload:'<path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 002 2h12a2 2 0 002-2v-5"/>',print:'<rect x="6" y="14" width="12" height="8" rx="1"/><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M17 11h1"/>'};
 const svg=k=>'<svg class="v530-icon" viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 const shell=q('.app > .shell'),side=shell.querySelector('.sidebar');
 const active=()=>q('.sidebar .navbtn.active')?.dataset.page||'accessory';
@@ -16849,7 +16901,7 @@ function syncHeader(k,n){
 }
 function refresh(){
  const started=performance.now();
- const k=active(),n=count(k),f=$('v530Footer');syncHeader(k,n);f.hidden=k==='templates';$('v530Count').textContent='本次作業 '+n+' 張';$('v530FootNote').textContent=k==='accessory'?'沿用原配件列印清單':'篩選僅供檢視，批次列印仍包含全部商品';$('v530Print').disabled=n===0;$('v530Preview').disabled=n===0;
+ const k=active(),n=count(k),f=$('v530Footer');syncHeader(k,n);f.hidden=k==='templates'||k==='pricechange';$('v530Count').textContent='本次作業 '+n+' 張';$('v530FootNote').textContent=k==='accessory'?'沿用原配件列印清單':'篩選僅供檢視，批次列印仍包含全部商品';$('v530Print').disabled=n===0;$('v530Preview').disabled=n===0;
  for(const [key,id] of Object.entries({accessory:'accDropZone',used:'usedDrop',new:'newReportDrop'})){const z=$(id);z.dataset.loaded=String(data(key).length>0||!!z.querySelector('input')?.files?.length);}
  const status=$('v51CatalogOverviewStatus')?.textContent.trim()||'檢查中';const c=$('v530Central');const txt='中央資料 '+status;if(c.textContent!==txt)c.textContent=txt;c.dataset.state=/4\/4/.test(status)?'ready':/\d\/4|失敗|缺|異常/.test(status)?'partial':'loading';c.title=$('v51CatalogOverviewMeta')?.textContent||'查看 HQ 中央資料來源';
  for(const k of ['used','new']){
@@ -16880,7 +16932,7 @@ for(const k of ['accessory','used','new']){
 }
 // V5.3.7: move the existing action groups, not copies or replacement print handlers.
 const headerHost=$('v537HeaderActions'),headerGroups={},headerNames={};
-for(const k of ['accessory','used','new','templates']){
+for(const k of ['accessory','used','pricechange','new','templates']){
  const page=$('page-'+k),h=page.querySelector('.page-head');headerNames[k]=h.querySelector('h1').textContent.trim();
  const group=h.querySelector('.actions');if(group){headerGroups[k]=group;group.hidden=true;headerHost.append(group);}
 }
@@ -16973,7 +17025,7 @@ for(const k of ['accessory','used','new']){
 }
 const footActions=footer.querySelector('.v530-foot-actions');const selectedPreview=document.createElement('button');selectedPreview.id='v532Preview';selectedPreview.className='btn ghost';selectedPreview.type='button';selectedPreview.textContent='選取預覽';const selectedPrint=document.createElement('button');selectedPrint.id='v532Print';selectedPrint.className='btn blue';selectedPrint.type='button';selectedPrint.textContent='列印選取';footActions.prepend(selectedPreview,selectedPrint);
 selectedPreview.onclick=()=>{const k=active();v532OpenSelected(k,selectedRows(k))};selectedPrint.onclick=()=>{const k=active();if(v532OpenSelected(k,selectedRows(k)))printBatchPreview();};
-function refreshSelection(){for(const k of ['accessory','used','new'])syncSelection(k);const k=active(),rows=k==='templates'?[]:selectedRows(k),c=k==='templates'?{n:0,pages:0}:v532Counts(k,rows);selectedPreview.disabled=selectedPrint.disabled=!c.n;text(selectedPrint,'列印選取（'+c.n+'）');text(selectedPreview,'選取 A4 預覽');if(k!=='templates'){const all=v532Counts(k,data(k));text($('v530Count'),'本次 '+all.n+' 張｜已選 '+c.n+' 張');text($('v530FootNote'),'選取預計 '+c.pages+' 頁｜全部預計 '+all.pages+' 頁'+(k==='accessory'?'（橫式，依印表機設定）':''));}}
+function refreshSelection(){for(const k of ['accessory','used','new'])syncSelection(k);const k=active(),noPrint=(k==='templates'||k==='pricechange'),rows=noPrint?[]:selectedRows(k),c=noPrint?{n:0,pages:0}:v532Counts(k,rows);selectedPreview.disabled=selectedPrint.disabled=!c.n;text(selectedPrint,'列印選取（'+c.n+'）');text(selectedPreview,'選取 A4 預覽');if(k!=='templates'&&k!=='pricechange'){const all=v532Counts(k,data(k));text($('v530Count'),'本次 '+all.n+' 張｜已選 '+c.n+' 張');text($('v530FootNote'),'選取預計 '+c.pages+' 頁｜全部預計 '+all.pages+' 頁'+(k==='accessory'?'（橫式，依印表機設定）':''));}}
 
 refresh();window.__v530Ui={refresh,category,states};
 })();
@@ -16986,6 +17038,59 @@ refresh();window.__v530Ui={refresh,category,states};
   window.addEventListener('beforeprint',priceTagSyncVersionUI);
   window.addEventListener('focus',priceTagSyncVersionUI);
 })();
+
+/* ===== V5.3.15｜改價標卡直連 =====
+   僅在本分頁記憶體比對兩份二手機回收紀錄。
+   比對完成後把「改價後」rows 直接交給既有 buildUsedCardsFromRows()；不建立第二套產卡規則。 */
+const PRICE_CHANGE_STATE={old:null,newer:null,changed:[],added:[],removed:[],issues:[]};
+function pcText(v){return String(v??'').trim()}
+function pcKey(v){return pcText(v).normalize('NFKC').toUpperCase()}
+function pcEscape(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pcMoney(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString('zh-TW'):String(v??'')}
+function pcParseTime(v){const s=String(v??'');const m=s.match(/(20\d{2})[-\/]?(\d{1,2})[-\/]?(\d{1,2})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);if(!m)return null;const[,y,mo,d,h,mi,se='00']=m;return new Date(+y,+mo-1,+d,+h,+mi,+se)}
+function pcFmtTime(d){return d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`:'—'}
+function pcNotice(text,type='ok'){const el=document.getElementById('pcNotice');if(!el)return;el.textContent=text;el.className='pc-notice show '+type}
+function pcSheet(wb){const name=wb.SheetNames.find(n=>n==='二手機回收紀錄')||wb.SheetNames[0];return name?wb.Sheets[name]:null}
+async function pcReadFile(file){
+ if(typeof XLSX==='undefined')throw new Error('Excel 解析模組尚未載入，請確認網路連線');
+ const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),ws=pcSheet(wb);if(!ws)throw new Error(`${file.name} 找不到工作表`);
+ const exportText=ws['B1']?.v??'',exportTime=pcParseTime(exportText);if(!exportTime)throw new Error(`${file.name} 無法讀取 B1 匯出時間`);
+ const rows=parseUsedWorkbook(wb),map=new Map(),duplicates=[];let blank=0;
+ for(const row of rows){const key=pcKey(row.imei);if(!key){blank++;continue}if(map.has(key))duplicates.push(row.imei);else map.set(key,row)}
+ return {file,wb,ws,exportText,exportTime,rows,map,blank,duplicates:[...new Set(duplicates)]}
+}
+function pcCompare(){
+ const old=PRICE_CHANGE_STATE.old,neu=PRICE_CHANGE_STATE.newer;PRICE_CHANGE_STATE.changed=[];PRICE_CHANGE_STATE.added=[];PRICE_CHANGE_STATE.removed=[];PRICE_CHANGE_STATE.issues=[];
+ for(const [key,nr] of neu.map){const or=old.map.get(key);if(!or){PRICE_CHANGE_STATE.added.push(nr);continue}const op=Number(or.price),np=Number(nr.price);if(!Number.isFinite(op)||!Number.isFinite(np)){PRICE_CHANGE_STATE.issues.push(`IMEI/SN ${nr.imei}：設定售價不是數字`);continue}if(op!==np)PRICE_CHANGE_STATE.changed.push({type:np>op?'up':'down',oldRow:or,newRow:nr,oldPrice:op,newPrice:np,diff:np-op})}
+ for(const [key,or] of old.map)if(!neu.map.has(key))PRICE_CHANGE_STATE.removed.push(or);
+ if(old.blank)PRICE_CHANGE_STATE.issues.push(`改價前 IMEI/SN 空白 ${old.blank} 筆`);if(neu.blank)PRICE_CHANGE_STATE.issues.push(`改價後 IMEI/SN 空白 ${neu.blank} 筆`);if(old.duplicates.length)PRICE_CHANGE_STATE.issues.push(`改價前 IMEI/SN 重複 ${old.duplicates.length} 組`);if(neu.duplicates.length)PRICE_CHANGE_STATE.issues.push(`改價後 IMEI/SN 重複 ${neu.duplicates.length} 組`);
+ PRICE_CHANGE_STATE.changed.sort((a,b)=>{let c=BRAND_AZ_COLLATOR.compare(String(a.newRow.brand||''),String(b.newRow.brand||''));if(c)return c;c=BRAND_AZ_COLLATOR.compare(String(a.newRow.name||''),String(b.newRow.name||''));if(c)return c;return BRAND_AZ_COLLATOR.compare(String(a.newRow.imei||''),String(b.newRow.imei||''))});
+ pcRender();
+}
+function pcRender(){
+ const s=PRICE_CHANGE_STATE,neu=s.newer;document.getElementById('pcTotal').textContent=neu?neu.map.size:0;document.getElementById('pcChanged').textContent=s.changed.length;document.getElementById('pcUp').textContent=s.changed.filter(x=>x.type==='up').length;document.getElementById('pcDown').textContent=s.changed.filter(x=>x.type==='down').length;document.getElementById('pcIssues').textContent=s.issues.length+s.removed.length;
+ const btn=document.getElementById('pcSendBtn');if(btn)btn.disabled=!s.changed.length;
+ const box=document.getElementById('pcTable');if(!box)return;if(!neu){box.innerHTML='<div class="pc-empty">請先匯入兩份 Excel</div>';return}if(!s.changed.length){box.innerHTML='<div class="pc-empty">兩份報表沒有設定售價異動商品</div>';return}
+ let html='<table class="pc-table"><thead><tr><th>狀態</th><th>IMEI / SN</th><th>品牌</th><th>回收機款</th><th>等級</th><th>所在門市</th><th class="money">舊設定售價</th><th class="money">新設定售價</th><th class="money">差額</th></tr></thead><tbody>';
+ for(const x of s.changed){const r=x.newRow,label=x.type==='up'?'漲價':'降價';html+=`<tr><td><span class="pc-badge ${x.type}">${label}</span></td><td>${pcEscape(r.imei)}</td><td>${pcEscape(r.brand)}</td><td>${pcEscape(r.name)}</td><td>${pcEscape(r.grade)}</td><td>${pcEscape(r.store)}</td><td class="money">${pcMoney(x.oldPrice)}</td><td class="money">${pcMoney(x.newPrice)}</td><td class="money" style="font-weight:800;color:${x.diff>0?'#d94343':'#15915c'}">${x.diff>0?'+':''}${pcMoney(x.diff)}</td></tr>`}
+ html+='</tbody></table>';box.innerHTML=html;
+}
+async function priceChangeFilesSelected(files){
+ const arr=[...(files||[])].filter(f=>/\.(xlsx|xls)$/i.test(f.name));if(arr.length!==2){pcNotice('請一次選擇兩份 Excel：改價前與改價後。','warn');return}
+ try{pcNotice('正在讀取兩份 Excel…','warn');const pair=await Promise.all(arr.map(pcReadFile));pair.sort((a,b)=>a.exportTime-b.exportTime);if(pair[0].exportTime.getTime()===pair[1].exportTime.getTime())throw new Error('兩份 Excel 的匯出時間相同，無法判斷新舊');PRICE_CHANGE_STATE.old=pair[0];PRICE_CHANGE_STATE.newer=pair[1];document.getElementById('pcOldName').textContent=pair[0].file.name;document.getElementById('pcOldTime').textContent=pcFmtTime(pair[0].exportTime);document.getElementById('pcNewName').textContent=pair[1].file.name;document.getElementById('pcNewTime').textContent=pcFmtTime(pair[1].exportTime);pcCompare();const extra=[];if(PRICE_CHANGE_STATE.removed.length)extra.push(`舊檔有／新檔無 ${PRICE_CHANGE_STATE.removed.length} 筆`);if(PRICE_CHANGE_STATE.issues.length)extra.push(`資料提醒 ${PRICE_CHANGE_STATE.issues.length} 項`);pcNotice(`判斷完成：找到 ${PRICE_CHANGE_STATE.changed.length} 筆設定售價異動${extra.length?'；'+extra.join('；'):''}。`,'ok');document.getElementById('pcImportStatus').textContent=`已完成｜${PRICE_CHANGE_STATE.changed.length} 筆改價`}
+ catch(err){console.error(err);resetPriceChange(true);pcNotice(err.message||'Excel 讀取失敗','err')}
+}
+function priceChangeDrag(e){e.preventDefault();e.stopPropagation();if(e.dataTransfer)e.dataTransfer.dropEffect='copy';document.getElementById('pcDrop')?.classList.add('drag')}
+function priceChangeDragLeave(e){e.preventDefault();e.stopPropagation();document.getElementById('pcDrop')?.classList.remove('drag')}
+function priceChangeDrop(e){e.preventDefault();e.stopPropagation();document.getElementById('pcDrop')?.classList.remove('drag');priceChangeFilesSelected(e.dataTransfer?.files)}
+function resetPriceChange(silent=false){PRICE_CHANGE_STATE.old=null;PRICE_CHANGE_STATE.newer=null;PRICE_CHANGE_STATE.changed=[];PRICE_CHANGE_STATE.added=[];PRICE_CHANGE_STATE.removed=[];PRICE_CHANGE_STATE.issues=[];for(const [id,val] of Object.entries({pcOldName:'尚未載入',pcNewName:'尚未載入',pcOldTime:'—',pcNewTime:'—',pcImportStatus:'等待匯入'})){const el=document.getElementById(id);if(el)el.textContent=val}const n=document.getElementById('pcNotice');if(n)n.className='pc-notice';const inp=document.getElementById('pcFiles');if(inp)inp.value='';pcRender();if(!silent)toast('已清空本次改價比對')}
+function priceChangeSendToUsed(){
+ const s=PRICE_CHANGE_STATE;if(!s.newer||!s.changed.length){toast('目前沒有可產生的改價標卡');return}
+ const rows=s.changed.map(x=>({...x.newRow}));usedImportState={rows,file:`改價直連｜${s.newer.file.name}`,files:[s.old.file.name,s.newer.file.name],errors:[],priceChangeMode:true,priceChangeCount:rows.length,priceChangeTime:pcFmtTime(s.newer.exportTime)};buildUsedCardsFromRows(rows);
+ const nav=document.querySelector('.navbtn[data-page="used"]');if(nav)nav.click();requestAnimationFrame(()=>{const sum=document.getElementById('usedImportSummary');const note=sum?.querySelector('.summary-note');if(note)note.insertAdjacentHTML('afterbegin',`<b>改價直連：</b>${rows.length} 筆設定售價異動已送入正式二手機產卡核心｜改價後匯出時間 ${pcEscape(pcFmtTime(s.newer.exportTime))}<br>`);toast(`改價標卡已產生：${usedItems.length} 張`)})
+}
+pcRender();
+
 /* Performance instruments the final effective entry points, preserving result identity and errors. */
 (function(){
  'use strict';
