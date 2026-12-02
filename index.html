@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.17｜穿戴調撥單精確配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.19｜二手耳機保固與通訊配色修正 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.17</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.19</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.17',label:'穿戴調撥單精確配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.19',label:'二手耳機保固與通訊配色修正 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -16774,17 +16774,24 @@ window.__v5266SerializedPeripheralHotfix=true;
 :is(body,#batchGrid) .wear-card.v5313-audio.used-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-value {
   background:#fffbd5!important;
 }
-/* V5.3.14: audio network uses the battery palette in preview and print.
-   New audio: first row; used audio: second row. Keep warranty and watch cells unchanged. */
-:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).new-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-label:nth-child(3),
-:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).used-tone .wear-specs > .wear-spec-row:nth-child(2) > .wear-spec-label:nth-child(3) {
+/* New audio: preserve V5.3.14 battery/network palette unchanged. */
+:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).new-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-label:nth-child(3) {
   background:#23345f!important;
   background-color:#23345f!important;
 }
-:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).new-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-value:nth-child(4),
-:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).used-tone .wear-specs > .wear-spec-row:nth-child(2) > .wear-spec-value:nth-child(4) {
+:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).new-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-value:nth-child(4) {
   background:#fffbd5!important;
   background-color:#fffbd5!important;
+}
+/* V5.3.19: used audio only. Warranty/network share blue labels and white values.
+   Preserve the V5.3.17 name, first row, barcode, geometry and all other categories. */
+:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).used-tone .wear-specs > .wear-spec-row:nth-child(2) > .wear-spec-label {
+  background:#0d70b6!important;
+  background-color:#0d70b6!important;
+}
+:is(body,#batchGrid) .wear-card.v5313-audio:not(.v5286-apple-watch).used-tone .wear-specs > .wear-spec-row:nth-child(2) > .wear-spec-value {
+  background:#fff!important;
+  background-color:#fff!important;
 }
 
 </style>
