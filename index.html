@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.16｜二手耳機統一規範 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.17｜穿戴調撥單精確配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.16</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.17</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.16',label:'二手耳機統一規範 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.17',label:'穿戴調撥單精確配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -15791,7 +15791,45 @@ window.__v5266SerializedPeripheralHotfix=true;
     if(!norm(selected.p.battery)||['—','-','N/A'].includes(norm(selected.p.battery))||!(Number(selected.p.msrp)>0))return reject();
     return {targeted:true,hit:{...selected,parsed:{...parsed,version:'LTE'},score:995,matchMode:'v5312-apple-watch-ultra-bundle-hardgate'}};
   }
+  // V5.3.17: a transfer descriptor is not a model number; exact identity only.
+  function transferWearMatch(row){
+    if(row?.importType!=='transfer')return {targeted:false};
+    const raw=norm(row.name),main=mainName(raw),brand=key(row.brand);
+    const apple=brand==='apple'&&/^\s*(?:apple\s+)?watch\s*(?:series\s*|s\s*)8\b/i.test(main)&&net(main)==='gps';
+    const xiaomi=['mi','xiaomi','小米'].includes(brand)&&/^(?:(?:xiaomi|mi|小米)\s+)*buds\s*5$/i.test(main);
+    if(!apple&&!xiaomi)return {targeted:false};
+    const reject=()=>({targeted:true,hit:null});
+    const parsed=parseUsedMachine(raw,row.brand);
+    const blocks=[...raw.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+    const dev=norm(parsed.model).toUpperCase();
+    // Only a recognizable color/case descriptor can be discarded as a false model.
+    const descriptor=blocks.length===1&&(/錶殼|表殼|(?:黑|白|藍|銀|灰|金|綠|紅|粉|紫|色)(?:[+／/]|$)/.test(blocks[0]));
+    const explicitModel=descriptor?'':dev;
+    const size=mm(main),mode=net(main),tail=blocks[0]?.match(/\/\s*(GPS|WIFI|WI-FI|LTE|4G|BT)\s*$/i)?.[1]||'';
+    if(apple&&(![41,45].includes(size)||mode!=='gps'||(tail&&net(tail)!=='gps')||/Herm[eè]s|愛馬仕|米蘭|不鏽鋼|不銹鋼|鈦金屬/i.test(main+' '+(blocks[0]||'').split('+')[0])))return reject();
+    if(apple&&explicitModel&&explicitModel!==(size===45?'A2771':'A2770'))return reject();
+    if(xiaomi&&explicitModel&&explicitModel!=='M2341E1')return reject();
+    if(xiaomi&&parsed.capacity||xiaomi&&parsed.ram)return reject();
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{
+      if(apple){
+        if(key(p.brand)!=='apple'||key(p.category)!=='手錶'||generation(p.name)!=='S8'||mm(p.name)!==size||net(p.network)!=='gps'||model(p.model)!==(size===45?'A2771':'A2770'))return;
+        if(/Herm[eè]s|愛馬仕|米蘭|不鏽鋼|不銹鋼|鈦金屬/i.test(p.name))return;
+      }else{
+        if(!['mi','xiaomi','小米'].includes(key(p.brand))||key(p.category)!=='耳機'||! /^(?:(?:xiaomi|mi|小米)\s+)*buds\s*5$/i.test(norm(p.name))||norm(p.model).toUpperCase()!=='M2341E1')return;
+      }
+      if(parsed.capacity&&nrCap(p.rom)!==nrCap(parsed.capacity)||parsed.ram&&nrCap(p.ram)!==nrCap(parsed.ram))return;
+      list.push({idx,p});
+    });
+    const layer=v5215SelectSourceLayer(list,row);
+    if(!layer.length)return reject();
+    const sig=p=>JSON.stringify([norm(p.model),norm(p.name),norm(p.year),norm(p.network),norm(p.battery),Number(p.msrp)||0,nrCap(p.ram),nrCap(p.rom)]);
+    if(new Set(layer.map(x=>sig(x.p))).size!==1)return reject();
+    return {targeted:true,hit:{...layer[0],parsed:{...parsed,model:explicitModel,color:descriptor?blocks[0].split('/')[0]:parsed.color,version:apple?'GPS':parsed.version},score:996,matchMode:'v5317-transfer-wear-exact'}};
+  }
   usedMatchProduct=function(row){
+    const transfer=transferWearMatch(row);
+    if(transfer.targeted)return transfer.hit||null;
     const ultra=ultraMatch(row);
     if(ultra.targeted)return ultra.hit||null;
     const checked=findMatch(row);
@@ -15816,6 +15854,17 @@ window.__v5266SerializedPeripheralHotfix=true;
       let html=prevUsedWearHtml.apply(this,arguments);
       html=html.replace(/(<div class="wear-meta-val">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(date)+b);
       return html.replace(/(<div class="wear-meta-val price">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(msrp)+b);
+    }
+    if(!r?.manualSpec&&((key(p?.brand)==='apple'&&generation(p?.name)==='S8'&&generation(src)==='S8'&&net(p?.network)==='gps')||(norm(p?.model).toUpperCase()==='M2341E1'&&/buds\s*5/i.test(src)))){
+      let html=prevUsedWearHtml.apply(this,arguments);
+      const rawDate=norm(hqProductDateRaw(p)||p.year),date=/^\d{4}$/.test(rawDate)?rawDate+'年':wearDisplayDate(rawDate);
+      html=html.replace(/(<div class="wear-meta-val">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(date)+b);
+      html=html.replace(/(<div class="wear-meta-val price">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(formatSuggestedMsrp(p))+b);
+      if(norm(p?.model).toUpperCase()==='M2341E1'){
+        if(!norm(p.network))html=html.replace(/(<div class="wear-spec-label(?: dark)?">通訊<br>網路<\/div>\s*<div class="wear-spec-value[^"]*">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+'—'+b);
+        if(/^xiaomi\b/i.test(src))html=html.replace(/(<div class="wear-top-brand">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+'Xiaomi'+b);
+      }
+      return html;
     }
     if(['A2723','A2999'].includes(id)&&/\bwatch\b/i.test(src)&&net(mainName(src))==='gps'&&net(p?.network)==='gps'){
       const shown={...p,network:'藍牙'};
@@ -15872,7 +15921,7 @@ window.__v5266SerializedPeripheralHotfix=true;
   function isAppleWatch(p,r){
     if(!/^apple$/i.test(clean(p?.brand||r?.brand)))return false;
     const category=clean(p?.category||r?.small||'');
-    if(!/手錶|智慧錶|智能錶|smart\s*watch/i.test(category))return false;
+    if(!/手錶|智慧錶|智能錶|smart\s*watch/i.test(category)&&!/\bwatch\b/i.test(clean(r?.sourceName||p?.name).split('[')[0]))return false;
     const combined=[r?.sourceName,r?.sourceCleanName,r?.name,p?.name].filter(Boolean).join(' ');
     if(/錶帶|錶環|錶殼配件|watch\s*(?:band|strap|case)\b/i.test(clean(p?.name||'')))return false;
     return /\bwatch\b/i.test(combined);
@@ -16398,8 +16447,9 @@ window.__v5266SerializedPeripheralHotfix=true;
  function isSmartWatch(p,r){
    const cat=tidy(p?.category||r?.sourceSmall||r?.small||'');
    const name=tidy(p?.name||r?.sourceName||'');
-   return !v5316IsAudio(cat,name) && /手錶|智慧錶|智能錶|smart\s*watch/i.test(cat) &&
-     !/錶帶|錶環|保護殼|錶殼配件|watch\s*(?:band|strap|case)\b/i.test(name);
+   const main=front(r?.sourceName||name);
+   return !v5316IsAudio(cat,main) && (/手錶|智慧錶|智能錶|smart\s*watch/i.test(cat)||/\bwatch(?:\b|\d)/i.test(main)) &&
+     !/錶帶|錶環|保護殼|錶殼配件|watch\s*(?:band|strap|case)\b/i.test(main);
  }
  function generalFields(p,r){
    const source=front(r?.sourceName||r?.sourceCleanName||r?.name||p?.name||'');
@@ -16596,7 +16646,7 @@ window.__v5266SerializedPeripheralHotfix=true;
     const ctx=document.createElement('canvas').getContext('2d');if(!ctx)return;
     const family=getComputedStyle(el).fontFamily,available=108,height=30;
     let size=18.5;
-    const parts=text.match(/^(.+?[,，、；;])\s*(.+)$/);
+    const parts=text.match(/^(.+?[,，、；;])\s*(.+)$/)||text.match(/^(.+?)(充電盒[：:]?\s*.+)$/);
     const lines=parts?[parts[1],parts[2]]:[text];
     const fits=n=>{ctx.font='800 '+n+'px '+family;return lines.length*n*1.08<=height&&lines.every(v=>ctx.measureText(v).width<=available);};
     for(;size>8;size-=.5)if(fits(size))break;
@@ -16717,7 +16767,7 @@ window.__v5266SerializedPeripheralHotfix=true;
 :is(body,#batchGrid) .wear-card.v5286-apple-watch .wear-specs > .wear-spec-row:last-child > .wear-spec-value {
   --watch-cell-bg:var(--watch-value-yellow);
 }
-/* V5.3.16: used audio battery/health and network match the V5.3.14 dark/yellow pair. */
+/* V5.3.17: used audio battery/health and network match the V5.3.14 dark/yellow pair. */
 :is(body,#batchGrid) .wear-card.v5313-audio.used-tone .wear-specs > .wear-spec-row:first-child > .wear-spec-label {
   background:#23345f!important;
 }
