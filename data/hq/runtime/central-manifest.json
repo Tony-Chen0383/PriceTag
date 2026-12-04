@@ -1,14 +1,14 @@
 {
   "version": "5.2.65",
   "schema": "smartmobile-central-products-v1",
-  "currentFile": "./snapshots/central-products-20261203-150108-68143-1.json",
-  "updatedAt": "2026-12-03 15:01",
+  "currentFile": "./snapshots/central-products-20261204-201419-59972-1.json",
+  "updatedAt": "2026-12-04 20:14",
   "sources": {
     "general": {
       "sourceFileName": "20261202-標價卡與售價表(一般版).xlsb",
       "rows": 2706,
       "reportDate": "2026.11.27",
-      "updatedAt": "2026-12-03 15:01",
+      "updatedAt": "2026-12-04 20:14",
       "dataVersion": "2026.12.02",
       "file": ""
     },
@@ -16,27 +16,27 @@
       "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
       "rows": 25,
       "reportDate": "2026.09.17",
-      "updatedAt": "2026-12-03 15:01",
+      "updatedAt": "2026-12-04 20:14",
       "dataVersion": "2026.09.17",
       "file": ""
     },
     "international": {
-      "sourceFileName": "20261202-標價卡與售價表(國際版).xlsb",
-      "rows": 593,
-      "reportDate": "2026.11.27",
-      "updatedAt": "2026-12-03 15:01",
-      "dataVersion": "2026.12.02",
+      "sourceFileName": "20261204-標價卡與售價表(國際版).xlsb",
+      "rows": 608,
+      "reportDate": "2026.12.04",
+      "updatedAt": "2026-12-04 20:14",
+      "dataVersion": "2026.12.04",
       "file": ""
     },
     "screenBurn": {
-      "sourceFileName": "20261202-標價卡與售價表(烙印版).xlsb",
-      "rows": 840,
-      "reportDate": "2026.11.27",
-      "updatedAt": "2026-12-03 15:01",
-      "dataVersion": "2026.12.02",
+      "sourceFileName": "20261204-標價卡與售價表(烙印版).xlsb",
+      "rows": 844,
+      "reportDate": "2026.12.04",
+      "updatedAt": "2026-12-04 20:14",
+      "dataVersion": "2026.12.04",
       "file": ""
     }
   },
-  "totalRows": 4164,
-  "snapshotVersion": "5.2.65-20261203-150108-68143"
+  "totalRows": 4183,
+  "snapshotVersion": "5.2.65-20261204-201419-59972"
 }
