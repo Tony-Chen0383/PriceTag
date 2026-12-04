@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "5.2.75-1796000453602-5d98596b",
-  "updatedAt": "2026-11-30",
+  "version": "5.2.75-1796386566225-5c00532c",
+  "updatedAt": "2026-12-04",
   "fallbackMode": "text",
-  "brandCount": 101,
+  "brandCount": 102,
   "brands": {
     "switcheasy": {
       "displayName": "SwitchEasy",
@@ -898,14 +898,25 @@
       "scale": 1,
       "rev": "5d98596bf3ec57b43c20",
       "publishedAt": "2026-11-30T01:00:56.367Z"
+    },
+    "smartshield": {
+      "displayName": "SmartShield",
+      "file": "./brands/smartshield.png",
+      "aliases": [
+        "SmartShield",
+        "smartshield"
+      ],
+      "scale": 1,
+      "rev": "5c00532c86645b962551",
+      "publishedAt": "2026-12-04T12:16:10.085Z"
     }
   },
   "publishedVia": "V5.2.75 atomic git commit",
   "lastPublishedLogo": {
-    "key": "變形金剛transformers",
-    "displayName": "變形金剛TRANSFORMERS",
-    "rev": "5d98596bf3ec57b43c20",
-    "path": "assets/accessory-logos/brands/變形金剛transformers.png",
-    "publishedAt": "2026-11-30T01:00:56.367Z"
+    "key": "smartshield",
+    "displayName": "SmartShield",
+    "rev": "5c00532c86645b962551",
+    "path": "assets/accessory-logos/brands/smartshield.png",
+    "publishedAt": "2026-12-04T12:16:10.085Z"
   }
 }
