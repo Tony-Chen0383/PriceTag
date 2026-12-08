@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.21｜Apple 國際版新機型精確配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.22｜中央 RAM 變體隔離 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.21</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.22</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.21',label:'Apple 國際版新機型精確配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.22',label:'中央 RAM 變體隔離 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -8322,9 +8322,37 @@ function v529CellCurrencyInfo(wb,sheet,rowIndex,colIndex,rawValue){
     return v529CurrencyInfo([rawValue,cell?.w||'',cell?.z||''].join(' '));
   }catch(_){return v529CurrencyInfo(rawValue)}
 }
+// V5.3.22: preserve old HQ lookup for ordinary SKUs; resolve RAM-colliding keys from source rows.
+var v5322RamPriceIndex;
+function v5322RamGroups(){
+  let rows;try{rows=V51_SOURCE_PRODUCTS.general}catch(_){return null}
+  if(!Array.isArray(rows))return null;
+  if(v5322RamPriceIndex?.rows===rows)return v5322RamPriceIndex;
+  const name=new Map(),model=new Map();
+  function add(map,k,p){if(!map.has(k))map.set(k,[]);map.get(k).push(p)}
+  for(const p of rows){if(!p.brand||!p.rom)continue;if(p.name)add(name,hqPriceMapKey(p.brand,p.name,p.rom),p);if(p.model)add(model,hqPriceMapKey(p.brand,p.model,p.rom),p)}
+  const multi=arr=>new Set(arr.map(p=>nrCap(p.ram)).filter(x=>/^\d+(?:\.\d+)?$/.test(x))).size>1;
+  for(const map of [name,model])for(const [k,arr] of map)if(!multi(arr))map.delete(k);
+  return v5322RamPriceIndex={rows,name,model};
+}
+function v5322RamGroup(p){
+  if(!p)return null;const idx=v5322RamGroups();if(!idx)return null;
+  const n=p.name?idx.name.get(hqPriceMapKey(p.brand,p.name,p.rom)):null;
+  const m=p.model?idx.model.get(hqPriceMapKey(p.brand,p.model,p.rom)):null;
+  return n||m?[...new Set([...(n||[]),...(m||[])])]:null;
+}
+function v5322RamPrice(p){
+  if(!p||p.__v51Source&&p.__v51Source!=='general')return null;
+  const group=v5322RamGroup(p);if(!group)return null;
+  const ram=nrCap(p.ram),net=nrVersion(p.network),model=nrKey(p.model),name=nrKey(p.name);
+  const list=group.filter(q=>ram&&nrCap(q.ram)===ram&&(!model||nrKey(q.model)===model)&&(!name||nrKey(q.name)===name)&&(!net||nrVersion(q.network)===net));
+  const sig=q=>JSON.stringify([nrKey(q.model),nrKey(q.name),nrVersion(q.network),Number(q.msrp)||0,!!q.__v529MsrpForeign,nrText(q.year)]);
+  return {product:list.length&&new Set(list.map(sig)).size===1?list[0]:null};
+}
 function hqSuggestedMsrpIsForeign(p){
   if(!p)return false;
   if(p.__v529MsrpForeign)return true;
+  const exact=v5322RamPrice(p);if(exact)return !!exact.product?.__v529MsrpForeign;
   const k1=hqPriceMapKey(p.brand,p.name,p.rom),k2=hqPriceMapKey(p.brand,p.model,p.rom);
   return HQ_FOREIGN_MSRP_BY_NAME_ROM.has(k1)||HQ_FOREIGN_MSRP_BY_MODEL_ROM.has(k2);
 }
@@ -8347,12 +8375,14 @@ function hqNormalizeProductDate(v){
 }
 function hqProductDateRaw(p){
   if(!p||!HQ_PRICE_STATE.ready)return '';
+  const exact=v5322RamPrice(p);if(exact)return hqNormalizeProductDate(exact.product?.year)||'';
   const k1=hqPriceMapKey(p.brand,p.name,p.rom),k2=hqPriceMapKey(p.brand,p.model,p.rom);
   return HQ_DATE_BY_NAME_ROM.get(k1) || HQ_DATE_BY_MODEL_ROM.get(k2) || ''
 }
 function hqProductDisplayDate(p,fallback){return hqProductDateRaw(p)||wearDisplayDate(fallback||p?.year||'')}
 function hqSuggestedMsrpRaw(p){
   if(!p||!HQ_PRICE_STATE.ready||hqSuggestedMsrpIsForeign(p))return null;
+  const exact=v5322RamPrice(p);if(exact)return Number(exact.product?.msrp)>0?Number(exact.product.msrp):null;
   const k1=hqPriceMapKey(p.brand,p.name,p.rom),k2=hqPriceMapKey(p.brand,p.model,p.rom);
   return HQ_PRICE_BY_NAME_ROM.get(k1) ?? HQ_PRICE_BY_MODEL_ROM.get(k2) ?? null
 }
@@ -12676,33 +12706,40 @@ v533SyncTableHeader();v533PublishModeChanged();setTimeout(()=>{for(const t of V5
     if(!map.has(key))map.set(key,[]);
     map.get(key).push(p);
   }
-  function exactNameCandidate(map,p){
-    return map.get(v51NameKey(p))||null;
+  function ramSplitKeys(products,key){
+    const groups=new Map();
+    for(const p of products){const ram=nrCap(p.ram),k=key(p);if(!/^\d+(?:\.\d+)?$/.test(ram))continue;if(!groups.has(k))groups.set(k,new Set());groups.get(k).add(ram)}
+    return new Set([...groups].filter(([,rs])=>rs.size>1).map(([k])=>k));
   }
 
   v51RebuildProductLayer=function(){
     PRODUCTS.splice(V51_BASE_PRODUCT_COUNT);
 
     const baseByName=new Map(),baseByModel=new Map();
+    // V5.3.22: the general catalog can contain identical name/model/ROM with different RAM.
+    const general=V51_SOURCE_PRODUCTS.general||[];
+    const splitName=ramSplitKeys(general,v51NameKey),splitModel=ramSplitKeys(general.filter(p=>p.model),v51BaseKey);
+    const nameKey=p=>{const k=v51NameKey(p);return splitName.has(k)?k+'|ram:'+nrCap(p.ram):k};
+    const deviceKey=p=>{const k=v51BaseKey(p);return splitModel.has(k)?k+'|ram:'+nrCap(p.ram):k};
     for(let i=0;i<V51_BASE_PRODUCT_COUNT;i++){
       const p=PRODUCTS[i];
-      baseByName.set(v51NameKey(p),p);
-      if(p?.model)addModel(baseByModel,v51BaseKey(p),p);
+      baseByName.set(nameKey(p),p);
+      if(p?.model)addModel(baseByModel,deviceKey(p),p);
     }
 
     /* Pre-detect ambiguous general groups before any merge mutates PRODUCTS. */
     const groupSigs=new Map();
     for(const p of (V51_SOURCE_PRODUCTS?.general||[])){
       if(!p?.model)continue;
-      const k=v51BaseKey(p);
+      const k=deviceKey(p);
       if(!groupSigs.has(k))groupSigs.set(k,new Set());
       groupSigs.get(k).add(variantSig(p));
     }
     const ambiguous=new Set([...groupSigs.entries()].filter(([,set])=>set.size>1).map(([k])=>k));
 
     for(const p of (V51_SOURCE_PRODUCTS?.general||[])){
-      const modelKey=p?.model?v51BaseKey(p):'';
-      let t=exactNameCandidate(baseByName,p);
+      const modelKey=p?.model?deviceKey(p):'';
+      let t=baseByName.get(nameKey(p))||null;
 
       /* Safe model merge only when the CURRENT general catalog proves this model+ROM is one variant. */
       if(!t&&modelKey&&!ambiguous.has(modelKey)){
@@ -12713,12 +12750,12 @@ v533SyncTableHeader();v533PublishModeChanged();setTimeout(()=>{for(const t of V5
       if(t){
         v51MergeProduct(t,p);
         /* name may be normalized/updated by merge; refresh exact-name index. */
-        baseByName.set(v51NameKey(t),t);
+        baseByName.set(nameKey(t),t);
       }else{
         const cp={...p,__v51UsedOnly:false};
         PRODUCTS.push(cp);
-        baseByName.set(v51NameKey(cp),cp);
-        if(cp?.model)addModel(baseByModel,v51BaseKey(cp),cp);
+        baseByName.set(nameKey(cp),cp);
+        if(cp?.model)addModel(baseByModel,deviceKey(cp),cp);
       }
     }
 
@@ -17204,7 +17241,17 @@ function v5320VivoTarget(s){
 (function(){
   const oldUsed=usedMatchProduct,oldNew=matchProductFromStock;
   usedMatchProduct=function(row){
-    if(!v5320MeizuTarget(row))return oldUsed.apply(this,arguments);
+    if(!v5320MeizuTarget(row)){
+      const hit=oldUsed.apply(this,arguments);
+      if(!hit?.p||v5215SourceType(hit.p)!=='general'||!v5322RamGroup(hit.p))return hit;
+      const p=hit.p,parsed=parseUsedMachine(row.name,row.brand);
+      // A generic rescue must not cross RAM, model, name, or region for a known variant group.
+      const route=v5216IntlRoute(row);
+      if(!['none','taiwan'].includes(route.kind)||v5215BurnNeed(row))return hit; // preserve existing regional/burn policies
+      const n=v5212UsedNameKey(row,parsed),pn=v5212ProductNameKey(p,row?.importType==='transfer');
+      if(!n||n!==pn||!nrCap(parsed.ram)||nrCap(parsed.ram)!==nrCap(p.ram)||!nrCap(parsed.capacity)||nrCap(parsed.capacity)!==nrCap(p.rom)||parsed.model&&nrKey(parsed.model)!==nrKey(p.model)||parsed.version&&nrVersion(parsed.version)!==nrVersion(p.network))return null;
+      return hit;
+    }
     const parsed=parseUsedMachine(row.name,v5320RecoveryBrand(row.brand,row.name));
     if(v5215BurnNeed(row)||nrKey(parsed.model)!=='m2421'||nrCap(parsed.ram)!=='6'||nrCap(parsed.capacity)!=='128'||nrVersion(parsed.version)!=='5g')return null;
     const list=[];
@@ -17212,7 +17259,23 @@ function v5320VivoTarget(s){
     return v5320Unique(list);
   };
   matchProductFromStock=function(s){
-    if(!v5320VivoTarget(s))return oldNew.apply(this,arguments);
+    if(!v5320VivoTarget(s)){
+      const hit=oldNew.apply(this,arguments);
+      if(!hit?.p||hit.p.__v51UsedOnly||hit.p.__v51Source&&hit.p.__v51Source!=='general'||!v5322RamGroup(hit.p))return hit;
+      const raw=nrText(s.capacity).normalize('NFKC');
+      const pair=raw.match(/^\s*(\d+)\s*(?:GB)?\s*[+／/]\s*(\d+)\s*GB\s*$/i);
+      const ram=nrCap(s.ram||pair?.[1]||''),rom=nrCap(pair?.[2]||s.capacity);
+      if(!ram||!rom)return null; // no independent RAM identity: never choose a variant by row order
+      const p=hit.p,list=[];
+      const clean=nrText(s.name).replace(/\[[^\]]*\]/g,' ').trim();
+      const prefix=nrText(s.brand);
+      const name=nrKey(clean.startsWith(prefix+' ')?clean.slice(prefix.length).trim():clean);
+      if(name!==nrKey(p.name)||s.model&&nrKey(s.model)!==nrKey(p.model)||rom!==nrCap(p.rom)||s.version&&nrVersion(s.version)!==nrVersion(p.network))return null;
+      PRODUCTS.forEach((q,idx)=>{if(q.__v51UsedOnly||q.__v51Source&&q.__v51Source!=='general')return;
+        if(v51NameKey(q)===v51NameKey(p)&&nrKey(q.model)===nrKey(p.model)&&nrCap(q.ram)===ram&&nrVersion(q.network)===nrVersion(p.network))list.push({idx,p:q,score:hit.score,matchMode:'v5322-new-exact-ram'});
+      });
+      return v5320Unique(list);
+    }
     if(nrText(s.capacity)|| (nrText(s.version)&&!['藍牙','bluetooth','bt'].includes(nrVersion(s.version))))return null;
     const list=[];
     PRODUCTS.forEach((p,idx)=>{
