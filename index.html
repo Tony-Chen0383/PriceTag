@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.23｜Apple Watch SE3 GPS 料號精確配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.24｜Pad 7 Pro 柔光版精確配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.23</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.24</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.23',label:'Apple Watch SE3 GPS 料號精確配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.24',label:'Pad 7 Pro 柔光版精確配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -17237,9 +17237,32 @@ function v5320MeizuTarget(row){
 function v5320VivoTarget(s){
   return v511BrandKey(s?.brand)==='vivo'&&v5320MainlandName(s?.name,'vivo')==='budsair3'&&v5216IntlRoute({name:s.name,internationalVersion:s.internationalVersion||''}).kind==='international-generic'&&v5316IsAudio(s.small,s.name);
 }
+/* V5.3.24: Pad 7 Pro Taiwan display variants share the same hardware model.
+   Normalize only the confirmed Nano aliases; never collapse standard and Nano. */
+function v5324Pad7Variant(v){
+  let t=nrText(v).normalize('NFKC').replace(/\[[^\]]*\]/g,' ').trim();
+  t=t.replace(/^(?:(?:xiaomi|mi)\s+|小米\s*)/i,'');
+  const k=nrKey(t);
+  if(k==='pad7pro')return 'standard';
+  if(['pad7pronano','pad7pro奈米柔光螢幕','pad7pro奈米柔光屏','pad7pro奈米柔光版'].includes(k))return 'nano';
+  return '';
+}
 (function(){
   const oldUsed=usedMatchProduct,oldNew=matchProductFromStock;
   usedMatchProduct=function(row){
+    const padParsed=parseUsedMachine(row?.name,row?.brand);
+    const padVariant=v511BrandKey(row?.brand)==='xiaomi-family'?v5324Pad7Variant(padParsed.cleanName):'';
+    if(padVariant&&['none','taiwan'].includes(v5216IntlRoute(row).kind)&&!v5215BurnNeed(row)){
+      const ram=nrCap(padParsed.ram),rom=nrCap(padParsed.capacity),net=nrVersion(padParsed.version),model=nrKey(padParsed.model);
+      // Match only explicit storage/network; missing RAM may not select among multiple variants.
+      if(!rom||net&&net!=='wifi'||model&&model!=='24091rpadg')return null;
+      const list=[];
+      PRODUCTS.forEach((p,idx)=>{
+        if(v5215SourceType(p)!=='general'||v511BrandKey(p.brand)!=='xiaomi-family'||nrKey(p.category)!=='平板'||v5324Pad7Variant(p.name)!==padVariant||nrKey(p.model)!=='24091rpadg'||nrCap(p.rom)!==rom||ram&&nrCap(p.ram)!==ram||nrVersion(p.network)!=='wifi')return;
+        list.push({idx,p,parsed:padParsed,score:998,matchMode:'v5324-pad7pro-display-variant'});
+      });
+      return v5320Unique(list);
+    }
     if(!v5320MeizuTarget(row)){
       const hit=oldUsed.apply(this,arguments);
       if(!hit?.p||v5215SourceType(hit.p)!=='general'||!v5322RamGroup(hit.p))return hit;
