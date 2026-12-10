@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.24｜Pad 7 Pro 柔光版精確配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.25｜全品類品名自適應統一版</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.24</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.25</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.24',label:'Pad 7 Pro 柔光版精確配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.25',label:'全品類品名自適應統一版'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -8839,7 +8839,7 @@ function usedManualIsBlank(v){
   const s=String(v==null?'':v).trim();return !s||s==='—'||s==='$—';
 }
 function usedManualInlineFocus(el){
-  if(!el)return;el.dataset.before=el.textContent||'';
+  if(!el)return;if(el.matches('.cr-model')&&el.dataset.v5325Rendered===el.textContent&&el.dataset.v5325Source){el.textContent=el.dataset.v5325Source;}el.dataset.before=el.textContent||'';
   if(usedManualIsBlank(el.textContent))el.textContent='';
 }
 function usedManualInlineKeydown(e){
@@ -8857,7 +8857,7 @@ function usedManualEditableHtml(i,field,value,opt={}){
 function usedManualCleanUnit(v){return String(v||'').replace(/\s*(?:GB|G)\s*$/i,'').trim().replace(/^—$/,'')}
 function commitUsedManualInline(i,field,el){
   const r=usedItems[i];if(!r||!r.manualSpec)return;const p=r.manualProduct||(r.manualProduct={__manualSpec:true});let raw=String(el?.textContent||'').replace(/[\r\n]+/g,' ').trim();if(raw==='—')raw='';
-  if(field==='name'&&el?.closest('.v5313-audio')&&el.dataset.before===el.textContent)return;
+  if(field==='name'&&el?.closest('.v5313-audio,.phone-card')&&el.dataset.before===el.textContent){window.__v5293FitWatchName?.(el);return;}
   if((field==='name'||field==='network')&&r.tpl==='穿戴'){const v=window.__v5311WatchView?.fields(p,r);if(v&&raw===(field==='name'?v.label:v.network).replace(/^—$/,''))return;}
   switch(field){
     case 'brand':p.brand=raw;break;
@@ -16608,7 +16608,8 @@ window.__v5266SerializedPeripheralHotfix=true;
 <script id="v5293-watch-print-sync-hotfix">
 (function(){
   'use strict';
-  const query='.wear-card.v5286-apple-watch .wear-name-main,.wear-card.v5313-audio .wear-name-main';
+  const phoneQuery='.phone-card:not(.v5264-peripheral-card) .cr-model';
+  const query='.wear-card.v5286-apple-watch .wear-name-main,.wear-card.v5313-audio .wear-name-main,'+phoneQuery;
   // Design space: 330px card, 3px borders, 100+4px horizontal padding;
   // 60px name band, 5+5px vertical padding. Keep an 8px horizontal safety margin.
   const W=220,H=50,SAFE=8,cache=new Map(),limit=512;
@@ -16661,8 +16662,8 @@ window.__v5266SerializedPeripheralHotfix=true;
     }
     return {forced:null,pairs};
   }
-  function calculateAudio(text,family){
-    const width=204,height=48,parts=audioParts(text);
+  function calculateAudio(text,family,design={}){
+    const {width=204,height=48,parts=audioParts(text),singleMax=34,singleMin=24,dualMax=28.5,dualMin=15,subMax=19,splitMax=23,min=10.5}=design;
     const probe=document.createElement('div');
     probe.style.cssText='all:initial!important;position:fixed!important;left:-10000px!important;top:0!important;visibility:hidden!important;pointer-events:none!important;zoom:1!important;display:block!important;box-sizing:border-box!important;width:'+width+'px!important;padding:0!important;border:0!important;margin:0!important;font-family:'+family+'!important;font-weight:950!important;line-height:1.04!important;letter-spacing:-.3px!important;text-align:center!important;white-space:nowrap!important;';
     document.body.appendChild(probe);
@@ -16674,16 +16675,16 @@ window.__v5266SerializedPeripheralHotfix=true;
       return box.height<=height+.1&&probe.scrollWidth<=width&&[...range.getClientRects()].every(r=>r.left>=box.left-.25&&r.right<=box.right+.25);
     };
     try{
-      if(!parts.forced)for(let size=34;size>=24;size-=.5)if(fits([text],size))return {size,lines:[text],ready:true};
+      if(!parts.forced)for(let size=singleMax;size>=singleMin;size-=.5)if(fits([text],size))return {size,lines:[text],ready:true};
       if(parts.forced){
-        for(let size=28.5;size>=15;size-=.5){
-          for(let sub=Math.min(19,Math.floor(size*.67*2)/2);sub>=10.5;sub-=.5){
+        for(let size=dualMax;size>=dualMin;size-=.5){
+          for(let sub=Math.min(subMax,Math.floor(size*.67*2)/2);sub>=min;sub-=.5){
             if(fits(parts.forced,size,sub))return {size,sub,lines:parts.forced,ready:true};
           }
         }
       }else{
         const candidates=parts.pairs.sort((a,b)=>Math.abs(a[0].length-a[1].length)-Math.abs(b[0].length-b[1].length));
-        for(let size=23;size>=10.5;size-=.5){
+        for(let size=splitMax;size>=min;size-=.5){
           for(const lines of candidates)if(fits(lines,size))return {size,sub:size,lines,ready:true};
           if(fits([text],size))return {size,lines:[text],ready:true};
         }
@@ -16736,8 +16737,54 @@ window.__v5266SerializedPeripheralHotfix=true;
     fitAudioBattery(card);
     return {...result,text};
   }
+  // V5.3.25: phone/tablet name presentation only. Do not change source or matching keys.
+  function phoneParts(original,brand){
+    let text=String(original||'').replace(/\s+/g,' ').trim();
+    const aliases=/^(?:xiaomi|mi|小米)$/i.test(brand)?[brand,'Xiaomi','小米','Mi']:/^(?:samsung|三星)$/i.test(brand)?[brand,'Samsung','三星']:/^(?:apple|蘋果)$/i.test(brand)?[brand,'Apple','蘋果']:[brand];
+    for(let i=0;i<3;i++){
+      const alias=aliases.find(v=>v&&text.toLowerCase().startsWith(v.toLowerCase())&&(/[^\x00-\x7f]/.test(v)||/^\s/.test(text.slice(v.length))));
+      if(!alias)break;
+      const next=text.slice(alias.length).trim();if(!next)break;text=next;
+    }
+    const color=/^(?:[\p{Script=Han}]{0,7}(?:色)|黑|白|藍|綠|紅|紫|灰|銀|金|棕|粉|橘|黃|white|black|silver|gray|grey|blue|pink|green|red|purple|gold)$/iu;
+    text=text.replace(/\s*[（(\[【]([^）)\]】]+)[）)\]】]/g,(m,c)=>color.test(c.trim())?'':m).trim()||original;
+    // Normalize only the known Pad 7 Pro display variant; leave matching data untouched.
+    const nano=text.match(/^(Pad\s*7\s*Pro)\s*[（(]\s*(?:Nano|奈米柔光(?:螢幕|屏幕)?|纳米柔光(?:螢幕|屏幕)?)\s*[）)]$/i);
+    if(nano&&/^(?:xiaomi|mi|小米)$/i.test(brand))return {text:nano[1]+' 奈米柔光螢幕',parts:{forced:[nano[1],'奈米柔光螢幕'],pairs:[]}};
+    // Explicit suffixes stay visible. Unknown variants retain their original parentheses.
+    const suffix=text.match(/^(.+?)\s*([（(][^）)]+[）)])$/);
+    if(suffix&&suffix[1].trim()&&phoneNameClass(text)!=='phone-name-normal')return {text,parts:{forced:[suffix[1].trim(),suffix[2]],pairs:[]}};
+    return {text,parts:audioParts(text)};
+  }
+  function fitPhone(el){
+    if(el.isContentEditable&&document.activeElement===el)return null;
+    const card=el.closest('.phone-card');
+    const generated=el.children.length&&[...el.children].every(n=>n.dataset.v5325Line!==undefined);
+    const original=generated&&el.dataset.v5325Rendered===el.textContent?el.dataset.v5325Source:el.textContent;
+    const brand=card?.querySelector('.cr-brand')?.textContent.trim()||'';
+    const {text,parts}=phoneParts(original,brand);if(!text)return null;
+    const family=getComputedStyle(el).fontFamily,key=JSON.stringify(['phone',family,text,parts.forced]);
+    let result=cache.get(key);
+    if(!result){result=calculateAudio(text,family,{width:196,height:32,parts,singleMax:28,singleMin:19,dualMax:19,dualMin:13,subMax:13,splitMax:15,min:8});if(cache.size>=limit)cache.delete(cache.keys().next().value);cache.set(key,result);}
+    // Extremely long names: preserve text, use a smaller measured single line before allowing wrapping.
+    if(!result.ready){
+      const ctx=document.createElement('canvas').getContext('2d');let size=10.5;
+      if(ctx){for(;size>6;size-=.5){ctx.font='950 '+size+'px '+family;if(ctx.measureText(text).width<=190)break;}}
+      result={size,lines:[text],ready:!!ctx&&ctx.measureText(text).width<=190};
+    }
+    const signature=JSON.stringify(result);
+    if(!generated||el.dataset.v5325Lines!==signature||el.dataset.v5325Rendered!==el.textContent){
+      el.replaceChildren(...result.lines.map((line,i)=>{const span=document.createElement('span');span.dataset.v5325Line=String(i);span.textContent=line+(i<result.lines.length-1?' ':'');span.style.cssText='display:block!important;max-width:100%!important;white-space:nowrap!important;font-size:'+(i?(result.sub||result.size):result.size)+'px!important;line-height:1.04!important;font-weight:'+(i&&result.sub!==result.size?700:950)+'!important;letter-spacing:-.3px!important;';return span;}));
+      el.dataset.v5325Lines=signature;
+    }
+    el.dataset.v5325Source=original;el.dataset.v5325Rendered=el.textContent;
+    for(const [k,v] of Object.entries({'display':'flex','flex-direction':'column','align-items':'center','justify-content':'center','font-size':result.size+'px','line-height':'1.04','letter-spacing':'-.3px','white-space':'nowrap','text-align':'center'}))el.style.setProperty(k,v,'important');
+    el.dataset.v5293FitSize=String(result.size);el.dataset.v5293FitStatus=result.ready?'PASS':'FALLBACK';
+    return {...result,text};
+  }
   function fit(el){
     if(!el?.isConnected)return null;
+    if(el.matches(phoneQuery))return fitPhone(el);
     if(el.closest('.wear-card.v5313-audio'))return fitAudio(el);
     if(!el.closest('.wear-card.v5286-apple-watch'))return null;
     ensureYearNode(el);const text=(el.textContent||'').trim();if(!text)return null;
@@ -16758,7 +16805,7 @@ window.__v5266SerializedPeripheralHotfix=true;
     if(!root||!root.querySelector(query))return {total:0,ready:0,pending:0};
     try{if(document.fonts?.ready)await Promise.race([document.fonts.ready,new Promise(resolve=>setTimeout(resolve,1800))]);}catch(_){}
     const stats=fitAll(root);window.__v5293LastPrintFit=stats;
-    if(stats.pending)console.warn('Watch name exceeds design space:',stats);
+    if(stats.pending)console.warn('Product name exceeds design space:',stats);
     return stats;
   };
   // Apply the SAME cached design-space result synchronously to rebuilt A4 nodes.
@@ -16770,7 +16817,7 @@ window.__v5266SerializedPeripheralHotfix=true;
   let queued=false;
   function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;fitAll(document);});}
   const observer=new MutationObserver(muts=>{
-    if(muts.some(m=>((m.type==='characterData'?m.target.parentElement:m.target)?.closest?.(query))||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(query)||n.matches?.('.wear-card')||n.querySelector?.(query)))))schedule();
+    if(muts.some(m=>((m.type==='characterData'?m.target.parentElement:m.target)?.closest?.(query))||[...m.addedNodes].some(n=>n.nodeType===1&&(n.matches?.(query)||n.matches?.('.wear-card,.phone-card')||n.querySelector?.(query)))))schedule();
   });
   function ready(){observer.observe(document.body,{childList:true,subtree:true,characterData:true});schedule();priceTagSyncVersionUI();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
