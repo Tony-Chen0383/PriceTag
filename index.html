@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.22｜中央 RAM 變體隔離 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.23｜Apple Watch SE3 GPS 料號精確配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.22</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.23</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.22',label:'中央 RAM 變體隔離 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.23',label:'Apple Watch SE3 GPS 料號精確配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -10546,36 +10546,35 @@ function v5222NewSkuMsrp(p,fallback){
 </script>
 
 <script id="v526-apple-watch-se3-stock-sku-identity-hotfix">
-/* ===== V5.2.26｜Apple Watch SE3 GPS 44mm 銷售料號精確配對 =====
-   實際庫存：Apple Watch SE3(2026) GPS-44mm / MJL54TA/A / WIFI；
-   一般版：Apple / WATCH SE 3-44mm-GPS / A3325。
-   限此料號、系列、尺寸及 GPS 版本，絕不跨配 40mm / LTE / SE2。
-   原本所有中央匹配 Gate 保留，僅在原本匹配失敗時才嘗試此精準映射。
-*/
+/* V5.3.23: SE3 Taiwan GPS sales SKU -> exact hardware model.
+   Only verified sales SKUs; no guessing from SKU prefixes or price. */
 (function(){
   const previous=matchProductFromStock;
+  const skuMap=Object.freeze({mjl54taa:{size:'44',model:'a3325'},mjkr4taa:{size:'40',model:'a3324'}});
   matchProductFromStock=function(stock){
-    const oldMatch=previous(stock);
-    if(oldMatch)return oldMatch;
     if(!stock)return null;
     const brand=(typeof v511BrandKey==='function'?v511BrandKey(stock.brand):nrKey(stock.brand));
-    if(brand!=='apple')return null;
-    if(nrKey(stock.model)!=='mjl54taa')return null;
-    const skuName=nrKey(stock.name);
-    if(!/^(?:apple)?watchse3(?:2026)?gps44mm$/.test(skuName))return null;
+    const identity=brand==='apple'?skuMap[nrKey(stock.model)]:null;
+    if(!identity)return previous.apply(this,arguments);
+    const skuName=nrKey(stock.name),size=identity.size;
+    if(!new RegExp('^(?:apple)?watchse3(?:2026)?gps'+size+'mm$').test(skuName))return null;
     const ver=nrVersion(stock.version);
     if(ver&&ver!=='wifi'&&ver!=='gps')return null;
-    const memory=v522ParseStockMemory(stock.capacity);
-    const candidates=[];
+    const route=v5216IntlRoute(stock);
+    if(!['none','taiwan'].includes(route.kind))return null;
+    if(stock.small&&!/手錶|watch/i.test(stock.small))return null;
+    const memory=v522ParseStockMemory(stock.capacity),candidates=[];
     PRODUCTS.forEach((p,idx)=>{
-      if(p.__v51UsedOnly)return;
-      if(nrKey(p.brand)!=='apple'||nrKey(p.model)!=='a3325'||nrKey(p.name)!=='watchse344mmgps'||nrVersion(p.network)!=='gps')return;
+      if(p.__v51UsedOnly||!['general','base'].includes(p.__v51Source||'base'))return;
+      if(nrKey(p.brand)!=='apple'||nrKey(p.model)!==identity.model||nrKey(p.name)!=='watchse3'+size+'mmgps'||nrVersion(p.network)!=='gps')return;
       if(nrKey(p.category)!==nrKey('手錶'))return;
       if(memory.rom&&nrCap(p.rom)!==memory.rom)return;
       if(memory.ram&&nrCap(p.ram)!==memory.ram)return;
-      candidates.push({idx,p,score:100,matchMode:'v526-watch-se3-gps-44mm-exact-sku'});
+      candidates.push({idx,p,score:100,matchMode:'v5323-watch-se3-gps-'+size+'mm-exact-sku'});
     });
-    return candidates.length===1?candidates[0]:null;
+    const general=candidates.filter(x=>x.p.__v51Source==='general');
+    const list=general.length?general:candidates;
+    return list.length===1?list[0]:null;
   };
 })();
 </script>
