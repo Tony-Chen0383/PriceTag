@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.25｜全品類品名自適應統一版</title>
+<title>創宇標籤／標價卡列印工具 V5.3.26｜Apple Watch Ultra 初代配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7284,7 +7284,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.25</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.26</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7750,7 +7750,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.25',label:'全品類品名自適應統一版'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.26',label:'Apple Watch Ultra 初代配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -17397,5 +17397,85 @@ function v5324Pad7Variant(v){
 
 
 
+<script id="v5326-apple-watch-ultra1-transfer-hotfix">
+/* V5.3.26 | Apple Watch Ultra (2022) 調撥單精確配對 Hotfix
+   Scope: first-generation Apple Watch Ultra, 49mm, LTE, Taiwan / Canada transfers.
+   Taiwan uses general A2684, Canada uses only generic international A2684.
+   The two source workbooks have no battery capacity for A2684; never borrow Ultra 2/3
+   hardware or create an invented SKU. Retain the transfer sale price and battery health. */
+(function(){
+  'use strict';
+  const previousMatch=usedMatchProduct,previousWear=usedWearHtml;
+  const clean=v=>String(v??'').normalize('NFKC').replace(/\s+/g,' ').trim();
+  const main=v=>clean(v).split('[')[0].trim();
+  const region=v=>/^(?:台版|台灣版|台灣|TW)$/i.test(clean(v))?'tw':/^(?:加拿大版|加拿大|Canada|CA)$/i.test(clean(v))?'ca':'';
+  const targetPrefix=v=>/^(?:Apple\s+)?Watch\s+Ultra(?=\s|[-(]|$)/i.test(main(v))&&!/^(?:Apple\s+)?Watch\s+Ultra\s*\d(?!\d{1,2}\s*mm)/i.test(main(v));
+  const sourceName=v=>/^(?:Apple\s+)?Watch\s+Ultra(?:\s+GPS\s*\+\s*(?:4G|LTE)|\s+(?:4G|LTE))?\s*-?\s*49\s*mm$/i.test(main(v));
+  const sourceModel=v=>clean(v).toUpperCase();
+  const network=v=>/\b(?:LTE|4G|Cellular)\b/i.test(clean(v))?'lte':/\b(?:5G|GPS|Wi-?Fi|BT|Bluetooth)\b/i.test(clean(v))?'other':'';
+  function candidate(p,route){
+    if(v511BrandKey(p?.brand)!=='apple'||nrKey(p?.category)!==nrKey('手錶')||sourceModel(p?.model)!=='A2684'||network(p?.network)!=='lte')return false;
+    const name=clean(p.name),layer=v5215SourceType(p);
+    if(route==='tw')return layer==='general'&&!p.__v51UsedOnly&&/^(?:Apple\s+)?Watch\s+Ultra\s*-?\s*49\s*mm$/i.test(name);
+    return layer==='international'&&clean(p.__v51InternationalVersion)==='國際版'&&/^(?:Apple\s+)?Watch\s+Ultra\s*-?\s*49\s*mm\s*\(國際版\)$/i.test(name);
+  }
+  function match(row){
+    const route=region(row?.internationalVersion);
+    if(row?.importType!=='transfer'||v511BrandKey(row?.brand)!=='apple'||!route||!targetPrefix(row.name))return {targeted:false};
+    const reject=reason=>({targeted:true,hit:null,reason});
+    if(!sourceName(row.name)||v5215BurnNeed(row))return reject('第一代 Ultra 必須為 49mm、無烙印且無額外 SKU 變體');
+    const raw=clean(row.name),parsed=parseUsedMachine(raw,row.brand);
+    const blocks=[...raw.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+    let dev=sourceModel(parsed.model),color=parsed.color||'';
+    // A sole case/strap colour descriptor is not the device model.
+    if(blocks.length===1&&/鈦金屬[^/]*錶殼/i.test(blocks[0])&&!/\bA\d{4}\b/i.test(blocks[0])){
+      dev='';color=blocks[0].split('/')[0];
+    }
+    if(dev&&dev!=='A2684')return reject('來源原廠型號不符 A2684');
+    const tail=blocks.at(-1)?.match(/\/\s*(LTE|4G|5G|GPS|WIFI|WI-FI|BT|BLUETOOTH)\s*$/i)?.[1]||parsed.version||'';
+    const mn=network(main(raw)),tn=network(tail);
+    if((mn||tn)!=='lte'||(tn&&tn!=='lte')||(mn&&mn!=='lte'))return reject('來源網路規格不符 LTE');
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{
+      if(!candidate(p,route))return;
+      if(parsed.ram&&nrCap(parsed.ram)!==nrCap(p.ram)||parsed.capacity&&nrCap(parsed.capacity)!==nrCap(p.rom))return;
+      list.push({p,idx});
+    });
+    if(!list.length)return reject('對應中央來源尚無第一代 Ultra A2684');
+    const sig=p=>JSON.stringify([clean(p.name),sourceModel(p.model),nrCap(p.ram),nrCap(p.rom),network(p.network),clean(p.year),clean(p.battery),clean(p.processor),clean(p.display),Number(p.msrp)||0,Number(p.priceA)||0,Number(p.priceS)||0,Number(p.priceB)||0,Number(p.priceC)||0,!!p.__v529MsrpForeign]);
+    if(new Set(list.map(x=>sig(x.p))).size!==1)return reject('同來源中央規格不唯一，禁止猜測');
+    return {targeted:true,hit:{...list[0],parsed:{...parsed,model:dev,color,version:'LTE'},score:999,matchMode:'v5326-apple-watch-ultra1-transfer-'+route}};
+  }
+  usedMatchProduct=function(row){
+    const m=match(row);
+    return m.targeted?m.hit:previousMatch.apply(this,arguments);
+  };
+  usedWearHtml=function(p,r){
+    let html=previousWear.apply(this,arguments);
+    if(r?.manualSpec||v511BrandKey(p?.brand)!=='apple'||sourceModel(p?.model)!=='A2684'||!sourceName(r?.sourceName))return html;
+    const route=region(r.internationalVersion);
+    if(!route||!candidate(p,route))return html;
+    // Prefer the exact source's actual launch date; never manufacture Jan 1 from year-only data.
+    const date=clean(p.year);
+    if(date){
+      const shown=/^\d{4}$/.test(date)?date+'年':wearDisplayDate(date);
+      html=html.replace(/(<div class="wear-meta-val">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(shown)+b);
+    }
+    // The Canadian generic international A2684 row has no MSRP in the workbook.
+    // The transfer itself has a dedicated 建議售價 column. Preserve that amount only
+    // for the exact matched transfer, not any regional A2684 or foreign currency SKU.
+    if(route==='ca'&&!hqSuggestedMsrpIsForeign(p)&&!(Number(p.msrp)>0)&&!(hqSuggestedMsrpRaw(p)>0)){
+      const matches=(usedImportState?.rows||[]).filter(x=>x.importType==='transfer'&&String(x.imei)===String(r.imei)&&x.name===r.sourceName&&region(x.internationalVersion)==='ca');
+      if(matches.length===1&&Number(matches[0].suggestedPrice)>0){
+        const amount=Math.round(Number(matches[0].suggestedPrice));
+        html=html.replace(/(<div class="wear-meta-val price">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h('$'+amount.toLocaleString('zh-TW'))+b);
+      }
+    }
+    return html;
+  };
+  window.__v5326Ultra1={match};
+})();
+
+</script>
 </body>
 </html>
