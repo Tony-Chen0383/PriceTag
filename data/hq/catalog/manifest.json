@@ -1,6 +1,6 @@
 {
   "version": "5.2.65",
-  "updatedAt": "2026-12-10 11:44",
+  "updatedAt": "2026-12-22 09:03",
   "sources": {
     "general": {
       "file": "../suggested-prices/current/hq-suggested-price.xlsb",
@@ -11,48 +11,21 @@
       "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
       "rows": 25,
       "reportDate": "2026.09.17",
-      "updatedAt": "2026-12-10 11:44",
-      "pending": {
-        "file": "./scheduled/special-20261218-0000-442232.xlsb",
-        "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
-        "rows": 25,
-        "reportDate": "2026.09.17",
-        "updatedAt": "2026-12-17 10:27",
-        "effectiveAt": "2026-12-17T16:00:00.000Z",
-        "scheduledAt": "2026-12-17 10:27"
-      }
+      "updatedAt": "2026-12-22 09:03"
     },
     "international": {
       "file": "./international.xlsb",
-      "sourceFileName": "20261209-標價卡與售價表(國際版).xlsb",
-      "rows": 608,
-      "reportDate": "2026.12.04",
-      "updatedAt": "2026-12-10 11:44",
-      "pending": {
-        "file": "./scheduled/international-20261218-0000-442238.xlsb",
-        "sourceFileName": "20261218-標價卡與售價表(國際版).xlsb",
-        "rows": 612,
-        "reportDate": "2026.12.15",
-        "updatedAt": "2026-12-17 10:27",
-        "effectiveAt": "2026-12-17T16:00:00.000Z",
-        "scheduledAt": "2026-12-17 10:27"
-      }
+      "sourceFileName": "20261222-標價卡與售價表(國際版).xlsb",
+      "rows": 619,
+      "reportDate": "2026.12.21",
+      "updatedAt": "2026-12-22 09:03"
     },
     "screenBurn": {
       "file": "./screen-burn.xlsb",
-      "sourceFileName": "20261204-標價卡與售價表(烙印版).xlsb",
-      "rows": 844,
-      "reportDate": "2026.12.04",
-      "updatedAt": "2026-12-10 11:44",
-      "pending": {
-        "file": "./scheduled/screenBurn-20261218-0000-442246.xlsb",
-        "sourceFileName": "20261218-標價卡與售價表(烙印版).xlsb",
-        "rows": 855,
-        "reportDate": "2026.12.15",
-        "updatedAt": "2026-12-17 10:27",
-        "effectiveAt": "2026-12-17T16:00:00.000Z",
-        "scheduledAt": "2026-12-17 10:27"
-      }
+      "sourceFileName": "20261218-標價卡與售價表(烙印版)V1.xlsb",
+      "rows": 858,
+      "reportDate": "2026.12.18",
+      "updatedAt": "2026-12-22 09:03"
     }
   }
 }
