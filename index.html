@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.34｜Watch Ultra 美版／Buds3 Pro 配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.35｜Watch S10 鋁金屬價格分流 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.34</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.35</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.34',label:'Watch Ultra 美版／Buds3 Pro 配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.35',label:'Watch S10 鋁金屬價格分流 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -11966,7 +11966,9 @@ v533SyncTableHeader();v533PublishModeChanged();setTimeout(()=>{for(const t of V5
   function isAppleWatchItem(item){const p=productAt(item);return !!item&&!item.manualSpec&&watchProduct(p)&&/watch/i.test(String(item.sourceName||p?.name||''))}
   function calcPriceDiff(item){
     if(!isAppleWatchItem(item)||typeof v521ProductGradePrice!=='function')return null;
-    const p=productAt(item),grade=String(item.grade||'').trim().toUpperCase(),source=Math.round(Number(item.sourcePrice||item.price)||0),central=v521ProductGradePrice(p,grade);
+    const p=productAt(item);
+    if(window.__v5335Diagnostics?.burnReference(item,p))return null;
+    const grade=String(item.grade||'').trim().toUpperCase(),source=Math.round(Number(item.sourcePrice||item.price)||0),central=v521ProductGradePrice(p,grade);
     if(!(source>0&&central>0)||source===central)return null;
     return {source,central,grade};
   }
@@ -17825,6 +17827,131 @@ function v5324Pad7Variant(v){
     return html.replace('中央未建檔｜直接點卡片欄位補資料',label);
   };
   window.__v5334Diagnostics={identify,centralMatch};
+})();
+</script>
+<script id="v5335-s10-aluminum-price-gate">
+/* V5.3.35 | Apple Watch S10 46mm aluminum GPS/LTE: material and burn-specific SKU.
+   Source transfer MSRP is authoritative for these two validated identities.
+   A2999 (GPS) and A3003 (LTE) are distinct; A3003 aluminum and titanium share
+   the same device model. No by-model HQ MSRP lookup after renaming the card. */
+(function(){
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const head=v=>clean(v).split('[')[0].trim();
+  const mdl=v=>nrKey(v);
+  const net=v=>/\b(?:lte|4g|cellular)\b/i.test(clean(v))?'lte':/\b(?:gps|wifi|wi-fi|bt|bluetooth)\b|藍牙/i.test(clean(v))?'gps':'';
+  const series=v=>/^(?:Apple\s+)?Watch\s*(?:Series\s*10|S\s*10)(?=\s|[-_(（]|$)/i.test(head(v));
+  const size=v=>/\b46\s*mm\b/i.test(head(v));
+  const aluminum=v=>/鋁金屬|鋁殼|alumin(?:um|ium)/i.test(clean(v));
+  const other=v=>/鈦金屬|鈦殼|titanium|不[鏽銹]鋼|stainless|herm[eè]s|愛馬仕|米蘭|milanese/i.test(clean(v));
+  const models={gps:'A2999',lte:'A3003'};
+  const validDate=v=>/^\d{4}$/.test(clean(v))?clean(v)+'年':clean(v);
+  function identify(row){
+    if(!row||v511BrandKey(row.brand)!=='apple'||v5216IntlRoute(row).kind!=='taiwan'||!series(row.name)||!size(row.name))return null;
+    const main=head(row.name),blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+    const explicit=blocks[0]&&/^A\d{4}$/i.test(blocks[0])?blocks[0]:'';
+    const desc=blocks[explicit?1:0]||'',casePart=desc.split('+')[0].split('/')[0];
+    if(other(main)||(!aluminum(main)&&!aluminum(casePart)))return null;
+    const reject=()=>({valid:false});
+    // Do not supersede the existing recovery matcher for legacy retail part numbers.
+    if(row.importType!=='transfer'&&!explicit)return null;
+    if(other(casePart)||blocks.length>(explicit?2:1))return reject();
+    if(desc&&!/(?:錶殼|表殼)/.test(casePart))return reject();
+    const mode=net(main),tail=desc.match(/\/\s*(LTE|4G|GPS|WIFI|WI-FI|BT|BLUETOOTH)\s*$/i)?.[1]||'';
+    if(!mode||tail&&net(tail)!==mode||explicit&&mdl(explicit)!==mdl(models[mode]))return reject();
+    const parsed=parseUsedMachine(row.name,row.brand);
+    return {valid:true,mode,model:models[mode],burn:v5215BurnNeed(row),parsed:{...parsed,model:explicit||'',color:desc.replace(/\/\s*(LTE|4G|GPS|WIFI|WI-FI|BT|BLUETOOTH)\s*$/i,'')||parsed.color||'',version:mode==='lte'?'LTE':'GPS'}};
+  }
+  function exactHardware(p,id){
+    if(!id?.valid||v511BrandKey(p?.brand)!=='apple'||nrKey(p?.category)!==nrKey('手錶')||mdl(p?.model)!==mdl(id.model))return false;
+    if(!series(p.name)||!size(p.name)||other(p.name)||net(p.network)!==id.mode)return false;
+    const nameNet=net(p.name);
+    if(nameNet&&nameNet!==id.mode)return false;
+    if(p.rom&&nrCap(p.rom)!=='64')return false;
+    return true;
+  }
+  const general=p=>v5215SourceType(p)==='general'&&!p.__v51UsedOnly&&!v5215BurnNeed({screenBurn:p.__v51ScreenBurn,name:p.name});
+  // Capture the shipped general data, not a synthetic SKU or a wrong-model price.
+  const embedded={};
+  for(const mode of Object.keys(models)){
+    const id={valid:true,mode,model:models[mode]};
+    const list=PRODUCTS.filter(p=>general(p)&&exactHardware(p,id));
+    if(list.length===1)embedded[mode]={...list[0]};
+  }
+  function unique(list,id,mode){
+    const sig=x=>JSON.stringify([nrKey(x.p.name),nrKey(x.p.model),nrCap(x.p.ram),nrCap(x.p.rom),net(x.p.network),nrKey(x.p.battery),nrText(x.p.year),Number(x.p.msrp)||0,Number(x.p.priceS)||0,Number(x.p.priceA)||0,Number(x.p.priceB)||0,Number(x.p.priceC)||0,!!x.p.__v529MsrpForeign]);
+    return list.length&&new Set(list.map(sig)).size===1?{...list[0],parsed:id.parsed,score:999,matchMode:'v5335-s10-aluminum-'+mode}:null;
+  }
+  function match(row,id){
+    if(!id?.valid)return null;
+    const exact=[];
+    PRODUCTS.forEach((p,idx)=>{if(exactHardware(p,id))exact.push({p,idx})});
+    if(id.burn){
+      const scoped=exact.filter(x=>v5215SourceType(x.p)==='screenBurn'&&clean(x.p.__v51ScreenBurn)===id.burn);
+      if(scoped.length)return unique(scoped,id,'burn-exact');
+    }
+    return unique(exact.filter(x=>general(x.p)),id,id.burn?'general-hardware-reference':'general-exact');
+  }
+  const previousMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    const id=identify(row);
+    return id?match(row,id):previousMatch.apply(this,arguments);
+  };
+  const previousManual=buildManualUsedProduct;
+  buildManualUsedProduct=function(row,parsed){
+    const p=previousManual.apply(this,arguments),id=identify(row),backup=id?.valid&&embedded[id.mode];
+    if(!backup)return p;
+    for(const k of ['category','model','ram','rom','processor','cores','display','battery','network','year'])p[k]=backup[k];
+    p.name=id.parsed.cleanName||backup.name;p.colors=id.parsed.color;
+    p.msrp=row.importType==='transfer'&&Number(row.suggestedPrice)>0?Number(row.suggestedPrice):Number(backup.msrp)||'';
+    p.__v5335Reference=true;p.__v5335OwnMsrp=true;
+    return p;
+  };
+  const priorRaw=hqSuggestedMsrpRaw,priorForeign=hqSuggestedMsrpIsForeign,priorDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){
+    if(p?.__v5335OwnMsrp)return Number(p.msrp)>0?Number(p.msrp):null;
+    return priorRaw.apply(this,arguments);
+  };
+  hqSuggestedMsrpIsForeign=function(p){
+    if(p?.__v5335OwnMsrp)return false;
+    return priorForeign.apply(this,arguments);
+  };
+  hqProductDateRaw=function(p){
+    if(p?.__v5335Reference)return validDate(p.year);
+    if(p?.__v5335OwnDate)return p.__v5335OwnDate;
+    return priorDate.apply(this,arguments);
+  };
+  function itemIdentity(r){
+    if(!r)return null;
+    return identify({brand:v515InferBrandFromMachineName(r.sourceName),name:r.sourceName,internationalVersion:r.internationalVersion,screenBurn:r.screenBurn,importType:r.sourceImportType});
+  }
+  function burnReference(item,p){
+    const id=itemIdentity(item);
+    return !!(id?.valid&&id.burn&&exactHardware(p,id)&&general(p)&&!item.manualSpec);
+  }
+  const previousWear=usedWearHtml;
+  usedWearHtml=function(p,r){
+    const id=itemIdentity(r);
+    if(!r?.manualSpec&&id?.valid&&exactHardware(p,id)){
+      const backup=embedded[id.mode];
+      const source=Number(r.sourceSuggestedPrice)||0;
+      const amount=r.sourceImportType==='transfer'&&source>0?source:Number(p.msrp)||Number(backup?.msrp)||0;
+      const date=validDate(priorDate(p)||p.year||backup?.year||'');
+      p={...p,msrp:amount,battery:p.battery||backup?.battery||'',__v5335OwnMsrp:true,__v5335OwnDate:date};
+    }
+    return previousWear.call(this,p,r);
+  };
+  const previousInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    let html=previousInline.apply(this,arguments);
+    if(r?.manualProduct?.__v5335Reference)return html.replace('中央未建檔｜直接點卡片欄位補資料','同型號鋁金屬規格參照｜中央 SKU 待核');
+    if(burnReference(r,productAt(r))){
+      const burn=itemIdentity(r).burn;
+      const note='<div class="v534-central-note"><strong>'+h(burn)+'烙印｜一般版共通規格</strong><span class="v534-warn">烙印版等級價格待核對</span></div>';
+      html=html.replace(/<\/div>\s*$/,note+'</div>');
+    }
+    return html;
+  };
+  window.__v5335Diagnostics={identify,exactHardware,match,burnReference};
 })();
 </script>
 </body>
