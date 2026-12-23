@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.33｜Lenovo／Redmi 平板精確規格 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.34｜Watch Ultra 美版／Buds3 Pro 配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.33</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.34</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.33',label:'Lenovo／Redmi 平板精確規格 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.34',label:'Watch Ultra 美版／Buds3 Pro 配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -17697,6 +17697,134 @@ function v5324Pad7Variant(v){
     return html.replace('中央未建檔｜直接點卡片欄位補資料','原廠規格參照｜中央 SKU 待建檔');
   };
   window.__v5333Diagnostics={target,centralMatch};
+})();
+</script>
+<script id="v5334-ultra-buds3-pro-exact">
+/* V5.3.34 | US Apple Watch Ultra 1 & Galaxy Buds3 Pro exact transfer mapping.
+   US Ultra model and date: https://support.apple.com/zh-tw/108056
+   https://www.apple.com/newsroom/2022/09/apple-watch-ultra-and-next-generation-airpods-pro-available-in-stores-friday/
+   Battery reference (physical teardown): https://www.ifixit.com/Device/Apple_Watch_Ultra
+   Buds3 Pro: https://www.samsung.com/tw/audio-sound/galaxy-buds/galaxy-buds3-pro-silver-sm-r630nzaabri/
+   Exact regional SKU takes precedence. Never pass A2684 as a verified US A2622, or Buds3/FE as Buds3 Pro. */
+(function(){
+  const ULTRA={kind:'ultra',model:'A2622',battery:'542mAh',network:'LTE',year:'2022-09-23',category:'手錶'};
+  const BUDS={kind:'buds',model:'SM-R630',battery:'(充電盒-515mAh)(耳機-53mAh)',network:'藍牙',year:'2024',category:'耳機'};
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const head=v=>clean(v).split('[')[0].trim();
+  const us=v=>/^(?:美版|美國版|美國|US|USA|United States)$/i.test(clean(v));
+  const tw=r=>v5216IntlRoute(r).kind==='taiwan';
+  const ultraName=v=>/^(?:Apple\s+)?Watch\s+Ultra(?:\s+GPS\s*\+\s*(?:4G|LTE)|\s+(?:4G|LTE))?\s*-?\s*49\s*mm$/i.test(head(v));
+  const budsName=v=>/^(?:Samsung\s+)?(?:Galaxy\s+)?Buds\s*3\s*Pro(?:\s*真無線藍[牙芽]耳機)?$/i.test(head(v));
+  const mdl=v=>nrKey(v);
+  const budsModel=v=>/^(?:sm)?r630$/.test(mdl(v));
+  const isLTE=v=>nrVersion(v)==='4g'||/^(?:gps\s*\+\s*)?lte$/i.test(clean(v));
+  const isBT=v=>/^(?:藍[牙芽]|bluetooth|bt)(?:\s*v?\d+(?:\.\d+)?)?$/i.test(clean(v));
+  const colorBits=v=>{
+    const a=clean(v).split('/').map(clean);
+    return /^(?:銀河灰|雲朵白)$/.test(a[0])&&(a.length===1||a.length===2&&isBT(a[1]))?a[0]:'';
+  };
+  function identify(row){
+    if(!row)return null;
+    const brand=v511BrandKey(row.brand),transfer=row.importType==='transfer';
+    if(v5215BurnNeed(row))return null;
+    const blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+    const parsed=parseUsedMachine(row.name,row.brand);
+    const isUltra=brand==='apple'&&us(row.internationalVersion)&&ultraName(row.name);
+    const isBuds=brand==='samsung'&&tw(row)&&budsName(row.name);
+    if(!isUltra&&!isBuds)return null;
+    const invalid=()=>({valid:false,spec:isUltra?ULTRA:BUDS});
+    if(isUltra){
+      // Transfer: descriptor-only or [A2622][descriptor]. Recovery requires explicit model.
+      const explicit=blocks[0]&&/^A\d{4}$/i.test(blocks[0])?blocks[0]:'';
+      if(explicit&&mdl(explicit)!=='a2622'||!transfer&&!explicit||blocks.length>(explicit?2:1))return invalid();
+      const descriptor=blocks[explicit?1:0]||'';
+      if(descriptor&&!/^鈦金屬[^/]*錶殼[^/]*(?:\/(?:LTE|4G))?$/i.test(descriptor))return invalid();
+      const tail=descriptor.split('/')[1]||'';
+      if(tail&&!isLTE(tail)||!tail&&!/(?:LTE|4G)/i.test(head(row.name)))return invalid();
+      return {valid:true,spec:ULTRA,parsed:{...parsed,model:explicit||'',color:descriptor.split('/')[0]||'',version:'LTE'}};
+    }
+    const explicit=blocks[0]&&/^(?:SM-?)?R\d{3}$/i.test(blocks[0])?blocks[0]:'';
+    if(explicit&&!budsModel(explicit)||!transfer&&!explicit||blocks.length>(explicit?2:1))return invalid();
+    const descriptor=blocks[explicit?1:0]||'',color=descriptor?colorBits(descriptor):'';
+    if(descriptor&&!color)return invalid();
+    return {valid:true,spec:BUDS,parsed:{...parsed,model:explicit||'',color,version:'藍牙'}};
+  }
+  const isUSCatalogName=v=>ultraName(clean(v).replace(/\s*\(\s*(?:美版|美國版|美國|US|USA|國際版)\s*\)\s*$/i,''));
+  function centralMatch(row,info){
+    if(!info?.valid)return null;
+    const spec=info.spec,entries=[];
+    PRODUCTS.forEach((p,idx)=>{
+      if(v511BrandKey(p.brand)!==v511BrandKey(row.brand)||nrKey(p.category)!==nrKey(spec.category))return;
+      if(spec===ULTRA){
+        if(v5215SourceType(p)!=='international'||!us(p.__v51InternationalVersion)||mdl(p.model)!=='a2622'||!isUSCatalogName(p.name)||!isLTE(p.network))return;
+      }else{
+        if(v5215SourceType(p)!=='general'||p.__v51UsedOnly||!budsModel(p.model)||!budsName(p.name)||!isBT(p.network))return;
+      }
+      entries.push({p,idx,parsed:info.parsed,score:999,matchMode:'v5334-'+spec.kind+'-exact'});
+    });
+    const sig=x=>JSON.stringify([mdl(x.p.model),nrKey(x.p.name),nrKey(x.p.network),clean(x.p.year),clean(x.p.battery),Number(x.p.msrp)||0,!!x.p.__v529MsrpForeign]);
+    return entries.length&&new Set(entries.map(sig)).size===1?entries[0]:null;
+  }
+  const previousMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    const info=identify(row);
+    if(!info)return previousMatch.apply(this,arguments);
+    return centralMatch(row,info);
+  };
+  const previousManual=buildManualUsedProduct;
+  buildManualUsedProduct=function(row,parsed){
+    const p=previousManual.apply(this,arguments),info=identify(row);
+    if(!info?.valid)return p;
+    const spec=info.spec;
+    p.category=spec.category;
+    p.model=spec.model;
+    p.name=spec===ULTRA?'Watch Ultra':info.parsed.cleanName;
+    p.battery=spec.battery;p.network=spec.network;p.year=spec.year;
+    p.colors=info.parsed.color;
+    p.msrp=row.importType==='transfer'&&Number(row.suggestedPrice)>0?Number(row.suggestedPrice):'';
+    p.__v5334Reference=spec.kind;p.__v5334OwnMsrp=true;
+    return p;
+  };
+  const previousMsrp=hqSuggestedMsrpRaw,previousForeign=hqSuggestedMsrpIsForeign,previousDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){
+    if(p?.__v5334OwnMsrp)return Number(p.msrp)>0?Number(p.msrp):null;
+    return previousMsrp.apply(this,arguments);
+  };
+  hqSuggestedMsrpIsForeign=function(p){
+    if(p?.__v5334OwnMsrp)return false;
+    return previousForeign.apply(this,arguments);
+  };
+  const safeDate=v=>/^\d{4}$/.test(clean(v))?clean(v)+'年':clean(v);
+  hqProductDateRaw=function(p){
+    if(p?.__v5334Reference)return safeDate(p.year);
+    if(p?.__v5334DisplayDate)return p.__v5334DisplayDate;
+    return previousDate.apply(this,arguments);
+  };
+  const previousWear=usedWearHtml;
+  usedWearHtml=function(p,r){
+    if(!r?.manualSpec){
+      const row={name:r?.sourceName,brand:v515InferBrandFromMachineName(r?.sourceName),internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn,importType:r?.sourceImportType};
+      const info=identify(row);
+      if(info?.valid&&p&&(info.spec===ULTRA?mdl(p.model)==='a2622':budsModel(p.model))){
+        const spec=info.spec;
+        // Prefer a real matched central date for Buds; never fabricate January 1 from a year.
+        const raw=clean(previousDate(p)||p.year||spec.year);
+        const date=spec===ULTRA?spec.year:safeDate(/^\d{4}-01-01$/.test(raw)?raw.slice(0,4):raw);
+        p={...p,battery:spec.battery,network:spec.network,__v5334DisplayDate:date};
+        if(row.importType==='transfer'&&Number(r.sourceSuggestedPrice)>0)p={...p,msrp:Number(r.sourceSuggestedPrice),__v5334OwnMsrp:true};
+      }
+    }
+    return previousWear.call(this,p,r);
+  };
+  const previousInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    const html=previousInline.apply(this,arguments);
+    const kind=r?.manualProduct?.__v5334Reference;
+    if(!kind)return html;
+    const label=kind==='ultra'?'美版 A2622 待核｜一代共通規格參照':'原廠規格參照｜中央 SKU 待建檔';
+    return html.replace('中央未建檔｜直接點卡片欄位補資料',label);
+  };
+  window.__v5334Diagnostics={identify,centralMatch};
 })();
 </script>
 </body>
