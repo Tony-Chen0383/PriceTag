@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.32｜筆電雙檔匯入防呆 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.33｜Lenovo／Redmi 平板精確規格 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.32</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.33</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.32',label:'筆電雙檔匯入防呆 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.33',label:'Lenovo／Redmi 平板精確規格 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -8224,10 +8224,10 @@ function buildUsedCardsFromRows(rows){
     let p,item;
     if(match){
       p=match.p;
-      item={productIndex:match.idx,color:normalizeImportedColor(p,parsed.color),price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||'',manualSpec:false};
+      item={productIndex:match.idx,color:normalizeImportedColor(p,parsed.color),price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||'',manualSpec:false};
     }else{
       p=buildManualUsedProduct(row,parsed);manualCount++;
-      item={productIndex:-1,manualProduct:p,manualSpec:true,color:parsed.color||'',price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||''};
+      item={productIndex:-1,manualProduct:p,manualSpec:true,color:parsed.color||'',price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||''};
     }
     built.push(item)
   });
@@ -17606,6 +17606,97 @@ function v5324Pad7Variant(v){
     }
     return previous.apply(this,arguments);
   };
+})();
+</script>
+<script id="v5333-tablet-exact-specs">
+/* V5.3.33 | Two verified tablet identities, scoped to Taiwan Wi-Fi only.
+   Lenovo official family specs: https://psref.lenovo.com/Product/Idea_Tab
+   Lenovo Taiwan 8+128 TB336FU: https://24h.pchome.com.tw/prod/DYAMGZ-A900JEZJ3
+   REDMI official variant: https://www.mi.com/tw/product/redmi-pad-2-pro/buy/
+   REDMI official specs: https://www.mi.com/tw/product/redmi-pad-2-pro/specs/
+   Do not create a fake central SKU, borrow an MSRP across RAM/variant, or change other matchers. */
+(function(){
+  const LENOVO={kind:'lenovo',model:'TB336FU',ram:'8',rom:'128',
+    processor:'MediaTek Dimensity 6300',cores:'8核心處理器',display:'IPS 2.5K、11 吋',
+    battery:'7040mAh',frontCamera:'500萬像素',rearCamera:'800萬像素',year:'2025'};
+  const REDMI={kind:'redmi',model:'25099RP13G',ram:'8',rom:'256',
+    processor:'Snapdragon® 7s Gen 4',cores:'8核心處理器',display:'LCD 2.5K、12.1 吋',
+    battery:'12000mAh',frontCamera:'800萬像素',rearCamera:'800萬像素',year:'2025'};
+  const text=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const lenovoName=s=>/^idea tab$/i.test(text(s).replace(/^lenovo\s+/i,''));
+  const nanoName=s=>/^redmi pad 2 pro\s*\(\s*(?:nano|柔光版|奈米柔光版|奈米柔光螢幕)\s*\)$/i.test(text(s).replace(/^(?:xiaomi|mi-redmi|小米)\s+/i,''));
+  function target(row,parsed){
+    if(!row||v5216IntlRoute(row).kind!=='taiwan'||v5215BurnNeed(row))return null;
+    parsed=parsed||parseUsedMachine(row.name,row.brand);
+    const brand=v511BrandKey(row.brand),name=text(parsed.cleanName);
+    const spec=brand==='lenovo'&&lenovoName(name)?LENOVO:brand==='xiaomi-family'&&nanoName(name)?REDMI:null;
+    if(!spec||nrCap(parsed.ram)!==spec.ram||nrCap(parsed.capacity)!==spec.rom||nrVersion(parsed.version)!=='wifi')return null;
+    if(parsed.model&&nrKey(parsed.model)!==nrKey(spec.model))return null;
+    return spec;
+  }
+  const fields=['processor','cores','display','battery','frontCamera','rearCamera','year'];
+  const complete=p=>fields.every(k=>nrText(p[k])&&!/^[-—–]+$/.test(nrText(p[k])));
+  function centralMatch(row,parsed,spec){
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{
+      if(v5215SourceType(p)!=='general'||p.__v51UsedOnly||nrKey(p.category)!==nrKey('平板'))return;
+      if(v511BrandKey(p.brand)!==v511BrandKey(row.brand)||nrKey(p.model)!==nrKey(spec.model))return;
+      if(nrCap(p.ram)!==spec.ram||nrCap(p.rom)!==spec.rom||nrVersion(p.network)!=='wifi')return;
+      if(!(spec.kind==='lenovo'?lenovoName(p.name):nanoName(p.name))||!complete(p))return;
+      list.push({idx,p,parsed,score:999,matchMode:'v5333-'+spec.kind+'-exact'});
+    });
+    const sig=x=>JSON.stringify([v5212SpecSignature(x.p),x.p.year,x.p.msrp,!!x.p.__v529MsrpForeign]);
+    return list.length&&new Set(list.map(sig)).size===1?list[0]:null;
+  }
+  const prevMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    if(!row)return prevMatch.apply(this,arguments);
+    const parsed=parseUsedMachine(row.name,row.brand),spec=target(row,parsed);
+    if(!spec)return prevMatch.apply(this,arguments);
+    // No downgrade from 8GB to 4GB or from nano to the normal screen.
+    return centralMatch(row,parsed,spec);
+  };
+  const prevManual=buildManualUsedProduct;
+  buildManualUsedProduct=function(row,parsed){
+    const p=prevManual.apply(this,arguments),spec=target(row,parsed);
+    if(!spec)return p;
+    for(const k of fields)p[k]=spec[k];
+    p.category='平板';
+    p.model=spec.model;
+    p.msrp=row.importType==='transfer'&&Number(row.suggestedPrice)>0?Number(row.suggestedPrice):'';
+    p.__v5333OfficialReference=spec.kind;
+    p.__v5333UseOwnMsrp=true; // manual edits and the exact transfer row, never the sibling SKU's price
+    return p;
+  };
+  const prevMsrp=hqSuggestedMsrpRaw,prevForeign=hqSuggestedMsrpIsForeign,prevDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){
+    if(p?.__v5333UseOwnMsrp)return Number(p.msrp)>0?Number(p.msrp):null;
+    return prevMsrp.apply(this,arguments);
+  };
+  hqSuggestedMsrpIsForeign=function(p){
+    if(p?.__v5333UseOwnMsrp)return false;
+    return prevForeign.apply(this,arguments);
+  };
+  hqProductDateRaw=function(p){
+    if(p?.__v5333OfficialReference)return ''; // verified year only; no sibling SKU's exact day
+    return prevDate.apply(this,arguments);
+  };
+  const prevCard=usedPhoneHtml;
+  usedPhoneHtml=function(p,r){
+    if(r&&!r.manualSpec&&r.sourceImportType==='transfer'&&Number(r.sourceSuggestedPrice)>0){
+      const row={name:r.sourceName,brand:v515InferBrandFromMachineName(r.sourceName),internationalVersion:r.internationalVersion,screenBurn:r.screenBurn};
+      const spec=target(row);
+      if(spec)p={...p,msrp:Number(r.sourceSuggestedPrice),__v5333UseOwnMsrp:true};
+    }
+    return prevCard.call(this,p,r);
+  };
+  const prevInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    const html=prevInline.apply(this,arguments);
+    if(!r?.manualProduct?.__v5333OfficialReference)return html;
+    return html.replace('中央未建檔｜直接點卡片欄位補資料','原廠規格參照｜中央 SKU 待建檔');
+  };
+  window.__v5333Diagnostics={target,centralMatch};
 })();
 </script>
 </body>
