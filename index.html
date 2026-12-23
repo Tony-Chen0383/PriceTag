@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.35｜Watch S10 鋁金屬價格分流 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.36｜耳機與國際版配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.35</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.36</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.35',label:'Watch S10 鋁金屬價格分流 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.36',label:'耳機與國際版配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -17952,6 +17952,168 @@ function v5324Pad7Variant(v){
     return html;
   };
   window.__v5335Diagnostics={identify,exactHardware,match,burnReference};
+})();
+</script>
+<script>
+/* V5.3.36 | Taiwan transfer: AirPods 4 ANC and Galaxy Buds2 exact audio SKU.
+   Use existing embedded catalog MXP93TA/A and SM-R177, not a synthetic SKU.
+   Preserve source grade, sale price, SN, and transfer MSRP; WIFI in the Buds2
+   colour descriptor is a legacy source token, not the device network. */
+(function(){
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const head=v=>clean(v).split('[')[0].trim();
+  const model=v=>nrKey(v);
+  const anc=v=>/^(?:Apple\s+)?AirPods\s*4\s*(?:[（(]\s*)?(?:主動式降噪款?|ANC)(?:\s*[）)])?(?:\s+搭配\s*MagSafe\s*充電盒\s*\(USB-C\))?$/i.test(head(v));
+  const buds=v=>/^(?:Samsung\s+)?(?:Galaxy\s+)?Buds\s*2(?:\s*真無線藍[牙芽]耳機)?$/i.test(head(v));
+  const specs={anc:{brand:'apple',model:'MXP93TA/A',name:anc},buds:{brand:'samsung',model:'SM-R177',name:buds}};
+  const isBT=v=>/^(?:藍[牙芽]|bluetooth|bt)(?:\s*v?\d+(?:\.\d+)?)?$/i.test(clean(v));
+  const modelOK=(v,s)=>model(v)===model(s.model)||(s===specs.buds&&model(v)==='r177');
+  const excluded=c=>/耳機配件|耳機保護|耳機套|耳塞配件|充電盒配件|earbud accessories/i.test(clean(c));
+  const audioPrior=v5316IsAudio;
+  v5316IsAudio=function(category,name=''){
+    if(!excluded(category)&&/^(?:Samsung\s+|Galaxy\s+)/i.test(head(name))&&buds(name))return true;
+    return audioPrior.apply(this,arguments);
+  };
+  function identify(row){
+    if(!row||row.importType!=='transfer'||v5216IntlRoute(row).kind!=='taiwan'||excluded(row.small)||v5215BurnNeed(row))return null;
+    const b=v511BrandKey(row.brand),kind=b==='apple'&&anc(row.name)?'anc':b==='samsung'&&buds(row.name)?'buds':'';
+    if(!kind)return null;
+    const spec=specs[kind],invalid={valid:false,kind,spec};
+    const blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(m=>m[1].trim());
+    if(blocks.length>2)return invalid;
+    const explicit=blocks[0]&&modelOK(blocks[0],spec)?blocks[0]:'';
+    if(blocks.length===2&&!explicit)return invalid;
+    const desc=blocks[explicit?1:0]||'',a=desc.split('/').map(clean),color=a[0]||'';
+    const colorOK=kind==='anc'?/^(?:白|白色)$/i:/^(?:曜石黑|石墨黑|幻影白|薰衣紫|熏衣紫|橄欖綠|黑色|黑|白色|白|紫色|紫|綠色|綠)$/i;
+    if(desc&&(!colorOK.test(color)||a.length>2||(a[1]&&!isBT(a[1])&&!(kind==='buds'&&/^wi-?fi$/i.test(a[1])))))return invalid;
+    const parsed=parseUsedMachine(row.name,row.brand);
+    return {valid:true,kind,spec,parsed:{...parsed,model:explicit||'',color,version:'藍牙'}};
+  }
+  function exact(p,s){
+    return !!p&&v511BrandKey(p.brand)===s.brand&&nrKey(p.category)===nrKey('耳機')&&
+      modelOK(p.model,s)&&s.name(p.name)&&isBT(p.network)&&v5215SourceType(p)==='general'&&
+      !p.__v51UsedOnly&&!v5215BurnNeed({screenBurn:p.__v51ScreenBurn,name:p.name});
+  }
+  const signature=p=>JSON.stringify([model(p.model),nrKey(p.name),nrKey(p.network),clean(p.year),clean(p.battery),
+    Number(p.msrp)||0,Number(p.priceS)||0,Number(p.priceA)||0,Number(p.priceB)||0,Number(p.priceC)||0,!!p.__v529MsrpForeign]);
+  const embedded={};
+  for(const [kind,s] of Object.entries(specs)){
+    const list=PRODUCTS.filter(p=>exact(p,s));
+    if(list.length&&new Set(list.map(signature)).size===1)embedded[kind]={...list[0]};
+  }
+  function match(row,id){
+    if(!id?.valid)return null;
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{if(exact(p,id.spec))list.push({p,idx})});
+    return list.length&&new Set(list.map(x=>signature(x.p))).size===1?
+      {...list[0],parsed:id.parsed,score:999,matchMode:'v5336-'+id.kind+'-exact'}:null;
+  }
+  const priorMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    const id=identify(row);
+    return id?match(row,id):priorMatch.apply(this,arguments);
+  };
+  const dateText=v=>/^\d{4}$/.test(clean(v))?clean(v)+'年':clean(v);
+  const priorManual=buildManualUsedProduct;
+  buildManualUsedProduct=function(row,parsed){
+    const p=priorManual.apply(this,arguments),id=identify(row),ref=id?.valid&&embedded[id.kind];
+    if(!ref)return p;
+    for(const k of ['category','model','battery','network','year','processor','colors'])p[k]=ref[k];
+    p.name=id.parsed.cleanName||ref.name;
+    p.colors=id.parsed.color;
+    p.msrp=Number(row.suggestedPrice)>0?Number(row.suggestedPrice):Number(ref.msrp)||'';
+    p.__v5336Reference=id.kind;p.__v5336OwnMsrp=true;
+    return p;
+  };
+  const priorRaw=hqSuggestedMsrpRaw,priorForeign=hqSuggestedMsrpIsForeign,priorDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){return p?.__v5336OwnMsrp?(Number(p.msrp)>0?Number(p.msrp):null):priorRaw.apply(this,arguments)};
+  hqSuggestedMsrpIsForeign=function(p){return p?.__v5336OwnMsrp?false:priorForeign.apply(this,arguments)};
+  hqProductDateRaw=function(p){
+    if(p?.__v5336Reference)return dateText(p.year);
+    if(p?.__v5336Date)return p.__v5336Date;
+    return priorDate.apply(this,arguments);
+  };
+  function displayBattery(v){
+    // Compact the known catalog duration without inventing a capacity in mAh.
+    return clean(v)==='4小時(啟動降噪)5小時(關閉降噪),[含充電盒]20小時(啟動降噪)30小時(關閉降噪)'?
+      '降噪開/關4/5h，含盒20/30h':v;
+  }
+  const priorWear=usedWearHtml;
+  usedWearHtml=function(p,r){
+    const id=identify({brand:v515InferBrandFromMachineName(r?.sourceName),name:r?.sourceName,internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn,importType:r?.sourceImportType});
+    if(!r?.manualSpec&&id?.valid&&exact(p,id.spec)){
+      const ref=embedded[id.kind],year=clean(p.year||ref?.year),hq=clean(priorDate(p));
+      // Accept a precise HQ date only for the same year; do not print synthetic Jan 1.
+      const d=/^\d{4}-\d{2}-\d{2}$/.test(hq)&&!/-01-01$/.test(hq)&&hq.slice(0,4)===year.slice(0,4)?hq:dateText(year);
+      p={...p,battery:displayBattery(p.battery||ref?.battery||''),network:'藍牙',
+        msrp:Number(r.sourceSuggestedPrice)>0?Number(r.sourceSuggestedPrice):Number(p.msrp)||Number(ref?.msrp)||0,
+        __v5336OwnMsrp:true,__v5336Date:d};
+    }
+    return priorWear.call(this,p,r);
+  };
+  const priorInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    const html=priorInline.apply(this,arguments);
+    return r?.manualProduct?.__v5336Reference?html.replace('中央未建檔｜直接點卡片欄位補資料','同型號內建規格參照｜中央 SKU 待核'):html;
+  };
+  window.__v5336Diagnostics={identify,exact,match,displayBattery};
+})();
+
+/* V5.3.36 | Arabic iPhone 12 256GB 5G transfer: region-safe shared hardware.
+   Never claim Taiwan A2403 or a regional SKU when the transfer has no model.
+   If the exact regional catalog row exists, use it; otherwise use only shared
+   hardware specifications from the built-in iPhone 12 256GB catalog row. */
+(function(){
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const ar=v=>/^(?:阿拉伯版|阿拉伯)$/i.test(clean(v));
+  const name=v=>/^(?:Apple\s+)?iPhone\s*12$/i.test(clean(v).split('[')[0].trim());
+  const hardware=p=>v511BrandKey(p?.brand)==='apple'&&nrKey(p?.category)===nrKey('手機')&&name(p?.name)&&nrCap(p?.rom)==='256'&&nrVersion(p?.network)==='5g';
+  const isGeneral=p=>hardware(p)&&v5215SourceType(p)==='general'&&!p.__v51UsedOnly&&nrKey(p.model)==='a2403';
+  const fields=['ram','rom','processor','cores','display','battery','frontCamera','rearCamera','year','network'];
+  function identify(row){
+    if(!row||row.importType!=='transfer'||v511BrandKey(row.brand)!=='apple'||!ar(row.internationalVersion)||!name(row.name)||v5215BurnNeed(row))return null;
+    const p=parseUsedMachine(row.name,row.brand),blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(x=>x[1]);
+    // Only the reported 256GB 5G transfer format; preserve any explicitly supplied model.
+    if(blocks.length!==1||!/^256\s*GB\s*\/\s*[^/]+\s*\/\s*5G$/i.test(blocks[0])||p.model||nrCap(p.capacity)!=='256'||nrVersion(p.version)!=='5g'||p.ram&&nrCap(p.ram)!=='4')return null;
+    return {...p,valid:true};
+  }
+  const sig=p=>JSON.stringify([...fields.map(k=>clean(p[k])),clean(p.model),Number(p.msrp)||0,Number(p.priceB)||0,!!p.__v529MsrpForeign]);
+  const refs=PRODUCTS.filter(isGeneral),ref=refs.length&&new Set(refs.map(sig)).size===1?{...refs[0]}:null;
+  const regionName=v=>clean(v).replace(/\s*\(\s*(?:阿拉伯版|阿拉伯)\s*\)$/i,'');
+  const regionCandidate=p=>hardware({...p,name:regionName(p?.name)})&&v5215SourceType(p)==='international'&&ar(p.__v51InternationalVersion)&&!!clean(p.model);
+  function match(row,id){
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{if(regionCandidate(p))list.push({p,idx})});
+    return list.length&&new Set(list.map(x=>sig(x.p))).size===1?{...list[0],parsed:id,score:999,matchMode:'v5336-arabic-iphone12-exact'}:null;
+  }
+  const prevMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    const id=identify(row);return id?match(row,id):prevMatch.apply(this,arguments);
+  };
+  const prevManual=buildManualUsedProduct,prevDate=hqProductDateRaw;
+  buildManualUsedProduct=function(row,parsed){
+    const p=prevManual.apply(this,arguments),id=identify(row);
+    if(!id||!ref)return p;
+    for(const k of fields)p[k]=ref[k];
+    p.name=id.cleanName;p.model='';p.network='5G';p.colors=id.color;
+    p.msrp=Number(row.suggestedPrice)>0?Number(row.suggestedPrice):'';
+    // Source screenshot and HQ lookup already show 2020-10-23 for the same iPhone 12.
+    const d=clean(prevDate(ref));p.year=/^2020-\d{2}-\d{2}$/.test(d)&&d!=='2020-01-01'?d:'2020-10-23';
+    p.__v5336ArabicReference=true;p.__v5336OwnMsrp=true;p.__v5336Date=p.year;
+    return p;
+  };
+  const prevPhone=usedPhoneHtml;
+  usedPhoneHtml=function(p,r){
+    const id=identify({brand:v515InferBrandFromMachineName(r?.sourceName),name:r?.sourceName,internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn,importType:r?.sourceImportType});
+    if(!r?.manualSpec&&id&&regionCandidate(p)&&Number(r.sourceSuggestedPrice)>0)p={...p,msrp:Number(r.sourceSuggestedPrice),__v5336OwnMsrp:true};
+    return prevPhone.call(this,p,r);
+  };
+  const prevInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    const html=prevInline.apply(this,arguments);
+    return r?.manualProduct?.__v5336ArabicReference?html.replace('中央未建檔｜直接點卡片欄位補資料','阿拉伯版 SKU 待核｜同機型共通規格'):html;
+  };
+  window.__v5336Arabic={identify,regionCandidate};
 })();
 </script>
 </body>
