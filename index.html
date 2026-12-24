@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.39｜筆電勾選列印 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.40｜音響分類與 Nest Audio 配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.39</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.40</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.39',label:'筆電勾選列印 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.40',label:'音響分類與 Nest Audio 配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -18284,6 +18284,116 @@ function v5324Pad7Variant(v){
     return priorPhone.call(this,p,r);
   };
   window.__v5338Lenovo={identify,exact,match,label};
+})();
+</script>
+<style id="v5340-speaker-network-fit">.wear-card.v5340-nest-audio .v5340-nest-network{font-size:16px!important;white-space:nowrap!important;letter-spacing:-.2px!important;word-break:normal!important;overflow-wrap:normal!important}</style>
+<script id="v5340-speaker-template-nest-audio">
+/* V5.3.40 | Audio/speaker template and exact Google Nest Audio alias.
+   Central: 20261222 general XLSB, 系統版 row 907, category 音響,
+   重低音智慧喇叭 Google Nest Audio, month 2020/10, MSRP 3180.
+   Power and connectivity for this exact model only, verified Google:
+   https://support.google.com/product-documentation/answer/9851803?hl=zh-Hant
+   https://support.google.com/store/answer/6160585?hl=zh-Hant
+   No inferred specs or fuzzy identity for other speakers. */
+(function(){
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const head=v=>clean(v).split('[')[0].trim();
+  const google=b=>v511BrandKey(b)==='google';
+  const nest=v=>/^(?:Google\s+)*(?:重低音智慧喇叭\s*)?(?:Google\s+)*Nest\s+Audio$/i.test(head(v));
+  const accessory=(category,name)=>/配件|保護套|保護殼|喇叭支架|音響支架|音箱支架|電源線|變壓器|(?:speaker|audio)\s+accessor|(?:case|cover|mount|stand|adapter)\s+(?:for|of)|replacement/i.test(clean(category)+' '+head(name));
+  function speaker(category,name=''){
+    if(accessory(category,name))return false;
+    return nest(name)||/(?:音響|音箱|喇叭|揚聲器|扬声器|音訊|soundbar|speakers?)/i.test(clean(category))||
+      /(?:藍[牙芽]喇叭|智慧喇叭|智能喇叭|無線喇叭|藍[牙芽]音箱|智慧音箱|智能音箱|藍[牙芽]音響|智慧音響|soundbar|bluetooth\s+speaker|smart\s+speaker)/i.test(head(name));
+  }
+  const audioPrior=v5316IsAudio;
+  v5316IsAudio=function(category,name=''){
+    return speaker(category,name)||audioPrior.apply(this,arguments);
+  };
+  const colorOK=v=>/^(?:石墨黑|粉炭白|石墨色|粉炭色|黑色?|白色?|charcoal|chalk)$/i.test(clean(v));
+  const modelOK=v=>!clean(v)||nrKey(v)==='gxca6';
+  function identify(row){
+    if(!row||!google(row.brand)||!nest(row.name)||accessory(row.small,row.name))return null;
+    const route=v5216IntlRoute(row);
+    if(!['taiwan','none'].includes(route.kind)||v5215BurnNeed(row))return {valid:false};
+    const blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(m=>clean(m[1]));
+    if(blocks.length>2)return {valid:false};
+    const explicit=blocks[0]&&modelOK(blocks[0])?blocks.shift():'';
+    const color=blocks[0]||'';
+    if(blocks.length>1||color&&!colorOK(color))return {valid:false};
+    const parsed=parseUsedMachine(row.name,row.brand);
+    return {valid:true,parsed:{...parsed,cleanName:'Nest Audio',model:explicit,ram:'',capacity:'',color,version:'WIFI+藍牙'}};
+  }
+  const exact=p=>!!p&&google(p.brand)&&nest(p.name)&&
+    /^(?:音響|音箱|喇叭|智慧喇叭|藍牙喇叭|音訊)$/i.test(clean(p.category))&&modelOK(p.model)&&
+    !nrCap(p.ram)&&!nrCap(p.rom)&&v5215SourceType(p)==='general'&&!p.__v51UsedOnly&&!p.__v529MsrpForeign;
+  const sig=p=>JSON.stringify([nrKey(p.model),clean(p.year),Number(p.msrp)||0,Number(p.priceS)||0,Number(p.priceA)||0,Number(p.priceB)||0,Number(p.priceC)||0,clean(p.network),clean(p.colors)]);
+  function match(id){
+    if(!id?.valid)return null;
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{if(exact(p))list.push({p,idx})});
+    return list.length&&new Set(list.map(x=>sig(x.p))).size===1?
+      {...list[0],parsed:id.parsed,score:999,matchMode:'v5340-google-nest-audio-exact'}:null;
+  }
+  const priorMatch=usedMatchProduct;
+  usedMatchProduct=function(row){const id=identify(row);return id?match(id):priorMatch.apply(this,arguments)};
+  const priorManual=buildManualUsedProduct;
+  buildManualUsedProduct=function(row,parsed){
+    const p=priorManual.apply(this,arguments);
+    if(speaker(row.small,row.name))p.category=/音響|音箱|喇叭|揚聲器|音訊/.test(clean(row.small))?row.small:'音響';
+    const id=identify(row);
+    if(id?.valid){
+      p.name='Nest Audio';p.model=id.parsed.model;p.colors=id.parsed.color;p.network='WIFI+藍牙';
+      p.year=p.year||'2020/10';
+      if(Number(row.suggestedPrice)>0)p.msrp=Number(row.suggestedPrice);
+      p.__v5340NestRef=true;
+    }
+    return p;
+  };
+  const isNest=(p,r)=>!!p&&google(p.brand)&&nest(p.name)&&(!clean(r?.sourceName)||nest(r.sourceName))&&modelOK(p.model)&&
+    !accessory(p.category,p.name);
+  const priorDate=hqProductDateRaw,priorRaw=hqSuggestedMsrpRaw,priorForeign=hqSuggestedMsrpIsForeign;
+  hqProductDateRaw=function(p){return p?.__v5340DisplayDate||priorDate.apply(this,arguments)};
+  hqSuggestedMsrpRaw=function(p){return p?.__v5340OwnMsrp?Number(p.msrp)||null:priorRaw.apply(this,arguments)};
+  hqSuggestedMsrpIsForeign=function(p){return p?.__v5340OwnMsrp?false:priorForeign.apply(this,arguments)};
+  function displayDate(p){
+    const own=clean(p.year),hq=clean(priorDate(p));
+    // Central source has month precision only. Do not turn "2020/10" into a fake day.
+    if(/^2020(?:[\/.-](?:01|1|10)(?:[\/.-]0?1)?)?年?$/.test(own)||!own)
+      return /^2020[-/]10[-/]\d{2}$/.test(hq)&&!/-0?1$/.test(hq)?hq:'2020/10';
+    return own||hq||'—';
+  }
+  function powerRow(html,isNew){
+    const pos=html.indexOf('<div class="wear-specs">'),first=html.indexOf('<div class="wear-spec-row">',pos),second=html.indexOf('<div class="wear-spec-row',first+1);
+    if(pos<0||first<0||second<0)return html;
+    const row=isNew?'<div class="wear-spec-row"><div class="wear-spec-label">供電<br>方式</div><div class="wear-spec-value">插電式 30W</div><div class="wear-spec-label dark">通訊<br>網路</div><div class="wear-spec-value">WIFI+藍牙</div></div>':
+      '<div class="wear-spec-row"><div class="wear-spec-label">供電<br>方式</div><div class="wear-spec-value">插電式</div><div class="wear-spec-label dark">電源<br>規格</div><div class="wear-spec-value">30W</div></div>';
+    return (html.slice(0,first)+row+html.slice(second))
+      .replace('class="wear-card ','class="wear-card v5340-nest-audio ')
+      .replace(/(通訊<br>網路<\/div>\s*<div class="wear-spec-value)(?=[ "])/,'$1 v5340-nest-network');
+  }
+  const priorWear=wearCardHtml;
+  wearCardHtml=function(p,r,opt={}){
+    if(!isNest(p,r))return priorWear.apply(this,arguments);
+    const pp={...p,name:'Nest Audio',network:'WIFI+藍牙',__v5340DisplayDate:displayDate(p)};
+    if(!opt.isNew&&!r?.manualSpec&&exact(p)&&Number(r?.sourceSuggestedPrice)>0){
+      pp.msrp=Number(r.sourceSuggestedPrice);pp.__v5340OwnMsrp=true;
+    }
+    return powerRow(priorWear.call(this,pp,r,opt),!!opt.isNew);
+  };
+  const priorManualWear=usedManualWearHtml;
+  usedManualWearHtml=function(p,r,i){
+    if(!isNest(p,r))return priorManualWear.apply(this,arguments);
+    const pp={...p,network:p.network||'WIFI+藍牙',__v5340DisplayDate:displayDate(p)};
+    return powerRow(priorManualWear.call(this,pp,r,i),false);
+  };
+  const priorMissing=usedManualMissingCount;
+  usedManualMissingCount=function(r){
+    const p=r?.manualProduct;
+    if(r?.manualSpec&&isNest(p,r))return [p.brand,p.name,p.year,p.msrp,p.network].filter(usedManualIsBlank).length;
+    return priorMissing.apply(this,arguments);
+  };
+  window.__v5340Audio={speaker,identify,exact,match,isNest,displayDate};
 })();
 </script>
 </body>
