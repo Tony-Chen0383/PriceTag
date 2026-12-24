@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.41｜AirPods 5 型號精準配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.42｜Watch Ultra 3／Garmin Venu X1 精準配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.41</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.42</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.41',label:'AirPods 5 型號精準配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.42',label:'Watch Ultra 3／Garmin Venu X1 精準配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -18481,6 +18481,92 @@ function v5324Pad7Variant(v){
     return priorWear.call(this,p,r);
   };
   window.__v5341AirPods5={identify,exact,match,battery};
+})();
+</script>
+<style id="v5342-venu-spec-fit">
+.wear-card.v5342-venu-x1 .v5342-venu-size{font-size:17px!important;white-space:nowrap!important}
+.wear-card.v5342-venu-x1 .v5342-venu-material{font-size:12px!important;line-height:1.15!important;white-space:normal!important;text-align:center}
+</style>
+<script id="v5342-watch-ultra3-venu-x1">
+/* V5.3.42 | Exact Taiwan used-watch aliases, scoped to two model families.
+   20261222 general XLSB 系統版 rows 528/529: Ultra 3 standard/Milanese, A3281;
+   row 784: Garmin Venu X1 010-02980-10, A04702 regulatory model.
+   Official reference: https://support.apple.com/zh-tw/108056 , https://support.apple.com/zh-tw/125095
+   https://static.garmin.com/pumac/Venu%20X1_DoC-UK.pdf
+   https://www.garmin.com.tw/products/wearables/venu-x1-moss/
+   No fuzzy cross-generation/region match or price-based SKU inference. */
+(function(){
+  'use strict';
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const head=v=>clean(v).split('[')[0].trim();
+  const part=v=>clean(v).toUpperCase().replace(/\s+/g,'');
+  const watch=c=>/^(?:手錶|智慧手錶|智慧錶|智能手錶|穿戴裝置|smart\s*watch)$/i.test(clean(c));
+  const colorVenu=v=>/^(?:晶碳黑|松石綠|法式灰|黑色|綠色|灰色)$/i.test(clean(v));
+  const sourceUltra=/^(?:Apple\s+)?Watch\s+Ultra\s*3\s+(?:GPS\s*\+\s*)?(?:5G|4G|LTE)\s*-?\s*49\s*mm$/i;
+  const sourceGarmin=/^(?:Garmin\s+)?Venu\s+X1(?:\s+全方位\s*GPS\s*智慧(?:腕|手)錶)?$/i;
+  function identify(row){
+    if(!row||!watch(row.small)||v5216IntlRoute(row).kind!=='taiwan')return null;
+    const brand=v511BrandKey(row.brand),raw=clean(row.name),main=head(raw);
+    const isUltra=brand==='apple'&&sourceUltra.test(main),isVenu=brand==='garmin'&&sourceGarmin.test(main);
+    if(!isUltra&&!isVenu)return null;
+    const invalid={valid:false,kind:isUltra?'ultra3':'venu'};
+    if(v5215BurnNeed(row)||!/^([^\[\]]+)(?:\[[^\[\]]+\])+$/.test(raw))return invalid;
+    const blocks=[...raw.matchAll(/\[([^\]]+)\]/g)].map(m=>clean(m[1]));
+    const parsed=parseUsedMachine(row.name,row.brand);
+    if(isUltra){
+      let explicit='';
+      if(blocks.length===2&&part(blocks[0])==='A3281')explicit=blocks.shift();
+      if(blocks.length!==1)return invalid;
+      const desc=blocks[0],caseMatch=desc.match(/^(黑色|原色)鈦金屬錶殼\+(.+)\/(5G|4G|LTE)$/i);
+      if(!caseMatch)return invalid;
+      const strap=caseMatch[2],tail=caseMatch[3].toUpperCase();
+      const net=main.match(/(?:5G|4G|LTE)/i)?.[0]?.toUpperCase();
+      if((net==='5G')!==(tail==='5G')||/\bA\d{4}\b|Herm[eè]s|愛馬仕/i.test(strap))return invalid;
+      const milan=/米蘭(?:式)?(?:錶環|錶帶|款)/.test(strap);
+      const standard=/(?:越野錶環|登山錶環|海洋錶帶)/.test(strap);
+      if(milan===standard)return invalid;
+      const label='Watch Ultra 3';
+      return {valid:true,kind:milan?'ultra3-milan':'ultra3-standard',parsed:{...parsed,cleanName:label,model:explicit||'A3281',ram:'',capacity:'',color:caseMatch[1],version:'LTE'}};
+    }
+    // The official regulatory model A04702 identifies the Venu X1, not a colour SKU.
+    if(blocks.length!==2||!['A04702','010-02980-10'].includes(part(blocks[0]))||!colorVenu(blocks[1]))return invalid;
+    return {valid:true,kind:'venu',parsed:{...parsed,cleanName:'Venu X1',model:blocks[0],ram:'',capacity:'',color:blocks[1],version:'GPS'}};
+  }
+  function exact(p,id){
+    if(!p||!id?.valid||!watch(p.category)||v5215SourceType(p)!=='general'||p.__v51UsedOnly||p.__v529MsrpForeign)return false;
+    if(id.kind==='venu')return v511BrandKey(p.brand)==='garmin'&&/^Venu\s+X1$/i.test(head(p.name))&&part(p.model)==='010-02980-10'&&/^GPS$/i.test(clean(p.network));
+    return v511BrandKey(p.brand)==='apple'&&part(p.model)==='A3281'&&/^(?:LTE|4G)$/i.test(clean(p.network))&&
+      (id.kind==='ultra3-milan'?/^WATCH\s+Ultra\s*3\s*-\s*49\s*mm\s*\(米蘭款\)$/i:/^WATCH\s+Ultra\s*3\s*-\s*49\s*mm$/i).test(clean(p.name));
+  }
+  const sig=p=>JSON.stringify([part(p.model),nrKey(p.name),clean(p.year),clean(p.battery),clean(p.network),clean(p.colors),clean(p.display),nrCap(p.ram),nrCap(p.rom),Number(p.msrp)||0,Number(p.priceS)||0,Number(p.priceA)||0,Number(p.priceB)||0,Number(p.priceC)||0]);
+  function match(id){
+    if(!id?.valid)return null;
+    const list=[];PRODUCTS.forEach((p,idx)=>{if(exact(p,id))list.push({p,idx})});
+    return list.length&&new Set(list.map(x=>sig(x.p))).size===1?{...list[0],parsed:id.parsed,score:999,matchMode:'v5342-'+id.kind+'-exact'}:null;
+  }
+  const priorMatch=usedMatchProduct;
+  usedMatchProduct=function(row){const id=identify(row);return id?match(id):priorMatch.apply(this,arguments)};
+  const priorRaw=hqSuggestedMsrpRaw,priorForeign=hqSuggestedMsrpIsForeign,priorDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){return p?.__v5342OwnMsrp?Number(p.msrp)||null:priorRaw.apply(this,arguments)};
+  hqSuggestedMsrpIsForeign=function(p){return p?.__v5342OwnMsrp?false:priorForeign.apply(this,arguments)};
+  hqProductDateRaw=function(p){return p?.__v5342OwnDate?clean(p.year):priorDate.apply(this,arguments)};
+  const priorWear=usedWearHtml;
+  usedWearHtml=function(p,r){
+    const id=identify({brand:p?.brand,small:r?.sourceSmall,name:r?.sourceName,internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn});
+    if(r?.manualSpec||!id?.valid||!exact(p,id))return priorWear.apply(this,arguments);
+    const pp={...p,__v5342OwnDate:!!clean(p.year),__v5342OwnMsrp:true,
+      msrp:r?.sourceImportType==='transfer'&&Number(r.sourceSuggestedPrice)>0?Number(r.sourceSuggestedPrice):Number(p.msrp)||0};
+    let html=priorWear.call(this,pp,r);
+    if(id.kind==='venu'){
+      // Exact manufacturer-confirmed case dimensions/material, no invented mAh or battery health.
+      html=html.replace('class="wear-card ','class="wear-card v5342-venu-x1 ')
+        .replace(/(<div class="wear-name-main">)[\s\S]*?(<\/div>)/,'$1Venu X1$2')
+        .replace(/(<div class="wear-spec-label dark">尺寸<\/div>\s*<div class="wear-spec-value)(">)[\s\S]*?(<\/div>)/,'$1 v5342-venu-size$241×46mm$3')
+        .replace(/(<div class="wear-spec-value v5286-material-value)(">)[\s\S]*?(<\/div>)/,'$1 v5342-venu-material$2<span style="display:block!important;font-size:11.5px!important;line-height:1.15!important;white-space:nowrap!important;text-align:center!important">纖維強化聚合物<br>鈦合金背蓋</span>$3');
+    }
+    return html;
+  };
+  window.__v5342Watch={identify,exact,match};
 })();
 </script>
 </body>
