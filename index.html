@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.42｜Watch Ultra 3／Garmin Venu X1 精準配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.43｜加拿大版 iPad Pro 4 精準配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.42</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.43</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.42',label:'Watch Ultra 3／Garmin Venu X1 精準配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.43',label:'加拿大版 iPad Pro 4 精準配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -18567,6 +18567,77 @@ function v5324Pad7Variant(v){
     return html;
   };
   window.__v5342Watch={identify,exact,match};
+})();
+</script>
+<script id="v5343-ipad-pro4-canada">
+/* V5.3.43 | Canadian iPad Pro 12.9 (4th generation, 2020), Wi-Fi.
+   20261222 international XLSB, 系統版 rows 231/232, A2229, 128/256GB.
+   Apple identifies A2229 as Wi-Fi; A2069/A2232/A2233 are Cellular:
+   https://support.apple.com/zh-tw/108043
+   Source transfer labels the category 手機 and Canada route is unknown.
+   Accept only the explicitly identified 2020 12.9" Wi-Fi family + exact
+   capacity from the international layer. Do not route other Canadian
+   devices globally or derive sale/MSRP from a regional substitute. */
+(function(){
+  'use strict';
+  const clean=v=>nrText(v).normalize('NFKC').replace(/\s+/g,' ').trim();
+  const canada=v=>/^(?:加拿大版|加拿大|加拿大版本|Canada|CA版)$/i.test(clean(v));
+  const name=v=>clean(v).split('[')[0].trim();
+  const family=/^(?:Apple\s+)?iPad\s+Pro\s*4\s*\(2020\)\s*12\.9\s*(?:["”″]|吋|英吋)(?:[\s_-]+)WI[\s_-]*FI$/i;
+  const catalog=/^(?:Apple\s+)?iPad\s+Pro\s*4\s*\(2020\)\s*12\.9\s*(?:["”″]|吋|英吋)\s*\(國際版\)$/i;
+  const wifi=v=>/^WI[\s_-]*FI$/i.test(clean(v));
+  const color=v=>/^(?:銀|銀色|灰|灰色|太空灰|太空灰色|silver|space\s*gr[ae]y)$/i.test(clean(v));
+  function identify(row){
+    if(!row||row.importType!=='transfer'||!canada(row.internationalVersion)||v511BrandKey(row.brand)!=='apple'||!family.test(name(row.name)))return null;
+    const invalid={valid:false};
+    if(v5215BurnNeed(row))return invalid;
+    const raw=clean(row.name);
+    if(!/^([^\[\]]+)(?:\[[^\[\]]+\])+$/.test(raw))return invalid;
+    const blocks=[...raw.matchAll(/\[([^\]]+)\]/g)].map(m=>clean(m[1]));
+    let model='';
+    if(blocks.length===2&&/^A2229$/i.test(blocks[0]))model=blocks.shift().toUpperCase();
+    if(blocks.length!==1)return invalid;
+    const fields=blocks[0].split('/').map(clean),ramRom=fields[0]?.match(/^(?:(6)\s*(?:GB|G)?\s*\+\s*)?(128|256|512|1)\s*(GB|G|TB|T)$/i);
+    if(!ramRom||fields.length!==3||!color(fields[1])||!wifi(fields[2]))return invalid;
+    const bytes=ramRom[2],unit=ramRom[3].toUpperCase();
+    if((bytes==='1')!==unit.startsWith('T'))return invalid;
+    const capacity=bytes+(unit.startsWith('T')?'TB':'GB');
+    const parsed=parseUsedMachine(row.name,row.brand);
+    if(parsed.model&&clean(parsed.model).toUpperCase()!=='A2229'||parsed.ram&&nrCap(parsed.ram)!=='6'||parsed.capacity&&nrCap(parsed.capacity)!==nrCap(capacity)||parsed.version&&!wifi(parsed.version))return invalid;
+    return {valid:true,capacity:nrCap(capacity),parsed:{...parsed,cleanName:'iPad Pro 4(2020)12.9"_WIFI',model:model||'A2229',ram:ramRom[1]?'6GB':'',capacity,color:fields[1],version:'WIFI'}};
+  }
+  const filled=v=>!!clean(v)&&!/^(?:—|-)$/.test(clean(v));
+  function exact(p,id){
+    return !!id?.valid&&!!p&&v511BrandKey(p.brand)==='apple'&&nrKey(p.category)===nrKey('平板')&&
+      v5215SourceType(p)==='international'&&clean(p.__v51InternationalVersion)==='國際版'&&catalog.test(clean(p.name))&&
+      clean(p.model).toUpperCase()==='A2229'&&wifi(p.network)&&nrCap(p.rom)===id.capacity&&nrCap(p.ram)==='6'&&
+      ['processor','display','rearCamera','battery','year'].every(k=>filled(p[k]));
+  }
+  const sig=p=>JSON.stringify([nrKey(p.name),nrKey(p.model),nrCap(p.ram),nrCap(p.rom),nrVersion(p.network),clean(p.processor),clean(p.cores),clean(p.display),clean(p.rearCamera),clean(p.battery),clean(p.year),Number(p.msrp)||0,!!p.__v529MsrpForeign,Number(p.priceS)||0,Number(p.priceA)||0,Number(p.priceB)||0,Number(p.priceC)||0]);
+  function match(id){
+    if(!id?.valid)return null;
+    const list=[];
+    PRODUCTS.forEach((p,idx)=>{if(exact(p,id))list.push({p,idx})});
+    return list.length&&new Set(list.map(x=>sig(x.p))).size===1?{...list[0],parsed:id.parsed,score:999,matchMode:'v5343-ipad-pro4-ca-international'}:null;
+  }
+  const priorMatch=usedMatchProduct;
+  usedMatchProduct=function(row){const id=identify(row);return id?match(id):priorMatch.apply(this,arguments)};
+  // Render source's TWD transfer MSRP and matched international launch date
+  // without mutating PRODUCTS or borrowing Taiwan prices.
+  const priorRaw=hqSuggestedMsrpRaw,priorForeign=hqSuggestedMsrpIsForeign,priorDate=hqProductDateRaw;
+  hqSuggestedMsrpRaw=function(p){return p?.__v5343OwnMsrp?Number(p.msrp)||null:priorRaw.apply(this,arguments)};
+  hqSuggestedMsrpIsForeign=function(p){return p?.__v5343OwnMsrp?false:priorForeign.apply(this,arguments)};
+  hqProductDateRaw=function(p){return p?.__v5343OwnDate?clean(p.year):priorDate.apply(this,arguments)};
+  const priorPhone=usedPhoneHtml;
+  usedPhoneHtml=function(p,r){
+    const id=identify({brand:p?.brand,name:r?.sourceName,internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn,importType:r?.sourceImportType});
+    if(!r?.manualSpec&&exact(p,id)){
+      const msrp=Number(r.sourceSuggestedPrice)>0?Number(r.sourceSuggestedPrice):p.__v529MsrpForeign?0:Number(p.msrp)||0;
+      p={...p,msrp,__v5343OwnMsrp:true,__v5343OwnDate:true};
+    }
+    return priorPhone.call(this,p,r);
+  };
+  window.__v5343IpadCanada={identify,match,exact};
 })();
 </script>
 </body>
