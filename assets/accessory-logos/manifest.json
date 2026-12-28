@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "5.2.75-1798456227450-60f7a7b8",
+  "version": "5.2.75-1798456307114-e8933de3",
   "updatedAt": "2026-12-28",
   "fallbackMode": "text",
-  "brandCount": 103,
+  "brandCount": 104,
   "brands": {
     "switcheasy": {
       "displayName": "SwitchEasy",
@@ -920,14 +920,24 @@
       "scale": 1,
       "rev": "60f7a7b851986dff7e62",
       "publishedAt": "2026-12-28T11:10:30.495Z"
+    },
+    "犀牛盾": {
+      "displayName": "犀牛盾",
+      "file": "./brands/犀牛盾.png",
+      "aliases": [
+        "犀牛盾"
+      ],
+      "scale": 1,
+      "rev": "e8933de3ea2d0724e754",
+      "publishedAt": "2026-12-28T11:11:49.521Z"
     }
   },
   "publishedVia": "V5.2.75 atomic git commit",
   "lastPublishedLogo": {
-    "key": "iwalk",
-    "displayName": "iWalk",
-    "rev": "60f7a7b851986dff7e62",
-    "path": "assets/accessory-logos/brands/iwalk.png",
-    "publishedAt": "2026-12-28T11:10:30.495Z"
+    "key": "犀牛盾",
+    "displayName": "犀牛盾",
+    "rev": "e8933de3ea2d0724e754",
+    "path": "assets/accessory-logos/brands/犀牛盾.png",
+    "publishedAt": "2026-12-28T11:11:49.521Z"
   }
 }
