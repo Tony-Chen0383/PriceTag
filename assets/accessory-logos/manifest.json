@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "5.2.75-1796386566225-5c00532c",
-  "updatedAt": "2026-12-04",
+  "version": "5.2.75-1798456227450-60f7a7b8",
+  "updatedAt": "2026-12-28",
   "fallbackMode": "text",
-  "brandCount": 102,
+  "brandCount": 103,
   "brands": {
     "switcheasy": {
       "displayName": "SwitchEasy",
@@ -909,14 +909,25 @@
       "scale": 1,
       "rev": "5c00532c86645b962551",
       "publishedAt": "2026-12-04T12:16:10.085Z"
+    },
+    "iwalk": {
+      "displayName": "iWalk",
+      "file": "./brands/iwalk.png",
+      "aliases": [
+        "iWalk",
+        "iwalk"
+      ],
+      "scale": 1,
+      "rev": "60f7a7b851986dff7e62",
+      "publishedAt": "2026-12-28T11:10:30.495Z"
     }
   },
   "publishedVia": "V5.2.75 atomic git commit",
   "lastPublishedLogo": {
-    "key": "smartshield",
-    "displayName": "SmartShield",
-    "rev": "5c00532c86645b962551",
-    "path": "assets/accessory-logos/brands/smartshield.png",
-    "publishedAt": "2026-12-04T12:16:10.085Z"
+    "key": "iwalk",
+    "displayName": "iWalk",
+    "rev": "60f7a7b851986dff7e62",
+    "path": "assets/accessory-logos/brands/iwalk.png",
+    "publishedAt": "2026-12-28T11:10:30.495Z"
   }
 }
