@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.44｜日版 iPad Air M2／澳版 XS 日期與售價 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.45｜WiFi／行動網路建議售價精準隔離 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.44</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.45</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.44',label:'日版 iPad Air M2／澳版 XS 日期與售價 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.45',label:'WiFi／行動網路建議售價精準隔離 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -8367,9 +8367,43 @@ function v5322RamPrice(p){
   const sig=q=>JSON.stringify([nrKey(q.model),nrKey(q.name),nrVersion(q.network),Number(q.msrp)||0,!!q.__v529MsrpForeign,nrText(q.year)]);
   return {product:list.length&&new Set(list.map(sig)).size===1?list[0]:null};
 }
+// V5.3.45: prevent a same-name WiFi/cellular sibling from overriding the matched used SKU.
+// The old name+ROM map is still used for ordinary, non-colliding families.
+// Source is exclusively the CURRENT general catalog; regional/manual overrides keep their existing rules.
+let v5345NetworkPriceIndex=null;
+function v5345NetworkFamilyIndex(){
+  const rows=V51_SOURCE_PRODUCTS.general;
+  if(!Array.isArray(rows)||!rows.length)return null;
+  if(v5345NetworkPriceIndex?.rows===rows)return v5345NetworkPriceIndex.map;
+  const map=new Map();
+  for(const q of rows){
+    if(!q.brand||!q.name||!nrCap(q.rom)||q.__v51UsedOnly||(q.__v51Source&&q.__v51Source!=='general'))continue;
+    const k=hqPriceMapKey(q.brand,q.name,q.rom);
+    if(!map.has(k))map.set(k,[]);
+    map.get(k).push(q);
+  }
+  v5345NetworkPriceIndex={rows,map};return map;
+}
+function v5345NetworkSkuPrice(p){
+  if(!p||p.__v51UsedOnly||(p.__v51Source&&p.__v51Source!=='general'))return null;
+  const family=v5345NetworkFamilyIndex()?.get(hqPriceMapKey(p.brand,p.name,p.rom));
+  if(!family?.length)return null;
+  const net=nrVersion(p.network),model=nrKey(p.model),ram=nrCap(p.ram),cap=nrCap(p.rom);
+  const nets=new Set(family.map(q=>nrVersion(q.network)));nets.add(net);
+  if(!nets.has('wifi')||!['4g','5g'].some(n=>nets.has(n)))return null;
+  // For a colliding family, require model, storage, RAM and network together.
+  if(!model||!cap||!ram||!['wifi','4g','5g'].includes(net))return {amount:0,foreign:false};
+  const exact=family.filter(q=>nrKey(q.model)===model&&nrCap(q.rom)===cap&&nrCap(q.ram)===ram&&nrVersion(q.network)===net);
+  if(!exact.length)return {amount:0,foreign:false};
+  if(exact.some(q=>q.__v529MsrpForeign))return {amount:0,foreign:true};
+  const prices=new Set(exact.map(q=>Number(q.msrp)||0));
+  const amount=prices.size===1?[...prices][0]:0;
+  return {amount:Number.isFinite(amount)&&amount>0?amount:0,foreign:false};
+}
 function hqSuggestedMsrpIsForeign(p){
   if(!p)return false;
   if(p.__v529MsrpForeign)return true;
+  const networkSku=v5345NetworkSkuPrice(p);if(networkSku)return networkSku.foreign;
   const exact=v5322RamPrice(p);if(exact)return !!exact.product?.__v529MsrpForeign;
   const k1=hqPriceMapKey(p.brand,p.name,p.rom),k2=hqPriceMapKey(p.brand,p.model,p.rom);
   return HQ_FOREIGN_MSRP_BY_NAME_ROM.has(k1)||HQ_FOREIGN_MSRP_BY_MODEL_ROM.has(k2);
@@ -8400,11 +8434,12 @@ function hqProductDateRaw(p){
 function hqProductDisplayDate(p,fallback){return hqProductDateRaw(p)||wearDisplayDate(fallback||p?.year||'')}
 function hqSuggestedMsrpRaw(p){
   if(!p||!HQ_PRICE_STATE.ready||hqSuggestedMsrpIsForeign(p))return null;
+  const networkSku=v5345NetworkSkuPrice(p);if(networkSku)return networkSku.amount||null;
   const exact=v5322RamPrice(p);if(exact)return Number(exact.product?.msrp)>0?Number(exact.product.msrp):null;
   const k1=hqPriceMapKey(p.brand,p.name,p.rom),k2=hqPriceMapKey(p.brand,p.model,p.rom);
   return HQ_PRICE_BY_NAME_ROM.get(k1) ?? HQ_PRICE_BY_MODEL_ROM.get(k2) ?? null
 }
-function hqSuggestedMsrp(p,fallback){if(hqSuggestedMsrpIsForeign(p))return 0;const v=hqSuggestedMsrpRaw(p);if(Number(v)>0)return Number(v);const fb=Number(fallback||p?.msrp||0);return fb>0?fb:0}function formatSuggestedMsrp(p,fallback){if(hqSuggestedMsrpIsForeign(p))return '—';const v=hqSuggestedMsrp(p,fallback);return v?'$'+Number(v).toLocaleString('zh-TW'):'—'}
+function hqSuggestedMsrp(p,fallback){if(hqSuggestedMsrpIsForeign(p))return 0;const v=hqSuggestedMsrpRaw(p);if(Number(v)>0)return Number(v);if(HQ_PRICE_STATE.ready&&v5345NetworkSkuPrice(p))return 0;const fb=Number(fallback||p?.msrp||0);return fb>0?fb:0}function formatSuggestedMsrp(p,fallback){if(hqSuggestedMsrpIsForeign(p))return '—';const v=hqSuggestedMsrp(p,fallback);return v?'$'+Number(v).toLocaleString('zh-TW'):'—'}
 function hqFindHeaderMap(row){
   const defs={brand:['廠牌','品牌'],name:['標價卡用名稱','商品名稱','名稱'],model:['型號','商品型號'],rom:['Rom','ROM','容量'],manufactureDate:['出廠年份','出廠日期','上市日期'],msrp:['建議售價']},map={};
   (row||[]).forEach((v,c)=>{for(const [k,names] of Object.entries(defs)){if(map[k]==null&&names.some(n=>nrKey(n)===nrKey(v)))map[k]=c}});return map
