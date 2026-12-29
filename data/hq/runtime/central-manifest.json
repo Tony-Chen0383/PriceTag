@@ -38,5 +38,46 @@
     }
   },
   "totalRows": 4215,
-  "snapshotVersion": "5.2.65-20261222-090318-98176"
+  "snapshotVersion": "5.2.65-20261222-090318-98176",
+  "pending": {
+    "file": "./snapshots/central-products-20261229-171256-76204-1.json",
+    "updatedAt": "2026-12-29 17:12",
+    "effectiveAt": "2026-12-29T16:00:00.000Z",
+    "sources": {
+      "general": {
+        "sourceFileName": "20261230-標價卡與售價表(一般版).xlsb",
+        "rows": 2713,
+        "reportDate": "2026.12.09",
+        "updatedAt": "2026-12-29 17:12",
+        "dataVersion": "2026.12.30",
+        "file": ""
+      },
+      "special": {
+        "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
+        "rows": 25,
+        "reportDate": "2026.09.17",
+        "updatedAt": "2026-12-29 17:12",
+        "dataVersion": "2026.09.17",
+        "file": ""
+      },
+      "international": {
+        "sourceFileName": "20261230-標價卡與售價表(國際版).xlsb",
+        "rows": 620,
+        "reportDate": "2026.12.28",
+        "updatedAt": "2026-12-29 17:12",
+        "dataVersion": "2026.12.30",
+        "file": ""
+      },
+      "screenBurn": {
+        "sourceFileName": "20261230-標價卡與售價表(烙印版).xlsb",
+        "rows": 862,
+        "reportDate": "2026.12.28",
+        "updatedAt": "2026-12-29 17:12",
+        "dataVersion": "2026.12.30",
+        "file": ""
+      }
+    },
+    "totalRows": 4220,
+    "version": "5.2.65-20261229-171256-76204"
+  }
 }

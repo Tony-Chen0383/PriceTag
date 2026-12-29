@@ -11,21 +11,48 @@
       "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
       "rows": 25,
       "reportDate": "2026.09.17",
-      "updatedAt": "2026-12-22 09:03"
+      "updatedAt": "2026-12-22 09:03",
+      "pending": {
+        "file": "./scheduled/special-20261230-0000-575167.xlsb",
+        "sourceFileName": "20260917-標價卡與售價表(特殊規格).xlsb",
+        "rows": 25,
+        "reportDate": "2026.09.17",
+        "updatedAt": "2026-12-29 17:12",
+        "effectiveAt": "2026-12-29T16:00:00.000Z",
+        "scheduledAt": "2026-12-29 17:12"
+      }
     },
     "international": {
       "file": "./international.xlsb",
       "sourceFileName": "20261222-標價卡與售價表(國際版).xlsb",
       "rows": 619,
       "reportDate": "2026.12.21",
-      "updatedAt": "2026-12-22 09:03"
+      "updatedAt": "2026-12-22 09:03",
+      "pending": {
+        "file": "./scheduled/international-20261230-0000-575171.xlsb",
+        "sourceFileName": "20261230-標價卡與售價表(國際版).xlsb",
+        "rows": 620,
+        "reportDate": "2026.12.28",
+        "updatedAt": "2026-12-29 17:12",
+        "effectiveAt": "2026-12-29T16:00:00.000Z",
+        "scheduledAt": "2026-12-29 17:12"
+      }
     },
     "screenBurn": {
       "file": "./screen-burn.xlsb",
       "sourceFileName": "20261218-標價卡與售價表(烙印版)V1.xlsb",
       "rows": 858,
       "reportDate": "2026.12.18",
-      "updatedAt": "2026-12-22 09:03"
+      "updatedAt": "2026-12-22 09:03",
+      "pending": {
+        "file": "./scheduled/screenBurn-20261230-0000-575180.xlsb",
+        "sourceFileName": "20261230-標價卡與售價表(烙印版).xlsb",
+        "rows": 862,
+        "reportDate": "2026.12.28",
+        "updatedAt": "2026-12-29 17:12",
+        "effectiveAt": "2026-12-29T16:00:00.000Z",
+        "scheduledAt": "2026-12-29 17:12"
+      }
     }
   }
 }
