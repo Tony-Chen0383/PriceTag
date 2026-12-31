@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.48｜歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.49｜歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.48</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.49</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.48',label:'歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.49',label:'歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -8195,7 +8195,7 @@ function v531ManualPhoneModelHtml(markup,name){
 function usedPhoneHtml(p,r){const sale=money(r.price)||'—',displayName=usedDisplayName(r,p),date=usedDisplayDate(p,r),c=gradePalette(r.grade,'used'),has=!!USED_GRADE_LOGOS[r.grade],mainCamera=usedMainCameraText(p.rearCamera),saleRowStyle='position:absolute;left:78px;right:10px;top:78px;height:38px;display:grid;grid-template-columns:40px 22px auto;align-items:center;justify-content:center;column-gap:4px;z-index:20;',saleBadgeStyle=`width:40px;height:22px;display:flex;align-items:center;justify-content:center;justify-self:end;background:url(${ON_SALE_BADGE_IMAGE}) center/contain no-repeat;`,currencyStyle='display:block;color:#153d93;font-size:31px;font-weight:900;line-height:1;text-align:center;justify-self:center;',priceStyle='display:block;color:#111;font-size:33px;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;text-align:left;justify-self:start;';return `<div class="cr-hero"><div class="cr-topline"></div><div class="cr-grade ${has?'has-image':'pending'}" style="--grade:${c[0]};--grade-text:${c[1]}">${usedGradeLogoHtml(r.grade,false)}</div><div class="cr-brand">${h(p.brand)}</div><div class="cr-model ${phoneNameClass(displayName)}" ${v531PhoneModelStyle(displayName)}>${h(displayName)}</div><div class="cr-sale-row" style="${saleRowStyle}"><div class="cr-sale-badge" style="${saleBadgeStyle}" aria-label="ON SALE"></div><span class="cr-currency" style="${currencyStyle}">$</span><strong class="cr-price" style="${priceStyle}">${h(sale)}</strong></div><div class="cr-meta"><span class="cr-pill">上市日期</span><span class="cr-meta-val">${h(date)}</span><span class="cr-pill">建議售價</span><span class="cr-meta-val">${formatSuggestedMsrp(p)}</span></div></div><div class="phone-specs"><div class="spec-line"><div class="spec-label">RAM<br>ROM</div><div class="spec-value">${h(ramText(p.ram))} / ${h(cap(p.rom))}</div></div><div class="spec-line"><div class="spec-label dark">CPU<br>核心</div><div class="spec-value yellow cpu-value ${cpuTextClass(p.processor)}">${h(p.processor||'—')}</div></div><div class="spec-line"><div class="spec-label">螢幕<br>尺寸</div><div class="spec-value">${h(p.display||'—')}</div></div><div class="spec-line"><div class="spec-label dark">相機<br>畫素</div><div class="spec-value yellow">${h(mainCamera)}</div></div><div class="spec-line double"><div class="spec-label">保固</div><div class="spec-value">${h(usedWarrantyDays(r.warranty))}</div><div class="spec-label">國際<br>版本</div><div class="spec-value">${h(r.internationalVersion||'—')}</div></div><div class="spec-line double"><div class="spec-label dark">電池</div><div class="spec-value yellow battery-capacity-value">${h(formatBatteryCapacityDisplay(p.battery))}</div><div class="spec-label dark">電池<br>健康</div><div class="spec-value yellow">${h(r.batteryHealth||'—')}</div></div><div class="spec-line double"><div class="spec-label">通訊<br>網路</div><div class="spec-value">${h(p.network||r.sourceVersion||'—')}</div><div class="spec-label">螢幕<br>烙印</div><div class="spec-value">${h(r.screenBurn||'—')}</div></div><div class="spec-line imei"><div class="spec-label dark">${h(identifierLabel(r.imei))}</div><div class="spec-value imei-barcode-value">${identifierBarcodeHtml(r.imei)}</div></div></div>`}
 function usedWearHtml(p,r){const pp={...p,name:usedWearDisplayName(r,p)};return wearCardHtml(pp,r,{isNew:false,grade:r.grade,subtitle:wearSecondLine(p,r)})}
 function buildManualUsedProduct(row,parsed){
-  const tpl=autoTemplate(row.small,row.name), p={
+  const tpl=v5349BandTemplate(row.small,row.name,row.brand), p={
     category:v5316IsAudio(row.small,row.name)?'耳機':tpl==='穿戴'?(row.small||'穿戴'):(row.small||'手機'),
     brand:row.brand||'',name:parsed.cleanName||row.name||'',model:parsed.model||'',
     ram:parsed.ram||'',rom:parsed.capacity||'',network:parsed.version||'',
@@ -8224,10 +8224,10 @@ function buildUsedCardsFromRows(rows){
     let p,item;
     if(match){
       p=match.p;
-      item={productIndex:match.idx,color:normalizeImportedColor(p,parsed.color),price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||'',manualSpec:false};
+      item={productIndex:match.idx,color:normalizeImportedColor(p,parsed.color),price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:v5349BandTemplate(row.small||p.category,row.name||p.name,row.brand||p.brand),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||'',manualSpec:false};
     }else{
       p=buildManualUsedProduct(row,parsed);manualCount++;
-      item={productIndex:-1,manualProduct:p,manualSpec:true,color:parsed.color||'',price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:autoTemplate(row.small||p.category,row.name||p.name),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||''};
+      item={productIndex:-1,manualProduct:p,manualSpec:true,color:parsed.color||'',price:String(Math.round(Number(row.price))),sourcePrice:String(Math.round(Number(row.price))),imei:row.imei,grade,warranty,tpl:v5349BandTemplate(row.small||p.category,row.name||p.name,row.brand||p.brand),sourceStore:row.store||'',sourceName:row.name,sourceCleanName:parsed.cleanName||row.name,sourceSmall:row.small||'',sourceModel:parsed.model||'',sourceCapacity:parsed.capacity||'',sourceVersion:parsed.version||'',sourceOrderNo:row.orderNo||'',sourceImportType:row.importType||'',sourceSuggestedPrice:Number(row.suggestedPrice)||0,batteryHealth:row.batteryHealth||'',internationalVersion:row.internationalVersion||'',screenBurn:row.screenBurn||'',sourceStatus:row.status||''};
     }
     built.push(item)
   });
@@ -8277,7 +8277,24 @@ function v5316IsAudio(category,name=''){
  if(/耳機配件|耳機保護|耳機套|耳塞配件|充電盒配件|earbud accessories/i.test(c)||/保護套|保護殼|替換耳塞|耳機收納包|充電盒單售|單充電盒|charging case only|case for\b/i.test(n))return false;
  return /耳機|耳麥|headphones?|earphones?|earbuds?|headsets?/i.test(c)||/耳機|耳麥|\b(?:airpods|freebuds|buds|earbuds|headphones?|earphones?|headsets?|enco\s+air)\b/i.test(n);
 }
-function autoTemplate(category,name=''){const t=String(category||'')+' '+String(name||'');return v5316IsAudio(category,name)||/(穿戴|耳機|手錶|手環|戒指|Watch|AirPods|\bRing\b)/i.test(t)?'穿戴':'手機'}
+/* V5.3.49 | HUAWEI Band follows the existing compact wearable/fitness band layout.
+   The transfer report contains Band instead of Watch/手環, but central rows have category 手錶.
+   Brand + numbered Band family only: accessory, straps and charging cradles stay excluded. */
+function v5349HuaweiBand(name,brand='',category=''){
+  const clean=v=>String(v??'').normalize('NFKC').trim();
+  const raw=clean(name).split('[')[0].trim(),prefix=/^(?:HUAWEI|華為|华为)\s*/i;
+  const explicit=prefix.test(raw),b=clean(brand),device=raw.replace(prefix,'');
+  if(!explicit&&!/^(?:HUAWEI|華為|华为)$/i.test(b))return false;
+  if(b&&!/^(?:HUAWEI|華為|华为)$/i.test(b))return false;
+  if(/配件|錶帶|表帶|表带|保護(?:套|殼|貼)|保护(?:套|壳|贴)|充電(?:器|座|線)|充电(?:器|座|线)|替換|replacement|strap|accessor(?:y|ies)|charging (?:dock|cable|cradle)|case for/i.test(clean(category)+' '+device))return false;
+  return /^(?:Smart\s*)?Band\s*\d+(?:[a-z](?=$|[\s(]))?(?=$|[\s(])/i.test(device);
+}
+function v5349BandProduct(p,r){
+  return v5349HuaweiBand(r?.sourceName||p?.name,p?.brand,p?.category);
+}
+function v5349BandLabel(v){return String(v??'').trim().replace(/^(?:HUAWEI|華為|华为)\s*/i,'').trim();}
+function v5349BandTemplate(category,name,brand){return v5349HuaweiBand(name,brand,category)?'穿戴':autoTemplate(category,name);}
+function autoTemplate(category,name=''){if(v5349HuaweiBand(name,'',category))return '穿戴';const t=String(category||'')+' '+String(name||'');return v5316IsAudio(category,name)||/(穿戴|耳機|手錶|手環|戒指|Watch|AirPods|\bRing\b)/i.test(t)?'穿戴':'手機'}
 function productAt(item){return item&&item.manualProduct?item.manualProduct:(PRODUCTS[item&&item.productIndex]||PRODUCTS[0]||null)}
 function candidates(filter){return PRODUCTS.map((p,i)=>({p,i})).filter(({p})=>Object.entries(filter).every(([k,v])=>!v||p[k]===v))}
 function firstIndex(filter){return candidates(filter)[0]?.i ?? 0}
@@ -8555,7 +8572,7 @@ function matchProductFromStock(s){
   return candidates.length===1?candidates[0]:null;
 }
 function normalizeImportedColor(p,color){const want=nrKey(color);const cs=splitColors(p.colors);if(!want)return cs[0]||'';const exact=cs.find(c=>nrKey(c)===want);if(exact)return exact;const partial=cs.find(c=>nrKey(c).includes(want)||want.includes(nrKey(c)));return partial||color}
-function buildNewCardsFromReports(){const stocks=newReportState.stock,imeis=newReportState.imei;if(!stocks||!imeis){toast('請先載入庫存報表與 IMEI報表');return}const stockByCode=new Map();stocks.forEach(s=>{if(!stockByCode.has(nrKey(s.code)))stockByCode.set(nrKey(s.code),s)});const sellable=imeis.filter(x=>nrKey(x.status)===nrKey('可銷售'));const seen=new Set(),built=[],errors=[...(newReportState.fileErrors||[])],unmatchedCodes=new Set();for(const ir of sellable){if(!ir.imei){errors.push(`商品 ${ir.code||'—'}：IMEI/SN 空白`);continue}const ik=nrKey(ir.imei);if(seen.has(ik)){errors.push(`重複 IMEI/SN：${ir.imei}`);continue}seen.add(ik);const s=stockByCode.get(nrKey(ir.code));if(!s){errors.push(`IMEI ${ir.imei}：找不到商品編碼 ${ir.code} 的庫存資料`);unmatchedCodes.add(ir.code);continue}if(!(Number(s.price)>0)){errors.push(`${ir.code}｜${s.name}：牌價為 0，禁止產卡`);continue}if(s.status&&nrKey(s.status)!==nrKey('啟用')){errors.push(`${ir.code}｜${s.name}：商品狀態「${s.status}」非啟用`);continue}const m=matchProductFromStock(s);if(!m){errors.push(v5320VivoTarget(s)?`${ir.code}｜${s.brand} ${s.name}：國際版中央無唯一精確耳機規格（請確認國際版中央資料，禁止借用台版）`:`${ir.code}｜${s.brand} ${s.name}：中央規格未配對（型號 ${s.model||'—'}／容量 ${s.capacity||'—'}／版本 ${s.version||'—'}）`);unmatchedCodes.add(ir.code);continue}const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:autoTemplate(p.category,p.name),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'})}newItems=sortItemsByBrandAZ(built);activeNewIndex=0;newItems.forEach(normalizeItem);newReportState.errors=errors;newReportState.lastBuild={sellable:sellable.length,built:built.length,errors:errors.length,unmatchedCodes:[...unmatchedCodes]};renderNewItems();updateNewReportUI();const ec=document.getElementById('newImportErrorCount');if(ec)ec.textContent=errors.length+' 筆';const summary=document.getElementById('newImportSummary');if(summary){summary.innerHTML=`<div class="summary-row"><span><b>可銷售 IMEI：</b>${sellable.length.toLocaleString()} 筆</span><span><b>成功產卡：</b>${built.length.toLocaleString()} 張</span><span><b>異常：</b>${errors.length.toLocaleString()} 筆</span><span><b>售價來源：</b>牌價</span></div><div class="summary-note">${errors.length?'異常資料未產卡：'+h(errors.slice(0,3).join('｜'))+(errors.length>3?'…':''):'✓ 全部可銷售資料已成功配對中央規格。'}</div>`}toast(`新機標卡產生完成：${built.length} 張${errors.length?'｜異常 '+errors.length+' 筆':''}`)}
+function buildNewCardsFromReports(){const stocks=newReportState.stock,imeis=newReportState.imei;if(!stocks||!imeis){toast('請先載入庫存報表與 IMEI報表');return}const stockByCode=new Map();stocks.forEach(s=>{if(!stockByCode.has(nrKey(s.code)))stockByCode.set(nrKey(s.code),s)});const sellable=imeis.filter(x=>nrKey(x.status)===nrKey('可銷售'));const seen=new Set(),built=[],errors=[...(newReportState.fileErrors||[])],unmatchedCodes=new Set();for(const ir of sellable){if(!ir.imei){errors.push(`商品 ${ir.code||'—'}：IMEI/SN 空白`);continue}const ik=nrKey(ir.imei);if(seen.has(ik)){errors.push(`重複 IMEI/SN：${ir.imei}`);continue}seen.add(ik);const s=stockByCode.get(nrKey(ir.code));if(!s){errors.push(`IMEI ${ir.imei}：找不到商品編碼 ${ir.code} 的庫存資料`);unmatchedCodes.add(ir.code);continue}if(!(Number(s.price)>0)){errors.push(`${ir.code}｜${s.name}：牌價為 0，禁止產卡`);continue}if(s.status&&nrKey(s.status)!==nrKey('啟用')){errors.push(`${ir.code}｜${s.name}：商品狀態「${s.status}」非啟用`);continue}const m=matchProductFromStock(s);if(!m){errors.push(v5320VivoTarget(s)?`${ir.code}｜${s.brand} ${s.name}：國際版中央無唯一精確耳機規格（請確認國際版中央資料，禁止借用台版）`:`${ir.code}｜${s.brand} ${s.name}：中央規格未配對（型號 ${s.model||'—'}／容量 ${s.capacity||'—'}／版本 ${s.version||'—'}）`);unmatchedCodes.add(ir.code);continue}const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:v5349BandTemplate(p.category,p.name,p.brand),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'})}newItems=sortItemsByBrandAZ(built);activeNewIndex=0;newItems.forEach(normalizeItem);newReportState.errors=errors;newReportState.lastBuild={sellable:sellable.length,built:built.length,errors:errors.length,unmatchedCodes:[...unmatchedCodes]};renderNewItems();updateNewReportUI();const ec=document.getElementById('newImportErrorCount');if(ec)ec.textContent=errors.length+' 筆';const summary=document.getElementById('newImportSummary');if(summary){summary.innerHTML=`<div class="summary-row"><span><b>可銷售 IMEI：</b>${sellable.length.toLocaleString()} 筆</span><span><b>成功產卡：</b>${built.length.toLocaleString()} 張</span><span><b>異常：</b>${errors.length.toLocaleString()} 筆</span><span><b>售價來源：</b>牌價</span></div><div class="summary-note">${errors.length?'異常資料未產卡：'+h(errors.slice(0,3).join('｜'))+(errors.length>3?'…':''):'✓ 全部可銷售資料已成功配對中央規格。'}</div>`}toast(`新機標卡產生完成：${built.length} 張${errors.length?'｜異常 '+errors.length+' 筆':''}`)}
 
 let activeNewIndex=0;
 let newItems=[];
@@ -8572,7 +8589,7 @@ function newPhoneMetaSpecials(item,p){
   return tags.length?'<span class="new-meta-specials">'+tags.join('')+'</span>':'';
 }
 function applyNewWarrantyRule(item,p){if(!item)return false;p=p||productAt(item);item.warrantyLockedByName=true;item.warranty='創宇保固一年';return true}
-function normalizeItem(item){const p=productAt(item);if(!p)return item;const colors=splitColors(p.colors);if(!colors.includes(item.color))item.color=colors[0];if(!item.tpl)item.tpl=autoTemplate(p.category);if(!item.grade)item.grade='A';applyNewWarrantyRule(item,p);return item}
+function normalizeItem(item){const p=productAt(item);if(!p)return item;const colors=splitColors(p.colors);if(!colors.includes(item.color))item.color=colors[0];if(!item.tpl)item.tpl=v5349HuaweiBand(p.name,p.brand,p.category)?'穿戴':autoTemplate(p.category);if(!item.grade)item.grade='A';applyNewWarrantyRule(item,p);return item}
 newItems.forEach(normalizeItem);
 function optionList(values,selected){return values.map(v=>`<option value="${h(v)}" ${String(v)===String(selected)?'selected':''}>${h(v)}</option>`).join('')}
 function productSelectors(item,i){normalizeItem(item);const p=productAt(item);const cats=uniq(PRODUCTS.map(x=>x.category));const brands=uniq(candidates({category:p.category}).map(x=>x.p.brand)).sort((a,b)=>String(a).localeCompare(String(b),'zh-Hant'));
@@ -8595,7 +8612,7 @@ html+='</div>';box.innerHTML=html;document.getElementById('newItemCount').textCo
 function editNewPriceOnCard(i,el){const item=newItems[i];if(!item)return;const digits=String(el.textContent||'').replace(/[^0-9]/g,'');item.price=digits;activeNewIndex=i;const source=String(item.sourcePrice||'').replace(/[^0-9]/g,'');item.priceManuallyChanged=!!source&&digits!==source;const note=document.getElementById('newPriceNote-'+i);if(note)note.textContent=(item.priceManuallyChanged?'已手動調整｜':'來源：牌價｜')+'原牌價 $'+(source?Number(source).toLocaleString():'—')}
 function commitNewPriceOnCard(i,el){const item=newItems[i];if(!item)return;const digits=String(item.price||'').replace(/[^0-9]/g,'');el.textContent=digits?Number(digits).toLocaleString('zh-TW'):'0'}
 function selectNewItem(i){activeNewIndex=i;renderNewItems()}
-function setProductIndex(i,idx,autoTpl=true){newItems[i].productIndex=idx;const p=productAt(newItems[i]);newItems[i].color=splitColors(p.colors)[0];if(autoTpl)newItems[i].tpl=autoTemplate(p.category);activeNewIndex=i;renderNewItems()}
+function setProductIndex(i,idx,autoTpl=true){newItems[i].productIndex=idx;const p=productAt(newItems[i]);newItems[i].color=splitColors(p.colors)[0];if(autoTpl)newItems[i].tpl=v5349HuaweiBand(p.name,p.brand,p.category)?'穿戴':autoTemplate(p.category);activeNewIndex=i;renderNewItems()}
 function changeNewCategory(i,v){setProductIndex(i,firstIndex({category:v}),true)}
 function changeNewBrand(i,v){const p=productAt(newItems[i]);setProductIndex(i,firstIndex({category:p.category,brand:v}),true)}
 function changeNewName(i,v){const p=productAt(newItems[i]);setProductIndex(i,firstIndex({category:p.category,brand:p.brand,name:v}),true)}
@@ -8634,7 +8651,7 @@ const specHtml=isNew
 ? `<div class="wear-spec-row"><div class="wear-spec-label">電池</div><div class="wear-spec-value battery-capacity-value">${h(batteryText)}</div><div class="wear-spec-label dark">通訊<br>網路</div><div class="wear-spec-value">${h(networkText)}</div></div><div class="wear-spec-row single"><div class="wear-spec-label dark">保固</div><div class="wear-spec-value">${h(warrantyText)}</div></div><div class="wear-spec-row single"><div class="wear-spec-label">${h(identifierLabel(imei))}</div><div class="wear-spec-value wear-imei-box imei-barcode-value">${identifierBarcodeHtml(imei)}</div></div>`
 : `<div class="wear-spec-row"><div class="wear-spec-label">電池<br>容量</div><div class="wear-spec-value battery-capacity-value">${h(batteryText)}</div><div class="wear-spec-label dark">電池<br>健康度</div><div class="wear-spec-value">${h(batteryHealthText)}</div></div><div class="wear-spec-row"><div class="wear-spec-label dark">保固</div><div class="wear-spec-value">${h(warrantyText)}</div><div class="wear-spec-label">通訊<br>網路</div><div class="wear-spec-value">${h(networkText)}</div></div><div class="wear-spec-row single"><div class="wear-spec-label">${h(identifierLabel(imei))}</div><div class="wear-spec-value wear-imei-box imei-barcode-value">${identifierBarcodeHtml(imei)}</div></div>`;
 const saleValue=opt.editablePrice?`<div class="wear-sale-value inline-edit-price" contenteditable="true" spellcheck="false" title="點擊直接修改售價" oninput="editNewPriceOnCard(${Number(opt.index)||0},this)" onblur="commitNewPriceOnCard(${Number(opt.index)||0},this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}">${h(sale)}</div>`:`<div class="wear-sale-value">${h(sale)}</div>`;
-return `<div class="wear-card ${isNew?'new-tone':'used-tone'}">${wearGradeHtml(isNew,grade,idAttr)}${special}<div class="wear-top-brand">${h(brand)}</div><div class="wear-name-band"><div class="wear-name-main">${h(p.name||'—')}</div></div><div class="wear-sale-row"><div class="wear-sale-mark">ON<br>SALE</div><div class="wear-sale-currency">$</div>${saleValue}</div><div class="wear-meta-row"><div class="wear-meta-pill">上市日期</div><div class="wear-meta-val">${h(date)}</div><div class="wear-meta-pill">建議售價</div><div class="wear-meta-val price">${h(msrp)}</div></div><div class="wear-specs">${specHtml}</div></div>`}
+return `<div class="wear-card ${v5349BandProduct(p,r)?'v5349-band ':''}${isNew?'new-tone':'used-tone'}">${wearGradeHtml(isNew,grade,idAttr)}${special}<div class="wear-top-brand">${h(brand)}</div><div class="wear-name-band"><div class="wear-name-main">${h(v5349BandProduct(p,r)?(v5349BandLabel(p.name)||'—'):(p.name||'—'))}</div></div><div class="wear-sale-row"><div class="wear-sale-mark">ON<br>SALE</div><div class="wear-sale-currency">$</div>${saleValue}</div><div class="wear-meta-row"><div class="wear-meta-pill">上市日期</div><div class="wear-meta-val">${h(date)}</div><div class="wear-meta-pill">建議售價</div><div class="wear-meta-val price">${h(msrp)}</div></div><div class="wear-specs">${specHtml}</div></div>`}
 function renderUsedWearPreview(grade){renderUsedPreview()}
 
 function newWearHtml(p,r,opt={}){r.warranty='創宇保固一年';const pp={...p,name:newDisplayName(r,p)};return wearCardHtml(pp,r,{isNew:true,subtitle:wearSecondLine(p,r),boxDamage:newHasBoxDamage(r,p),warrantyShort:newNameHasWarrantyInsufficient(r,p),editablePrice:!!opt.editablePrice,index:opt.index})}
@@ -8910,7 +8927,7 @@ function usedManualEditableHtml(i,field,value,opt={}){
 function usedManualCleanUnit(v){return String(v||'').replace(/\s*(?:GB|G)\s*$/i,'').trim().replace(/^—$/,'')}
 function commitUsedManualInline(i,field,el){
   const r=usedItems[i];if(!r||!r.manualSpec)return;const p=r.manualProduct||(r.manualProduct={__manualSpec:true});let raw=String(el?.textContent||'').replace(/[\r\n]+/g,' ').trim();if(raw==='—')raw='';
-  if(field==='name'&&el?.closest('.v5313-audio,.phone-card')&&el.dataset.before===el.textContent){window.__v5293FitWatchName?.(el);return;}
+  if(field==='name'&&el?.closest('.v5313-audio,.v5349-band,.phone-card')&&el.dataset.before===el.textContent){window.__v5293FitWatchName?.(el);return;}
   if((field==='name'||field==='network')&&r.tpl==='穿戴'){const v=window.__v5311WatchView?.fields(p,r);if(v&&raw===(field==='name'?v.label:v.network).replace(/^—$/,''))return;}
   switch(field){
     case 'brand':p.brand=raw;break;
@@ -8939,7 +8956,7 @@ function usedManualPhoneHtml(p,r,i){
 function usedManualWearHtml(p,r,i){
   const grade=r.grade||'A',date=usedDisplayDate(p,r),msrp=formatSuggestedMsrp(p),sale=money(r.price)||'—',brand=p.brand||'—',imei=r.imei||'尚未輸入',warrantyText=usedWarrantyDays(r.warranty),watchView=window.__v5311WatchView?.fields(p,r),networkText=watchView?.network||(v5316IsAudio(p.category,r.sourceName||p.name)?(String(p.network||'').trim()||'—'):wearNetworkText(p)),batteryText=formatBatteryCapacityDisplay(p.battery),batteryHealthText=r.batteryHealth||'—';
   const specHtml=`<div class="wear-spec-row"><div class="wear-spec-label">電池<br>容量</div>${usedManualEditableHtml(i,'battery',batteryText,{tag:'div',className:'wear-spec-value battery-capacity-value',title:'點擊修改電池容量'})}<div class="wear-spec-label dark">電池<br>健康度</div>${usedManualEditableHtml(i,'health',batteryHealthText,{tag:'div',className:'wear-spec-value',title:'點擊修改電池健康'})}</div><div class="wear-spec-row"><div class="wear-spec-label dark">保固</div><div class="wear-spec-value">${h(warrantyText)}</div><div class="wear-spec-label">通訊<br>網路</div>${usedManualEditableHtml(i,'network',networkText,{tag:'div',className:'wear-spec-value',title:'點擊修改通訊網路'})}</div><div class="wear-spec-row single"><div class="wear-spec-label">${h(identifierLabel(imei))}</div><div class="wear-spec-value wear-imei-box imei-barcode-value">${identifierBarcodeHtml(imei)}</div></div>`;
-  const markup=`<div class="wear-card used-tone">${wearGradeHtml(false,grade)}${usedManualEditableHtml(i,'brand',brand,{tag:'div',className:'wear-top-brand',title:'點擊修改品牌'})}<div class="wear-name-band">${usedManualEditableHtml(i,'name',watchView?.label||(v5316IsAudio(p.category,r.sourceName||p.name)?usedWearDisplayName(r,p):p.name)||'—',{tag:'div',className:'wear-name-main',title:'點擊修改商品名稱'})}</div><div class="wear-sale-row"><div class="wear-sale-mark">ON<br>SALE</div><div class="wear-sale-currency">$</div><div class="wear-sale-value">${h(sale)}</div></div><div class="wear-meta-row"><div class="wear-meta-pill">上市日期</div>${usedManualEditableHtml(i,'year',date,{tag:'div',className:'wear-meta-val',title:'點擊修改上市日期'})}<div class="wear-meta-pill">建議售價</div>${usedManualEditableHtml(i,'msrp',msrp,{tag:'div',className:'wear-meta-val price',title:'點擊修改建議售價'})}</div><div class="wear-specs">${specHtml}</div></div>`;
+  const markup=`<div class="wear-card ${v5349BandProduct(p,r)?'v5349-band ':''}used-tone">${wearGradeHtml(false,grade)}${usedManualEditableHtml(i,'brand',brand,{tag:'div',className:'wear-top-brand',title:'點擊修改品牌'})}<div class="wear-name-band">${usedManualEditableHtml(i,'name',watchView?.label||(v5349BandProduct(p,r)?v5349BandLabel(p.name):v5316IsAudio(p.category,r.sourceName||p.name)?usedWearDisplayName(r,p):p.name)||'—',{tag:'div',className:'wear-name-main',title:'點擊修改商品名稱'})}</div><div class="wear-sale-row"><div class="wear-sale-mark">ON<br>SALE</div><div class="wear-sale-currency">$</div><div class="wear-sale-value">${h(sale)}</div></div><div class="wear-meta-row"><div class="wear-meta-pill">上市日期</div>${usedManualEditableHtml(i,'year',date,{tag:'div',className:'wear-meta-val',title:'點擊修改上市日期'})}<div class="wear-meta-pill">建議售價</div>${usedManualEditableHtml(i,'msrp',msrp,{tag:'div',className:'wear-meta-val price',title:'點擊修改建議售價'})}</div><div class="wear-specs">${specHtml}</div></div>`;
   const card=window.__v5311WatchView?.layout(markup,watchView,{manual:true})||markup;
   return !watchView&&v5316IsAudio(p.category,r.sourceName||p.name)?card.replace('class="wear-card ','class="wear-card v5313-audio '):card;
 }
@@ -9501,7 +9518,7 @@ buildNewCardsFromReports=function(){
   const stocks=newReportState.stock,imeis=newReportState.imei;if(!stocks||!imeis){toast('請先載入庫存報表與 IMEI報表');return}
   const stockByCode=new Map(),stockByCodeStore=new Map();for(const s of stocks){const ck=nrKey(s.code),sk=ck+'|'+nrKey(s.store);if(!stockByCode.has(ck))stockByCode.set(ck,s);if(!stockByCodeStore.has(sk))stockByCodeStore.set(sk,s)}
   const sellable=imeis.filter(x=>nrKey(x.status)===nrKey('可銷售')),seen=new Set(),built=[],errors=[...(newReportState.fileErrors||[])],unmatchedCodes=new Set();
-  for(const ir of sellable){if(!ir.imei){errors.push(`商品 ${ir.code||'—'}：IMEI/SN 空白`);continue}const ik=nrKey(ir.imei);if(seen.has(ik)){errors.push(`重複 IMEI/SN：${ir.imei}`);continue}seen.add(ik);const ck=nrKey(ir.code),s=stockByCodeStore.get(ck+'|'+nrKey(ir.store))||stockByCode.get(ck);if(!s){errors.push(`IMEI ${ir.imei}：找不到商品編碼 ${ir.code} 的庫存資料`);unmatchedCodes.add(ir.code);continue}if(!(Number(s.price)>0)){errors.push(`${ir.code}｜${s.name}：牌價為 0，禁止產卡`);continue}if(s.status&&nrKey(s.status)!==nrKey('啟用')){errors.push(`${ir.code}｜${s.name}：商品狀態「${s.status}」非啟用`);continue}const m=matchProductFromStock(s);if(!m){errors.push(v5320VivoTarget(s)?`${ir.code}｜${s.brand} ${s.name}：國際版中央無唯一精確耳機規格（請確認國際版中央資料，禁止借用台版）`:`${ir.code}｜${s.brand} ${s.name}：中央規格未配對（型號 ${s.model||'—'}／容量 ${s.capacity||'—'}／版本 ${s.version||'—'}）`);unmatchedCodes.add(ir.code);continue}const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:autoTemplate(p.category,p.name),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'})}
+  for(const ir of sellable){if(!ir.imei){errors.push(`商品 ${ir.code||'—'}：IMEI/SN 空白`);continue}const ik=nrKey(ir.imei);if(seen.has(ik)){errors.push(`重複 IMEI/SN：${ir.imei}`);continue}seen.add(ik);const ck=nrKey(ir.code),s=stockByCodeStore.get(ck+'|'+nrKey(ir.store))||stockByCode.get(ck);if(!s){errors.push(`IMEI ${ir.imei}：找不到商品編碼 ${ir.code} 的庫存資料`);unmatchedCodes.add(ir.code);continue}if(!(Number(s.price)>0)){errors.push(`${ir.code}｜${s.name}：牌價為 0，禁止產卡`);continue}if(s.status&&nrKey(s.status)!==nrKey('啟用')){errors.push(`${ir.code}｜${s.name}：商品狀態「${s.status}」非啟用`);continue}const m=matchProductFromStock(s);if(!m){errors.push(v5320VivoTarget(s)?`${ir.code}｜${s.brand} ${s.name}：國際版中央無唯一精確耳機規格（請確認國際版中央資料，禁止借用台版）`:`${ir.code}｜${s.brand} ${s.name}：中央規格未配對（型號 ${s.model||'—'}／容量 ${s.capacity||'—'}／版本 ${s.version||'—'}）`);unmatchedCodes.add(ir.code);continue}const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:v5349BandTemplate(p.category,p.name,p.brand),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'})}
   newItems=sortItemsByBrandAZ(built);activeNewIndex=0;newItems.forEach(normalizeItem);newReportState.errors=errors;newReportState.lastBuild={sellable:sellable.length,built:built.length,errors:errors.length,unmatchedCodes:[...unmatchedCodes]};renderNewItems();updateNewReportUI();const ec=document.getElementById('newImportErrorCount');if(ec)ec.textContent=errors.length+' 筆';const summary=document.getElementById('newImportSummary');if(summary)summary.innerHTML=`<div class="summary-row"><span><b>可銷售 IMEI：</b>${sellable.length.toLocaleString()} 筆</span><span><b>成功產卡：</b>${built.length.toLocaleString()} 張</span><span><b>異常：</b>${errors.length.toLocaleString()} 筆</span><span><b>售價來源：</b>牌價</span></div><div class="summary-note">${errors.length?'異常資料未產卡：'+h(errors.slice(0,3).join('｜'))+(errors.length>3?'…':''):'✓ 全部可銷售資料已成功配對中央規格。'}</div>`;toast(`新機標卡產生完成：${built.length} 張${errors.length?'｜異常 '+errors.length+' 筆':''}`)
 };
 </script>
@@ -14140,7 +14157,7 @@ v533SyncTableHeader();v533PublishModeChanged();setTimeout(()=>{for(const t of V5
         continue;
       }
       const m=matchProductFromStock(s);if(!m){errors.push(v5320VivoTarget(s)?`${ir.code}｜${s.brand} ${s.name}：國際版中央無唯一精確耳機規格（請確認國際版中央資料，禁止借用台版）`:`${ir.code}｜${s.brand} ${s.name}：中央規格未配對（型號 ${s.model||'—'}／容量 ${s.capacity||'—'}／版本 ${s.version||'—'}）`);unmatchedCodes.add(ir.code);continue}
-      const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:autoTemplate(p.category,p.name),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'});
+      const p=m.p;built.push({productIndex:m.idx,color:normalizeImportedColor(p,s.color),price:String(Math.round(Number(s.price))),sourcePrice:String(Math.round(Number(s.price))),priceManuallyChanged:false,imei:ir.imei,warranty:'創宇保固一年',tpl:v5349BandTemplate(p.category,p.name,p.brand),grade:'A',sourceCode:s.code,sourceStore:ir.store||s.store||'',sourceName:s.name,sourceSmall:s.small,sourceMid:s.mid,sourceCategory:s.category,sourceModel:s.model,sourceCapacity:s.capacity,sourceVersion:s.version,sourcePriceType:'牌價'});
     }
 
     /* 無序號周邊：一個 SKU 一張，且有序號資料的同 SKU 不重複產卡。 */
@@ -16552,6 +16569,7 @@ window.__v5266SerializedPeripheralHotfix=true;
  // V5.3.11: shared 65mm smart-watch presentation, including manual/unmatched cards.
  // Source and catalog fields are read-only; no changes to SKU matching or price lookup.
  function isSmartWatch(p,r){
+   if(v5349BandProduct(p,r))return false;
    const cat=tidy(p?.category||r?.sourceSmall||r?.small||'');
    const name=tidy(p?.name||r?.sourceName||'');
    const main=front(r?.sourceName||name);
@@ -16664,7 +16682,7 @@ window.__v5266SerializedPeripheralHotfix=true;
 (function(){
   'use strict';
   const phoneQuery='.phone-card:not(.v5264-peripheral-card) .cr-model';
-  const query='.wear-card.v5286-apple-watch .wear-name-main,.wear-card.v5313-audio .wear-name-main,'+phoneQuery;
+  const query='.wear-card.v5286-apple-watch .wear-name-main,.wear-card.v5313-audio .wear-name-main,.wear-card.v5349-band .wear-name-main,'+phoneQuery;
   // Design space: 330px card, 3px borders, 100+4px horizontal padding;
   // 60px name band, 5+5px vertical padding. Keep an 8px horizontal safety margin.
   const W=220,H=50,SAFE=8,cache=new Map(),limit=512;
@@ -16766,6 +16784,10 @@ window.__v5266SerializedPeripheralHotfix=true;
   // V5.3.38 | Explicit AirPods Max connector line; Amazfit semantic wrap.
   function v5338WearParts(text,brand){
     const isApple=/^apple$/i.test(brand),isAmazfit=/^amazfit$/i.test(brand);
+    if(v5349HuaweiBand(text,brand)){
+      const band=text.match(/^((?:Smart\s*)?Band\s*\d+(?:[a-z])?)\s*[（(]\s*([^）)]+)\s*[）)]$/i);
+      if(band)return {text:band[1]+' ('+band[2]+')',parts:{forced:[band[1],'('+band[2]+')'],pairs:[]}};
+    }
     const max=isApple&&text.match(/^AirPods\s+Max\s*[（(]\s*(Lightning|USB[\s\-‑–]*C)\s*[）)]$/i);
     if(max){
       const port=/^lightning$/i.test(max[1])?'Lightning':'USB-C';
@@ -16857,7 +16879,7 @@ window.__v5266SerializedPeripheralHotfix=true;
   function fit(el){
     if(!el?.isConnected)return null;
     if(el.matches(phoneQuery))return fitPhone(el);
-    if(el.closest('.wear-card.v5313-audio'))return fitAudio(el);
+    if(el.closest('.wear-card.v5313-audio,.wear-card.v5349-band'))return fitAudio(el);
     if(/^amazfit$/i.test(el.closest('.wear-card')?.querySelector('.wear-top-brand')?.textContent.trim()||''))return fitAudio(el);
     if(!el.closest('.wear-card.v5286-apple-watch'))return null;
     ensureYearNode(el);const text=(el.textContent||'').trim();if(!text)return null;
@@ -17136,7 +17158,7 @@ function matches(r,query,terms=searchTerms(query)){
 const visible=(r,k,terms=searchTerms(states[k].query))=>allowed(r,states[k].filter)&&matches(r,states[k].query,terms);
 const text=(el,value)=>{if(el&&el.textContent!==String(value))el.textContent=String(value)};
 const labels={all:'全部',phone:'手機',tablet:'平板',watch:'手錶',audio:'耳機／音訊',other:'其他',manual:'待補編'};
-function category(r){const p=productAt(r)||{},c=String(p.category||'')+' '+String(r.small||'');if(v5316IsAudio(c,r.sourceName||p.name))return 'audio';if(/平板|tablet|ipad/i.test(c))return 'tablet';if(/手錶|手環|watch|穿戴/i.test(c)&&! /耳機|耳麥|音訊|喇叭/i.test(c))return 'watch';if(/耳機|耳麥|音訊|喇叭|headphone|earphone/i.test(c))return 'audio';if(/手機|smartphone/i.test(c))return 'phone';return 'other'}
+function category(r){const p=productAt(r)||{},c=String(p.category||'')+' '+String(r.small||'');if(v5349BandProduct(p,r))return 'watch';if(v5316IsAudio(c,r.sourceName||p.name))return 'audio';if(/平板|tablet|ipad/i.test(c))return 'tablet';if(/手錶|手環|watch|穿戴/i.test(c)&&! /耳機|耳麥|音訊|喇叭/i.test(c))return 'watch';if(/耳機|耳麥|音訊|喇叭|headphone|earphone/i.test(c))return 'audio';if(/手機|smartphone/i.test(c))return 'phone';return 'other'}
 const allowed=(r,f)=>f==='all'||(f==='manual'?!!r.manualSpec:category(r)===f);
 function count(k){if(k==='laptop')return window.__v5328Laptop?.count||0;const rows=data(k);return k==='accessory'?(Number(($('accCount')?.textContent||'').replace(/[^0-9]/g,''))||0):rows.length;}
 function syncHeader(k,n){
