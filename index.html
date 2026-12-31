@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.45｜WiFi／行動網路建議售價精準隔離 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.46｜穿戴標價卡國際版本欄位 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.45</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.46</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.45',label:'WiFi／行動網路建議售價精準隔離 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.46',label:'穿戴標價卡國際版本欄位 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -18765,6 +18765,69 @@ function v5324Pad7Variant(v){
     return priorPhone.call(this,p,r);
   };
   window.__v5344Intl={identify,regional,exactGeneral,referenceMsrp};
+})();
+</script>
+
+<!-- V5.3.46｜Replace the existing watch material display cell with the source region.
+     Hardware material remains unchanged for matching and all MSRP rules. -->
+<style id="v5346-wear-region-style">
+.wear-card.v5286-apple-watch .v5286-size-material .v5346-region-value{
+  white-space:normal!important;overflow-wrap:anywhere;word-break:normal;
+  line-height:1.05!important;text-align:center!important;
+}
+</style>
+<script id="v5346-wear-region">
+(function(){
+  'use strict';
+  // Preserve the imported region verbatim (including 歐版, 陸版, and others).
+  // Missing source data is not a basis for guessing a country or region.
+  function present(v){
+    const s=String(v??'').trim();
+    return !s||/^(?:[-–—]+|n\/a|null|未填|未知|不明)$/i.test(s)?'':s;
+  }
+  function usedRegion(r){return present(r?.internationalVersion)||'—';}
+  // New stock uses the same field when supplied, otherwise only explicit region wording
+  // in the stock version/name. A network code or general-catalog match is not country evidence.
+  const namedRegion='(?:台灣版|臺灣版|台版|臺版|日本版|日版|美國版|美版|香港版|港版|韓國版|韓版|歐洲版|歐版|中國版|大陸版|陸版|國際版|英國版|英版|加拿大版|加版|澳洲版|澳版|新加坡版|馬來西亞版|印度版|印度尼西亞版|印尼版|越南版|泰國版|泰版|阿拉伯版|中東版)';
+  const exactRegion=new RegExp('^'+namedRegion+'$');
+  const inName=new RegExp('(?:^|[\\s_\\-[(（【])('+namedRegion+')(?=$|[\\s_\\-\\])）】])','g');
+  function newRegion(r){
+    const explicit=present(r?.internationalVersion);
+    if(explicit)return explicit;
+    const version=present(r?.sourceVersion);
+    if(exactRegion.test(version))return version;
+    const regions=[...new Set([...String(r?.sourceName||'').matchAll(inName)].map(m=>m[1]))];
+    return regions.length===1?regions[0]:'—';
+  }
+  // All V5.2.86+ watches share this specific row and class. Replace only its
+  // fourth cell (including any nested material markup, e.g. Garmin Venu X1).
+  // Earbuds, bands without this row, speakers and game-console layouts remain unchanged.
+  function replaceMaterial(html,value,i){
+    if(typeof html!=='string'||!html.includes('v5286-size-material'))return html;
+    const regionClass='wear-spec-value v5286-material-value v5346-region-value';
+    const label='<div class="wear-spec-label">國際<br>版本</div>';
+    const cell=i===undefined?'<div class="'+regionClass+'">'+h(value)+'</div>':
+      usedManualEditableHtml(i,'intl',value,{tag:'div',className:regionClass,title:'點擊修改國際版本'});
+    return html.replace(/<div class="wear-spec-label">材質<\/div><div class="wear-spec-value v5286-material-value(?: [^"]*)?">[\s\S]*?<\/div>/,
+      ()=>label+cell);
+  }
+  const previousUsed=usedWearHtml, previousManual=usedManualWearHtml, previousNew=newWearHtml;
+  usedWearHtml=function(p,r){
+    return replaceMaterial(previousUsed.apply(this,arguments),usedRegion(r));
+  };
+  usedManualWearHtml=function(p,r,i){
+    return replaceMaterial(previousManual.apply(this,arguments),usedRegion(r),i);
+  };
+  newWearHtml=function(p,r,opt={}){
+    return replaceMaterial(previousNew.apply(this,arguments),newRegion(r));
+  };
+  const previousMissing=usedManualMissingCount;
+  usedManualMissingCount=function(r){
+    const count=previousMissing.apply(this,arguments);
+    if(!r?.manualSpec||r.tpl!=='穿戴'||usedRegion(r)!=='—')return count;
+    return window.__v5311WatchView?.fields(productAt(r),r)?count+1:count;
+  };
+  window.__v5346WearRegion={usedRegion,newRegion,replaceMaterial};
 })();
 </script>
 </body>
