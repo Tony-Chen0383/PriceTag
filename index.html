@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>創宇標籤／標價卡列印工具 V5.3.46｜穿戴標價卡國際版本欄位 Hotfix</title>
+<title>創宇標籤／標價卡列印工具 V5.3.47｜歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix</title>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <style>
@@ -7294,7 +7294,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <body>
 <div class="app">
   <header class="topbar">
-    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.46</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
+    <div class="logo"><div class="logo-mark"><img src="./assets/static/img-1c984a591a30ae01.png" alt="公司LOGO"></div><div><div class="logo-title">創宇標籤／標價卡列印工具 <span style="font-size:12px;color:#728097">V5.3.47</span></div><div class="logo-sub">門市標價卡工作台</div></div></div>
     <div id="v537Workspace" class="v537-workspace" hidden><span class="v537-workspace-caption">目前工作區</span><strong id="v537WorkspaceName" aria-live="polite">配件標籤</strong></div>
     <div class="top-info">
       <span class="pill good" id="topHqPriceLoadPill">● HQ 建議售價 <strong id="topHqPriceLoadStatus">載入中</strong></span>
@@ -7766,7 +7766,7 @@ details.v512-source-row[open] .v512-chevron{transform:rotate(180deg)}
 <div class="toast" id="toast"></div>
 <script>
 /* V5.3.4 Performance: tool release metadata only; central manifest schema versions are independent. */
-const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.46',label:'穿戴標價卡國際版本欄位 Hotfix'});
+const PRICE_TAG_RELEASE=Object.freeze({version:'V5.3.47',label:'歐版 Ultra／港版 Series 10 國際版精準配對 Hotfix'});
 /* V5.3.4: bounded in-memory measurements; never persist/report business data or URLs. */
 const V534_METRICS=new Map();
 function v534Record(label,ms,error=false){
@@ -18828,6 +18828,136 @@ function v5324Pad7Variant(v){
     return window.__v5311WatchView?.fields(productAt(r),r)?count+1:count;
   };
   window.__v5346WearRegion={usedRegion,newRegion,replaceMaterial};
+})();
+</script>
+
+<style id="v5347-regional-source-style">
+.v547-regional-note{margin-top:8px;padding:6px 9px;border:1px solid #cce4dd;border-radius:8px;background:#f3faf7;color:#32665a;font-size:11px;line-height:1.45;text-align:center}
+.v547-regional-note span{display:inline-block;color:#607467;font-weight:400}
+@media print{.v547-regional-note{display:none!important}}
+</style>
+<script id="v5347-watch-eu-hk-intl">
+/* V5.3.47: 20261222 international system rows 272 (Ultra A2684), 267 (S10 A2997).
+   Actual source regions EU / HK retained, and grade prices come from that international
+   record, never the Taiwanese or Japanese grade-price row. Only the two verified identities.
+   Apple model identity: https://support.apple.com/zh-tw/108056
+   Original Ultra battery reference: https://www.macrumors.com/2022/09/26/apple-watch-ultra-teardown-ifixit/
+   TWD MSRP reference: current general system rows 525,475; no external FX conversion. */
+(function(){
+  'use strict';
+  const clean=v=>String(v??'').normalize('NFKC').replace(/\s+/g,' ').trim();
+  const part=v=>clean(v).toUpperCase();
+  const eu=v=>/^(?:歐版|歐洲版|歐洲|EU|Europe)$/i.test(clean(v));
+  const hk=v=>/^(?:港版|香港版|香港|HK|Hong Kong)$/i.test(clean(v));
+  const head=v=>clean(v).split('[')[0].trim();
+  const ultra=/^(?:Apple\s+)?Watch\s+Ultra(?:\s+GPS\s*\+\s*(?:4G|LTE)|\s+(?:4G|LTE))?\s*[-_]?\s*49\s*mm$/i;
+  const series=/^(?:Apple\s+)?Watch\s*(?:Series\s*10|S\s*10)(?=\s|[-_（(]|$)/i;
+  const size42=v=>/\b42\s*mm\b/i.test(v);
+  const mode=v=>/\b(?:LTE|4G|5G|CELLULAR)\b|行動網路/i.test(v)?'lte':/\b(?:GPS|WIFI|WI-FI|BT|BLUETOOTH)\b|藍牙/i.test(v)?'gps':'';
+  const disallowed=v=>/鈦金屬|鈦合金|鈦殼|titanium|不[鏽銹]鋼|stainless|herm[eè]s|愛馬仕|米蘭(?:款|錶殼)|milanese/i.test(v);
+  const specs={ultra:{model:'A2684',net:'lte'},s10:{model:'A2997',net:'gps'}};
+  // Region text must not be treated as a hardware variant. Still require explicit source region.
+  function stripRegion(s){return clean(s).replace(/\s*\(\s*(?:國際版|歐(?:洲)?(?:版)?|港(?:版)?|香港版?|EU|Europe|HK|Hong Kong)\s*\)\s*$/i,'').trim();}
+  const catalogBase=(p,id)=>id.kind==='ultra'?/^WATCH\s+Ultra\s*[-_]?\s*49\s*mm$/i.test(stripRegion(p.name)):/^WATCH\s*(?:S\s*10|Series\s*10)\s*[-_]?\s*42\s*mm\s*[-_]?\s*GPS$/i.test(stripRegion(p.name));
+  const catalogRegion=p=>{
+    const m=clean(p?.name).match(/\(\s*([^()]+)\s*\)$/);
+    if(!m)return '';
+    if(eu(m[1]))return 'eu';if(hk(m[1])||m[1]==='港')return 'hk';
+    return m[1]==='國際版'&&clean(p.__v51InternationalVersion)==='國際版'?'generic':'';
+  };
+  function identify(row){
+    if(!row||v511BrandKey(row.brand)!=='apple')return null;
+    const main=stripRegion(head(row.name)),kind=eu(row.internationalVersion)&&ultra.test(main)?'ultra':
+      hk(row.internationalVersion)&&series.test(main)&&size42(main)&&mode(main)==='gps'?'s10':'';
+    if(!kind)return null;
+    const spec=specs[kind],bad={valid:false,kind,...spec};
+    if(v5215BurnNeed(row))return bad;
+    const blocks=[...clean(row.name).matchAll(/\[([^\]]+)\]/g)].map(m=>clean(m[1]));
+    if(blocks.length>2)return bad;
+    const explicit=blocks.flatMap(x=>[...x.matchAll(/\bA\d{4}\b/gi)].map(m=>part(m[0])));
+    const declared=part(row.model);
+    if(/^A\d{4}$/.test(declared))explicit.push(declared);
+    if(explicit.some(m=>m!==spec.model))return bad;
+    const firstModel=/^A\d{4}$/i.test(blocks[0]||'');
+    const retail=/^[A-Z0-9-]{5,}\/A$/i.test(blocks[0]||'');
+    if(blocks.length===2&&!firstModel&&!retail)return bad;
+    const desc=blocks[firstModel||retail?1:0]||'',casePart=desc.split('+')[0].split('/')[0];
+    const parsed=parseUsedMachine(row.name,row.brand);
+    const tail=desc.match(/\/\s*(LTE|4G|5G|GPS|WIFI|WI-FI|BT|BLUETOOTH)\s*$/i)?.[1]||'';
+    if(mode(main)!==spec.net||tail&&mode(tail)!==spec.net)return bad;
+    if(kind==='ultra'){
+      // A2684 is the independently verified EU/Asia Pacific hardware. No guessing.
+      if(!explicit.length||!firstModel||part(blocks[0])!==spec.model||desc&&!/^鈦金屬[^/]*錶殼/i.test(desc))return bad;
+    }else{
+      // GPS 42mm Series 10 is aluminum only. Legacy stock may carry a retail part,
+      // or a transfer may omit a device model; still require unambiguous series/size/GPS.
+      // Other Axxxx, LTE, 46mm and special case material must never borrow A2997.
+      if(disallowed(main)||disallowed(casePart))return bad;
+      if(desc&&!/(?:錶殼|表殼|鋁金屬|alumin(?:um|ium))/i.test(casePart))return bad;
+      if(!explicit.length&&!retail&&row.importType!=='transfer'&&!/鋁金屬|alumin(?:um|ium)/i.test(main+' '+casePart))return bad;
+    }
+    if(parsed.ram&&nrCap(parsed.ram)!==(kind==='s10'?'2':'')||parsed.capacity&&nrCap(parsed.capacity)!==(kind==='s10'?'64':''))return bad;
+    return {valid:true,kind,...spec,region:kind==='ultra'?'eu':'hk',parsed:{...parsed,model:explicit[0]||'',color:desc?desc.replace(/\/\s*(?:LTE|4G|5G|GPS|WIFI|WI-FI|BT|BLUETOOTH)\s*$/i,''):parsed.color||'',version:kind==='ultra'?'LTE':'GPS'}};
+  }
+  function hardware(p,id){
+    return !!id?.valid&&v511BrandKey(p?.brand)==='apple'&&nrKey(p?.category)===nrKey('手錶')&&part(p?.model)===id.model&&mode(clean(p.network))===id.net&&catalogBase(p,id)&&
+      (id.kind==='ultra'||(nrCap(p.ram)==='2'&&nrCap(p.rom)==='64'&&!disallowed(stripRegion(p.name))));
+  }
+  const sig=p=>JSON.stringify([clean(p.name),part(p.model),nrCap(p.ram),nrCap(p.rom),mode(clean(p.network)),clean(p.year),clean(p.processor),clean(p.display),clean(p.battery),clean(p.colors),Number(p.msrp)||0,!!p.__v529MsrpForeign,Number(p.priceS)||0,Number(p.priceA)||0,Number(p.priceB)||0,Number(p.priceC)||0]);
+  function pick(id){
+    if(!id?.valid)return null;
+    const source=V51_SOURCE_PRODUCTS.international||[];
+    const family=source.filter(p=>p.__v51Source==='international'&&hardware(p,id));
+    const exact=family.filter(p=>catalogRegion(p)===id.region);
+    const group=exact.length?exact:family.filter(p=>catalogRegion(p)==='generic');
+    // Check raw current rows before the indexed catalog deduplicates entries.
+    if(!group.length||new Set(group.map(sig)).size!==1)return null;
+    const selected=group[0],key=sig(selected);
+    const idx=PRODUCTS.findIndex(p=>p.__v51Source==='international'&&hardware(p,id)&&sig(p)===key&&catalogRegion(p)===catalogRegion(selected));
+    return idx<0?null:{idx,p:PRODUCTS[idx],parsed:id.parsed,score:999,matchMode:'v5347-watch-'+id.kind+'-'+(exact.length?'exact-region':'international-reference')};
+  }
+  const previousMatch=usedMatchProduct;
+  usedMatchProduct=function(row){
+    const id=identify(row);
+    return id?pick(id):previousMatch.apply(this,arguments);
+  };
+  function priceInfo(p,r,id){
+    if(p.__v529MsrpForeign)return {amount:0,type:'foreign'};
+    if(r?.sourceImportType==='transfer'&&Number(r.sourceSuggestedPrice)>0)return {amount:Number(r.sourceSuggestedPrice),type:'transfer'};
+    if(Number(p.msrp)>0)return {amount:Number(p.msrp),type:'international'};
+    const list=(V51_SOURCE_PRODUCTS.general||[]).filter(q=>q.__v51Source==='general'&&!q.__v51UsedOnly&&hardware(q,id)&&!catalogRegion(q));
+    if(!list.length||list.some(q=>q.__v529MsrpForeign||Number(q.msrp)<=0))return {amount:0,type:'missing'};
+    const vals=new Set(list.map(q=>Number(q.msrp)));
+    return vals.size===1?{amount:[...vals][0],type:'tw-reference'}:{amount:0,type:'missing'};
+  }
+  function itemId(p,r){
+    if(r?.manualSpec)return null;
+    const id=identify({brand:p?.brand,name:r?.sourceName,model:r?.sourceModel,internationalVersion:r?.internationalVersion,screenBurn:r?.screenBurn,importType:r?.sourceImportType});
+    if(!id?.valid||p.__v51Source!=='international'||!hardware(p,id)||![id.region,'generic'].includes(catalogRegion(p)))return null;
+    return id;
+  }
+  const previousWear=usedWearHtml;
+  usedWearHtml=function(p,r){
+    const id=itemId(p,r);if(!id)return previousWear.apply(this,arguments);
+    const price=priceInfo(p,r,id);
+    // Central fields win; use independently verified first-gen battery only when absent.
+    const raw=clean(p.battery),battery=id.kind==='ultra'&&(!raw||/^[-—–]+$/.test(raw))?'542mAh':p.battery;
+    let html=previousWear.call(this,{...p,battery},r);
+    const date=clean(p.year),shown=/^\d{4}$/.test(date)?date+'年':wearDisplayDate(date);
+    const msrp=price.amount?'$'+Math.round(price.amount).toLocaleString('zh-TW'):'—';
+    html=html.replace(/(<div class="wear-meta-val">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(shown)+b);
+    return html.replace(/(<div class="wear-meta-val price">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+h(msrp)+b);
+  };
+  const previousInline=usedInlineCardHtml;
+  usedInlineCardHtml=function(r,i){
+    const html=previousInline.apply(this,arguments),p=productAt(r),id=itemId(p,r);
+    if(!id)return html;
+    const price=priceInfo(p,r,id),source=catalogRegion(p)==='generic'?'國際版同型號':'特定地區同型號';
+    const note='<div class="v547-regional-note"><strong>資料來源：'+source+' '+h(id.model)+'</strong>'+
+      (price.type==='tw-reference'?'<span>｜建議售價採台灣同型號參考</span>':'')+'</div>';
+    return html.replace(/<\/div>\s*$/,note+'</div>');
+  };
+  window.__v5347WatchIntl={identify,pick,hardware,priceInfo,catalogRegion};
 })();
 </script>
 </body>
